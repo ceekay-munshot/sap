@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-28T15:18:35.830Z",
-  "count": 8005,
+  "updatedAt": "2026-11-29T15:18:01.728Z",
+  "count": 8052,
   "meta": {
     "engine": "heuristic",
-    "lastTrack": "2026-11-28T15:18:35.828Z"
+    "lastTrack": "2026-11-29T15:18:01.725Z"
   },
   "items": [
     {
@@ -94364,7 +94364,7 @@
       "text": "### Description\n\n**Severity: high — this can permanently brick a long-running session.** Switching models/providers (or resuming an affected session) makes *every* subsequent request fail with HTTP 400, and the invalid data is already persisted in history, so the error keeps repeating. Ordinary users cannot recover without starting a new session or hand-editing storage.\n\n#### Summary\n\nCross-provider conversation replay preserves a provider-native tool-call ID verbatim and sends it unchanged to an OpenAI-compatible `/chat/completions` endpoint. Vertex/Gemini (and gateways that embed a signature in the call ID, e.g. SAP AI Core) can produce IDs **>1000 characters**, while OpenAI-compatible providers enforce a short `tool_call_id` limit (official OpenAI = 40, others 64). The request is rejected:\n\n```text\nError: 400 {\n  \"error\": {\n    \"code\": \"string_above_max_length\",\n    \"message\": \"Invalid 'messages[n].tool_calls[0].id': string too long. Expected a string with maximum length 64, but got a string with length 1262 instead.\",\n    \"param\": \"messages[n].tool_calls[0].id\",\n    \"type\": \"invalid_request_error\"\n  }\n}\n```\n\nA historical assistant message carries an ID shaped like `vertex_tool_…",
       "url": "https://github.com/anomalyco/opencode/issues/54146",
       "date": "2026-10-09T13:39:21Z",
-      "engagement": 5,
+      "engagement": 6,
       "query": "sap ai-core in:title,body",
       "sentiment": -0.65,
       "stance": "negative",
@@ -141854,7 +141854,7 @@
       "text": "## What\n\nAudit Alexi static model catalog for missing Claude Opus 4.5/4.6/4.7 dated variants and verify bash tree-sitter tag extraction completeness.\n\n## Why\n\nAider PR #5173 (2026-10-26) expanded the Anthropic model list with recent Claude variants: `claude-opus-4-5-20251101`, `claude-opus-4-6-20260205`, `claude-opus-4-7-20260416`, `claude-3-7-sonnet-20250219`. Alexi's static fallback catalog (`ORCHESTRATION_MODELS` in `src/providers/sapOrchestration.ts`) may be missing these if SAP AI Core exposes them. Additionally, Aider added bash tree-sitter tags for repomap (function definitions, variable declarations); verify Alexi's bash tree-sitter support is complete.\n\n## How\n\n- Audit `src/providers/sapOrchestration.ts`:\n  - Check `ORCHESTRATION_MODELS` array for missing entries: `claude-opus-4-5-20251101`, `claude-opus-4-6-20260205`, `claude-opus-4-7-20260416`, `claude-3-7-sonnet-20250219`\n  - If SAP AI Core deployment catalog includes these variants, add to `ORCHESTRATION_MODELS` array\n  - Add corresponding entries to `ORCHESTRATION_MODEL_METADATA` map with capabilities: `{ supportsVision: true, supportsThinking: true, maxOutputTokens: 16384, contextWindow: 200000 }` (adjust context win…",
       "url": "https://github.com/ausardcompany/alexi/issues/2183",
       "date": "2026-10-26T12:36:29Z",
-      "engagement": 238,
+      "engagement": 246,
       "query": "sap ai-core in:title,body",
       "sentiment": -0.667,
       "stance": "negative",
@@ -145969,7 +145969,7 @@
       "text": "upstream: https://github.com/MrSrsen/rpt-rs\n\n\n\n\n## fork https://github.com/BsharahTSU/rpt-rs\n\n对比对象:\n\n- 上游:[MrSrsen/rpt-rs](https://github.com/MrSrsen/rpt-rs),本地 `rpt-rs/MrSrsen`,HEAD `3f5beb5`(v0.4.0)\n- Fork:[BsharahTSU/rpt-rs](https://github.com/BsharahTSU/rpt-rs),本地 `rpt-rs/BsharahTSU`,HEAD `900fdb0`\n\n分析依据是 `git diff`、提交历史和仓库内文档。没有编译,也没有运行测试。\n\n## 1. 基本事实\n\n| 项目 | 内容 |\n| --- | --- |\n| 关系 | GitHub 公开 fork,parent 为 `MrSrsen/rpt-rs` |\n| 分叉点 | 上游 `3f5beb5`,与上游 `main` 一致 |\n| 领先 / 落后 | 领先 48 个提交,落后 0 个 |\n| 作者 | 48 个提交全部来自 BsharahTSU |\n| 时间 | 2026-10-16 至 2026-10-19 |\n| 规模 | 245 个文件,+19,128 / −1,838 |\n| 协议 | 保留上游 MPL-2.0 LICENSE 与上游作者信息 |\n| 分支 | 只有 `main`,不创建分支 |\n\n规模拆分:\n\n| 部分 | 文件数 | 说明 |\n| --- | --- | --- |\n| `crates/`、`apps/rpt-render-cli` | 69 个文件,+8,596 / −190 | 对核心库的修改 |\n| `tests/fixtures/baselines/json` | 102 个文件,+441 | 基线 JSON,主要是新增 `reading_order` 字段 |\n| STC 专用新增 | 约 4,400 行 | bridge、worker、脚本、文档、Dockerfile |\n\n## 2. Fork 的目的\n\nSTC 是一所学校的家长端系统。它目前在 Windows 上用 SAP Crystal Reports 导出 PDF。这个 fork 想用 Rust 在 Linux 上替代这条导出路径。\n\n目标范围写在 `docs/stc/FORK.md`:\n\n- 与现有 STC Crystal bridge 兼容:typed Parent Reports、legacy SQL / procedure / DataSet 调用、PDF 和 BIFF/XLS。\n- 便携适配层用 .NET 10 做 SQL 取数和请求校验,用 Ru…",
       "url": "https://github.com/davidkhala/SAP/issues/1",
       "date": "2026-10-29T01:17:26Z",
-      "engagement": 0,
+      "engagement": 1,
       "query": "SAP RPT-1 in:title,body",
       "sentiment": 0,
       "stance": "neutral",
@@ -190643,7 +190643,7 @@
       "text": "No public issue is linked. Security findings stay out of public issues, by the repo's rule.\n\n**What:** every query that agent code, a member or a viewer sends to a data source now passes the read-only check, and the table scope wherever the connection has a table selection. On connectors the check cannot parse (Db2, IBM i, Vertica, SQL Anywhere, SAP HANA, Pinot), agent queries are refused while any table is disabled. The check runs on the exact text that is sent, read the way that engine reads it. A connector the checks cannot vouch for refuses query text.\n**Why:** the checks existed, but not every query path reached them in that form. Some text was checked in one form and sent in another, and some engines read text differently from the check.\n\n## Executive summary\nAn admin decides which tables the agent may use, and expects the agent to only read data. A paying customer trusts that switching a table off keeps it out of answers, dashboards and saved queries, and that nothing the agent runs can change their data.\n\nThis PR makes that promise hold on every query path. It covers agent code, entity and saved-query runs, parameter values from dashboard viewers, and viewer-scoped runs. Qu…",
       "url": "https://github.com/bagofwords1/bagofwords/pull/1741",
       "date": "2026-11-15T15:22:45Z",
-      "engagement": 6,
+      "engagement": 8,
       "query": "SAP Datasphere in:title,body",
       "sentiment": -0.433,
       "stance": "negative",
@@ -214659,6 +214659,1282 @@
         "downloads": 12397,
         "start": "2026-11-21",
         "end": "2026-11-27"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-bdc:CBMihgFBVV95cUxQcDh3T1EzQUk5RDhYTjdxZkZQeGhDSHFPRm1UMnRKT2xoWnQwdXFjOWxfaGx2aHBNTDluRHdkZ1RkRm1MY05BOEljSmxqTEgxdzdvNDVzUDZqdGVReS1lV0hoMTRiVDJ2M1ZSdzMwRjk2WGoxRi1GbmdDZU1uRkh3ZmtpUkRIdw",
+      "source": "rss",
+      "sourceLabel": "News: SAP Business Data Cloud",
+      "kind": "article",
+      "author": null,
+      "title": "Realising the SAP Autonomous Enterprise - PwC",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMihgFBVV95cUxQcDh3T1EzQUk5RDhYTjdxZkZQeGhDSHFPRm1UMnRKT2xoWnQwdXFjOWxfaGx2aHBNTDluRHdkZ1RkRm1MY05BOEljSmxqTEgxdzdvNDVzUDZqdGVReS1lV0hoMTRiVDJ2M1ZSdzMwRjk2WGoxRi1GbmdDZU1uRkh3ZmtpUkRIdw?oc=5\" target=\"_blank\">Realising the SAP Autonomous Enterprise</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">PwC</font>",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQcDh3T1EzQUk5RDhYTjdxZkZQeGhDSHFPRm1UMnRKT2xoWnQwdXFjOWxfaGx2aHBNTDluRHdkZ1RkRm1MY05BOEljSmxqTEgxdzdvNDVzUDZqdGVReS1lV0hoMTRiVDJ2M1ZSdzMwRjk2WGoxRi1GbmdDZU1uRkh3ZmtpUkRIdw?oc=5",
+      "date": "2026-08-11T17:36:02.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "partner_views"
+      ]
+    },
+    {
+      "id": "rss:gnews-bdc:CBMieEFVX3lxTE0wNjFnUjVldXVHbXpJbTdBSTRIdmdDLXpOYjJRY1JxdEtIbFUwalpHajVsWWdPMmR6YmdKcGh4QjFyTHFpQ1EtQmN6OVJZR1E5eUtXM2UzRl9HZ09RbWVSVG5YLWtRVV8xNS1IdnBGWk9VNlpPSnV5Mg",
+      "source": "rss",
+      "sourceLabel": "News: SAP Business Data Cloud",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Moves Beyond LLMs with Prior Labs Tabular AI Acquisition - CX Today",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMieEFVX3lxTE0wNjFnUjVldXVHbXpJbTdBSTRIdmdDLXpOYjJRY1JxdEtIbFUwalpHajVsWWdPMmR6YmdKcGh4QjFyTHFpQ1EtQmN6OVJZR1E5eUtXM2UzRl9HZ09RbWVSVG5YLWtRVV8xNS1IdnBGWk9VNlpPSnV5Mg?oc=5\" target=\"_blank\">SAP Moves Beyond LLMs with Prior Labs Tabular AI Acquisition</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CX Today</font>",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0wNjFnUjVldXVHbXpJbTdBSTRIdmdDLXpOYjJRY1JxdEtIbFUwalpHajVsWWdPMmR6YmdKcGh4QjFyTHFpQ1EtQmN6OVJZR1E5eUtXM2UzRl9HZ09RbWVSVG5YLWtRVV8xNS1IdnBGWk9VNlpPSnV5Mg?oc=5",
+      "date": "2026-05-06T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:devto-sap:https://dev.to/devtalk94/sap-security-incident-github-tokens-stolen-via-npm-malware-5flm",
+      "source": "rss",
+      "sourceLabel": "dev.to: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Security Incident: GitHub Tokens Stolen via npm Malware",
+      "text": "<p><em>Last updated: 27 November 2026. Verified against SAP's own Security Note 3747787 (as reported by SecurityBridge) and cross-checked against independent coverage from Aikido Security, OX Security, Dark Reading, CSO Online, and Pathlock; see</em><em>How this was checked</em><em>.</em></p>\n\n<p>On April 29, 2026, four official SAP npm packages were published with credential-stealing malware baked in. SAP confirmed the incident in Security Note 3747787 and shipped clean versions the same afternoon, but a lot of the detail circulating since then — the payload internals, the attacker tooling, the exact scale — comes from independent security researchers, not from SAP's own note. That distinction matters if you're deciding how hard to rotate credentials, so this article keeps the two apart.</p>\n\n<h2>\n \n \n What SAP itself confirmed\n</h2>\n\n<p>SAP's Security Note 3747787, titled \"Malicious open-source packages in SAP Cloud Application Programming Model &amp; MTA Build Tool,\" names four affected package versions: <code>@cap-js/sqlite 2.2.2</code>, <code>@cap-js/postgres 2.2.2</code>, <code>@cap-js/db-service 2.10.1</code>, and <code>mbt 1.2.48</code>. The malicious versions went live on …",
+      "url": "https://dev.to/devtalk94/sap-security-incident-github-tokens-stolen-via-npm-malware-5flm",
+      "date": "2026-11-29T10:55:59.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -0.433,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:devto-sap:https://dev.to/jeffreyciend/a-customer-response-checklist-for-a-supplier-code-incident-4mbd",
+      "source": "rss",
+      "sourceLabel": "dev.to: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "A Customer Response Checklist for a Supplier Code Incident",
+      "text": "<h1>\n \n \n A Customer Response Checklist for a Supplier Code Incident\n</h1>\n\n<p>SAP has confirmed a security incident after reports that attackers reached a GitHub-hosted development environment, obtained employee authentication tokens, and may have copied or modified source code. The company says its investigation has not found unauthorized access to customer business data, while reporting says SAP restricted development access and replaced signing keys.</p>\n\n<p>Customers do not control the supplier's repositories or tokens. They do control how they assess exposure, verify releases, and document decisions. This checklist turns the public uncertainty into a bounded response.</p>\n\n<h2>\n \n \n 1. Define the affected product scope\n</h2>\n\n<p>List the SAP products, versions, cloud services, and integrations in use. Separate what the organization operates from what the supplier operates. Assign an owner for each product family and a date for the first status response.</p>\n\n<p>The public reports do not provide a product-level impact list. The organization's own inventory is therefore the starting point. Do not assume that every SAP product has the same source, build, or signing path.</p>\n\n<h…",
+      "url": "https://dev.to/jeffreyciend/a-customer-response-checklist-for-a-supplier-code-incident-4mbd",
+      "date": "2026-11-28T16:01:25.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:gnews-s4hana:CBMiRkFVX3lxTE4xZ1Vpa2g0NldER1RrU1NpS1VhVUROOHdhWVJkYlVYQUZ4VjE5RERXekg3UFVYN2RBeWg0OHpMVmVGRFk1aEE",
+      "source": "rss",
+      "sourceLabel": "News: S/4HANA AI",
+      "kind": "article",
+      "author": null,
+      "title": "innogy’s HR landscape RISEs to S/4HANA cloud - Atos",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiRkFVX3lxTE4xZ1Vpa2g0NldER1RrU1NpS1VhVUROOHdhWVJkYlVYQUZ4VjE5RERXekg3UFVYN2RBeWg0OHpMVmVGRFk1aEE?oc=5\" target=\"_blank\">innogy’s HR landscape RISEs to S/4HANA cloud</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Atos</font>",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE4xZ1Vpa2g0NldER1RrU1NpS1VhVUROOHdhWVJkYlVYQUZ4VjE5RERXekg3UFVYN2RBeWg0OHpMVmVGRFk1aEE?oc=5",
+      "date": "2026-11-14T20:58:38.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana",
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud",
+        "customer_sat",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-btp:CBMi-gFBVV95cUxQLWxUQkZlVUtLMmRjNVhFdEp2Z3hUaWRDYWhVMmt1bDE0dUo2U3MzT0UyUFhjanpjSk9EWmZUdFVHajYtQndZNFpBVXVKR0RsZlZtUnNWWlcwS3RRTlFWdDJLYWNLcUJySTFXLWNpZEFXVmJFbEhZWGpPOUdGY2Q4N0Y4VUVHMHNwTG5GZjZkcU9IYzItcUZ6SFlZQnR1VjQ5ZjJxeElkcE1zZnlocF9TUHJ0aDR0MVJWRGNEaEZzYlBtams4cDM5MEZ3eGd4Z2xaT1BROXBYd0RGSVFzcW8zejhPLUF2ODdXQWR5V1I4X09XTVhfbU1aSktn0gH_AUFVX3lxTFBUS0paNFdjeFN4RDJSMENxR051cE1WZ1BfRTFQMXVGaVhPcjVTY3ZPU1ZwWUdjci05WGVtVUZvbVhlNU5wRTJTcnRwcXg2aGJXUEc5T2ZNOGFIUUo4UnlPZFBrQTRRR1ZvcVN2MlRvNHp6U2pXZUEtaDdCVDBoWUYyTVgxc3gwa3VlLVg4bEVVTnBObWJ2amRsRkx3RWZWOFVZUzBpcG54ckRuTVg3d3NuUlVlSFB5VFlIUGlldWVFOUFScGtjdkd4VGIyN1FCUkt3N01MMndjZjdkOFhPcUFUUDhsOE0yVmFjUDZ3bFE5ZXl0SVFlbFBXZE1iYkFOVQ",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "Microsoft, SAP Expand Azure Datacenter Footprint, Sovereign Cloud to India - ET Datacenters",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi-gFBVV95cUxQLWxUQkZlVUtLMmRjNVhFdEp2Z3hUaWRDYWhVMmt1bDE0dUo2U3MzT0UyUFhjanpjSk9EWmZUdFVHajYtQndZNFpBVXVKR0RsZlZtUnNWWlcwS3RRTlFWdDJLYWNLcUJySTFXLWNpZEFXVmJFbEhZWGpPOUdGY2Q4N0Y4VUVHMHNwTG5GZjZkcU9IYzItcUZ6SFlZQnR1VjQ5ZjJxeElkcE1zZnlocF9TUHJ0aDR0MVJWRGNEaEZzYlBtams4cDM5MEZ3eGd4Z2xaT1BROXBYd0RGSVFzcW8zejhPLUF2ODdXQWR5V1I4X09XTVhfbU1aSktn0gH_AUFVX3lxTFBUS0paNFdjeFN4RDJSMENxR051cE1WZ1BfRTFQMXVGaVhPcjVTY3ZPU1ZwWUdjci05WGVtVUZvbVhlNU5wRTJTcnRwcXg2aGJXUEc5T2ZNOGFIUUo4UnlPZFBrQTRRR1ZvcVN2MlRvNHp6U2pXZUEtaDdCVDBoWUYyTVgxc3gwa3VlLVg4bEVVTnBObWJ2amRsRkx3RWZWOFVZUzBpcG54ckRuTVg3d3NuUlVlSFB5VFlIUGlldWVFOUFScGtjdkd4VGIyN1FCUkt3N01MMndjZjdkOFhPcUFUUDhsOE0yVmFjUDZ3bFE5ZXl0SVFlbFBXZE1iYkFOVQ?oc=5\" target=\"_blank\">Microsoft, SAP Expand Azure Datacenter Footprint, Sovereign Cloud to India</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">ET Datacenters</font>",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQLWxUQkZlVUtLMmRjNVhFdEp2Z3hUaWRDYWhVMmt1bDE0dUo2U3MzT0UyUFhjanpjSk9EWmZUdFVHajYtQndZNFpBVXVKR0RsZlZtUnNWWlcwS3RRTlFWdDJLYWNLcUJySTFXLWNpZEFXVmJFbEhZWGpPOUdGY2Q4N0Y4VUVHMHNwTG5GZjZkcU9IYzItcUZ6SFlZQnR1VjQ5ZjJxeElkcE1zZnlocF9TUHJ0aDR0MVJWRGNEaEZzYlBtams4cDM5MEZ3eGd4Z2xaT1BROXBYd0RGSVFzcW8zejhPLUF2ODdXQWR5V1I4X09XTVhfbU1aSktn0gH_AUFVX3lxTFBUS0paNFdjeFN4RDJSMENxR051cE1WZ1BfRTFQMXVGaVhPcjVTY3ZPU1ZwWUdjci05WGVtVUZvbVhlNU5wRTJTcnRwcXg2aGJXUEc5T2ZNOGFIUUo4UnlPZFBrQTRRR1ZvcVN2MlRvNHp6U2pXZUEtaDdCVDBoWUYyTVgxc3gwa3VlLVg4bEVVTnBObWJ2amRsRkx3RWZWOFVZUzBpcG54ckRuTVg3d3NuUlVlSFB5VFlIUGlldWVFOUFScGtjdkd4VGIyN1FCUkt3N01MMndjZjdkOFhPcUFUUDhsOE0yVmFjUDZ3bFE5ZXl0SVFlbFBXZE1iYkFOVQ?oc=5",
+      "date": "2026-05-15T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "vs_competitors"
+      ]
+    },
+    {
+      "id": "rss:gnews-btp:CBMimwFBVV95cUxNMV8yMG9seDFSYlVJdThILVVXdFBxZXFIMERMRnExMk9PaTloZi1YR1VsUWcweWtTb3FlWE5KVEZtZ1dwSzc2UGJKTXZlMjlRQUpva0I2MWROOFBTY2ZjWE1zSUEtTndmcENfdFlhZWlzQ2tlUHJqTTlkanNpVk9IWEpYR0l3ZzV1Qy1yZ2liRXBkMFV0Ymkyb3hjcw",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Expands Business AI Portfolio with Meta Open-Source Models - SAP News Center",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMimwFBVV95cUxNMV8yMG9seDFSYlVJdThILVVXdFBxZXFIMERMRnExMk9PaTloZi1YR1VsUWcweWtTb3FlWE5KVEZtZ1dwSzc2UGJKTXZlMjlRQUpva0I2MWROOFBTY2ZjWE1zSUEtTndmcENfdFlhZWlzQ2tlUHJqTTlkanNpVk9IWEpYR0l3ZzV1Qy1yZ2liRXBkMFV0Ymkyb3hjcw?oc=5\" target=\"_blank\">SAP Expands Business AI Portfolio with Meta Open-Source Models</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP News Center</font>",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMV8yMG9seDFSYlVJdThILVVXdFBxZXFIMERMRnExMk9PaTloZi1YR1VsUWcweWtTb3FlWE5KVEZtZ1dwSzc2UGJKTXZlMjlRQUpva0I2MWROOFBTY2ZjWE1zSUEtTndmcENfdFlhZWlzQ2tlUHJqTTlkanNpVk9IWEpYR0l3ZzV1Qy1yZ2liRXBkMFV0Ymkyb3hjcw?oc=5",
+      "date": "2024-06-04T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-btp:CBMipwFBVV95cUxOa0lOV3o1cGVTV0x4TDllbERES1BMbE1PeWREN3dkS25VTjVmNWhTU1l4NEgyS2ZZUThweGcyTGZGMHg0WHF2MmpDeUVtbzRCZDhFUXZ6QW9hNkl2VFpnZmdnWTZVVzdzZ3l5ZFd4UmhWWlVmaHJWb1BJX2F6LWE2ZkoySkdib2hocERvTHM3c1JSRDV1TWRvX21jaXl2dXF4Y0xZRTBUVQ",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "No SAP BTP, no problem: Real-time SAP integration with Databricks - CIO",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxOa0lOV3o1cGVTV0x4TDllbERES1BMbE1PeWREN3dkS25VTjVmNWhTU1l4NEgyS2ZZUThweGcyTGZGMHg0WHF2MmpDeUVtbzRCZDhFUXZ6QW9hNkl2VFpnZmdnWTZVVzdzZ3l5ZFd4UmhWWlVmaHJWb1BJX2F6LWE2ZkoySkdib2hocERvTHM3c1JSRDV1TWRvX21jaXl2dXF4Y0xZRTBUVQ?oc=5\" target=\"_blank\">No SAP BTP, no problem: Real-time SAP integration with Databricks</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CIO</font>",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOa0lOV3o1cGVTV0x4TDllbERES1BMbE1PeWREN3dkS25VTjVmNWhTU1l4NEgyS2ZZUThweGcyTGZGMHg0WHF2MmpDeUVtbzRCZDhFUXZ6QW9hNkl2VFpnZmdnWTZVVzdzZ3l5ZFd4UmhWWlVmaHJWb1BJX2F6LWE2ZkoySkdib2hocERvTHM3c1JSRDV1TWRvX21jaXl2dXF4Y0xZRTBUVQ?oc=5",
+      "date": "2025-09-23T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:gnews-btp:CBMirgFBVV95cUxPM3ZQcktKUC1MX2xQZXF5V3c1SVhqVUh4SGF2eWxtajRlZTJjTUpuZHBCeGdyTTdGdHR6SVJCNUlhVGNzaUdvcEs0QzFBaEV1WFRSN280Y19BT052NzRjaDZseHQ5STYyc1ZTcGh3U0ZtT2l3d2doWVQ5ZlhaRUE1MjgzbzQ0by12Sk5tNnZwckJCeDgzMTJJSWg4clg5cnhkRDB3LW5xdmI2VWFwTHc",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "Leading Brands Showcase SAP-fuelled AI, Cloud Innovation at Sapphire 2025 - SAP News Center",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMirgFBVV95cUxPM3ZQcktKUC1MX2xQZXF5V3c1SVhqVUh4SGF2eWxtajRlZTJjTUpuZHBCeGdyTTdGdHR6SVJCNUlhVGNzaUdvcEs0QzFBaEV1WFRSN280Y19BT052NzRjaDZseHQ5STYyc1ZTcGh3U0ZtT2l3d2doWVQ5ZlhaRUE1MjgzbzQ0by12Sk5tNnZwckJCeDgzMTJJSWg4clg5cnhkRDB3LW5xdmI2VWFwTHc?oc=5\" target=\"_blank\">Leading Brands Showcase SAP-fuelled AI, Cloud Innovation at Sapphire 2025</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP News Center</font>",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPM3ZQcktKUC1MX2xQZXF5V3c1SVhqVUh4SGF2eWxtajRlZTJjTUpuZHBCeGdyTTdGdHR6SVJCNUlhVGNzaUdvcEs0QzFBaEV1WFRSN280Y19BT052NzRjaDZseHQ5STYyc1ZTcGh3U0ZtT2l3d2doWVQ5ZlhaRUE1MjgzbzQ0by12Sk5tNnZwckJCeDgzMTJJSWg4clg5cnhkRDB3LW5xdmI2VWFwTHc?oc=5",
+      "date": "2025-05-29T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-btp:CBMiugFBVV95cUxQVDF3czhlVHc0aUJERktRUWFkRWNjZHBOYU9EMHNjQmtoT2lraFlkcTlKNUtfM0JUWFJzdnhhUVZwenRVbFdmMGhDWUFBbUNMRXdOblRsd3ZUcVNGdVpFOGpPVWljV3lGcDVJTWtwcFBweHZjZFFXTldfZXpUaDlrdjZoTGFoWlFfeVpsc1JJLUZPRFB1VGFVZnV5dnFEMEZWV0c5b0VVUXBQZHNTZTBsZUVwT2lLODlsVUE",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP and AWS launch co-innovation program to accelerate enterprise AI adoption - CIO",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiugFBVV95cUxQVDF3czhlVHc0aUJERktRUWFkRWNjZHBOYU9EMHNjQmtoT2lraFlkcTlKNUtfM0JUWFJzdnhhUVZwenRVbFdmMGhDWUFBbUNMRXdOblRsd3ZUcVNGdVpFOGpPVWljV3lGcDVJTWtwcFBweHZjZFFXTldfZXpUaDlrdjZoTGFoWlFfeVpsc1JJLUZPRFB1VGFVZnV5dnFEMEZWV0c5b0VVUXBQZHNTZTBsZUVwT2lLODlsVUE?oc=5\" target=\"_blank\">SAP and AWS launch co-innovation program to accelerate enterprise AI adoption</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CIO</font>",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVDF3czhlVHc0aUJERktRUWFkRWNjZHBOYU9EMHNjQmtoT2lraFlkcTlKNUtfM0JUWFJzdnhhUVZwenRVbFdmMGhDWUFBbUNMRXdOblRsd3ZUcVNGdVpFOGpPVWljV3lGcDVJTWtwcFBweHZjZFFXTldfZXpUaDlrdjZoTGFoWlFfeVpsc1JJLUZPRFB1VGFVZnV5dnFEMEZWV0c5b0VVUXBQZHNTZTBsZUVwT2lLODlsVUE?oc=5",
+      "date": "2025-05-22T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-btp:CBMia0FVX3lxTE4wdjY4Q2lpdHJ5eEt4VXEzR3M1alFsYTRybjZwNHdCNmJZazd4Q09LXzdhNHR2UkZna1FUS1J4bmJGTVF6QjExbk5pUkRGSS02THNKdlJFR3h3cDBlWnlIOUhnS2E0bGttb2k0",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Business AI: A Fundamental Change - IgniteSAP",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMia0FVX3lxTE4wdjY4Q2lpdHJ5eEt4VXEzR3M1alFsYTRybjZwNHdCNmJZazd4Q09LXzdhNHR2UkZna1FUS1J4bmJGTVF6QjExbk5pUkRGSS02THNKdlJFR3h3cDBlWnlIOUhnS2E0bGttb2k0?oc=5\" target=\"_blank\">SAP Business AI: A Fundamental Change</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">IgniteSAP</font>",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4wdjY4Q2lpdHJ5eEt4VXEzR3M1alFsYTRybjZwNHdCNmJZazd4Q09LXzdhNHR2UkZna1FUS1J4bmJGTVF6QjExbk5pUkRGSS02THNKdlJFR3h3cDBlWnlIOUhnS2E0bGttb2k0?oc=5",
+      "date": "2023-09-07T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-btp:CBMi2wFBVV95cUxNdFRxTlRTd1g4MDlFRnFJLWNyZmxMTzk3c3ZtMkZJRzNmNzRINF9zREJjVGN5dzB5TC1INmpRa0dvdmlsd0xNSUJNZEZINlNTbTRvRmdGYndyMU1qNDNCTnNDeWdvZnFpQnk2VlBZU0Y3NzZ2cHlVUU5DVm5lbXhsTjhXTUZaeTdnVm1oMmZKbjdudmJZQkJTVHY1RUphQVY3Vk0xWXpWUm5jdnNQaEJRT1RNY2I4OXJrV3NNWndkbjZ5UTZYOXE0Tk5fQy1WOFNsNC01eG93NVIzbTg",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP and NVIDIA to Accelerate Generative AI Adoption Across Enterprise Applications Powering Global Industries - SAP News Center",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxNdFRxTlRTd1g4MDlFRnFJLWNyZmxMTzk3c3ZtMkZJRzNmNzRINF9zREJjVGN5dzB5TC1INmpRa0dvdmlsd0xNSUJNZEZINlNTbTRvRmdGYndyMU1qNDNCTnNDeWdvZnFpQnk2VlBZU0Y3NzZ2cHlVUU5DVm5lbXhsTjhXTUZaeTdnVm1oMmZKbjdudmJZQkJTVHY1RUphQVY3Vk0xWXpWUm5jdnNQaEJRT1RNY2I4OXJrV3NNWndkbjZ5UTZYOXE0Tk5fQy1WOFNsNC01eG93NVIzbTg?oc=5\" target=\"_blank\">SAP and NVIDIA to Accelerate Generative AI Adoption Across Enterprise Applications Powering Global Industries</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP News Center</font>",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNdFRxTlRTd1g4MDlFRnFJLWNyZmxMTzk3c3ZtMkZJRzNmNzRINF9zREJjVGN5dzB5TC1INmpRa0dvdmlsd0xNSUJNZEZINlNTbTRvRmdGYndyMU1qNDNCTnNDeWdvZnFpQnk2VlBZU0Y3NzZ2cHlVUU5DVm5lbXhsTjhXTUZaeTdnVm1oMmZKbjdudmJZQkJTVHY1RUphQVY3Vk0xWXpWUm5jdnNQaEJRT1RNY2I4OXJrV3NNWndkbjZ5UTZYOXE0Tk5fQy1WOFNsNC01eG93NVIzbTg?oc=5",
+      "date": "2024-03-20T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-btp:CBMiVkFVX3lxTE1EdFRSSWlrQ1VnZm9qYWQtckNFLW80SkJJbUVKRVJvU3FqdjJjZ2VLR1paeGV2NWxtVE9DUG5iLTJpN0RKNXRkR005eDdodW52eW05Mm1R",
+      "source": "rss",
+      "sourceLabel": "News: SAP BTP AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP FUE for AI Agents - E3-Magazin",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EdFRSSWlrQ1VnZm9qYWQtckNFLW80SkJJbUVKRVJvU3FqdjJjZ2VLR1paeGV2NWxtVE9DUG5iLTJpN0RKNXRkR005eDdodW52eW05Mm1R?oc=5\" target=\"_blank\">SAP FUE for AI Agents</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">E3-Magazin</font>",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1EdFRSSWlrQ1VnZm9qYWQtckNFLW80SkJJbUVKRVJvU3FqdjJjZ2VLR1paeGV2NWxtVE9DUG5iLTJpN0RKNXRkR005eDdodW52eW05Mm1R?oc=5",
+      "date": "2025-09-04T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-rivals:CBMiqAFBVV95cUxPb2hpN1VHSXBabERyU09zOU5BRERDaW5KcEVJOXh1TU55bnNtdDBwMXVFeXhXLTNwTmlScms2bGF0NmhVMkZ0NXpSeDFrWHVYd3kybU5QRUtNa3pnQ2JCYXVlTmJnN2FLeHFyRmpMOTgtMXFScGJERjhsd1ZMVG9HV0ZyZ2cwMjVQekdyRmo1M1c1QkJhMnBjNWtxbkYtSUpWdHllMWtOVDM",
+      "source": "rss",
+      "sourceLabel": "News: SAP vs rivals",
+      "kind": "article",
+      "author": null,
+      "title": "Top 10 Mobile Procurement Apps: SAP, Coupa and Oracle - Procurement Magazine",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxPb2hpN1VHSXBabERyU09zOU5BRERDaW5KcEVJOXh1TU55bnNtdDBwMXVFeXhXLTNwTmlScms2bGF0NmhVMkZ0NXpSeDFrWHVYd3kybU5QRUtNa3pnQ2JCYXVlTmJnN2FLeHFyRmpMOTgtMXFScGJERjhsd1ZMVG9HV0ZyZ2cwMjVQekdyRmo1M1c1QkJhMnBjNWtxbkYtSUpWdHllMWtOVDM?oc=5\" target=\"_blank\">Top 10 Mobile Procurement Apps: SAP, Coupa and Oracle</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Procurement Magazine</font>",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPb2hpN1VHSXBabERyU09zOU5BRERDaW5KcEVJOXh1TU55bnNtdDBwMXVFeXhXLTNwTmlScms2bGF0NmhVMkZ0NXpSeDFrWHVYd3kybU5QRUtNa3pnQ2JCYXVlTmJnN2FLeHFyRmpMOTgtMXFScGJERjhsd1ZMVG9HV0ZyZ2cwMjVQekdyRmo1M1c1QkJhMnBjNWtxbkYtSUpWdHllMWtOVDM?oc=5",
+      "date": "2026-11-27T13:25:32.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "vs_competitors"
+      ]
+    },
+    {
+      "id": "rss:gnews-rivals:CBMilgFBVV95cUxOSjhiY0ZRUzZoc0ZPdHctR3Z5ZkhaSTBhb0ktcFFoUFk3dnYtc0Zrb2hmVzBCU2FKZFZNRGllQkhITzJiamhuemRfOE1ra2tySWtOYmhIT1dxc2R1U0h0VmlyNU9qVXU2a3ByTG5WTHJ0SlVFSElsVFk5U1QxNU0yS29aVUc4ZXlVdUZERlc1bUwtaWxlb1E",
+      "source": "rss",
+      "sourceLabel": "News: SAP vs rivals",
+      "kind": "article",
+      "author": null,
+      "title": "NTAP Stock Hits Record High: NetApp Expands Strategic Partnerships With SAP, Oracle, and Supermicro To Drive Cloud Infrastructure - Yahoo Finance",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMilgFBVV95cUxOSjhiY0ZRUzZoc0ZPdHctR3Z5ZkhaSTBhb0ktcFFoUFk3dnYtc0Zrb2hmVzBCU2FKZFZNRGllQkhITzJiamhuemRfOE1ra2tySWtOYmhIT1dxc2R1U0h0VmlyNU9qVXU2a3ByTG5WTHJ0SlVFSElsVFk5U1QxNU0yS29aVUc4ZXlVdUZERlc1bUwtaWxlb1E?oc=5\" target=\"_blank\">NTAP Stock Hits Record High: NetApp Expands Strategic Partnerships With SAP, Oracle, and Supermicro To Drive Cloud Infrastructure</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Yahoo Finance</font>",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSjhiY0ZRUzZoc0ZPdHctR3Z5ZkhaSTBhb0ktcFFoUFk3dnYtc0Zrb2hmVzBCU2FKZFZNRGllQkhITzJiamhuemRfOE1ra2tySWtOYmhIT1dxc2R1U0h0VmlyNU9qVXU2a3ByTG5WTHJ0SlVFSElsVFk5U1QxNU0yS29aVUc4ZXlVdUZERlc1bUwtaWxlb1E?oc=5",
+      "date": "2026-09-29T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "vs_competitors"
+      ]
+    },
+    {
+      "id": "rss:cio-sap:CBMie0FVX3lxTE5BQUZmLXg3aURRM0ZZLTlhdWREMl95M0VSR3JJZmpDYXZySFpfWW9NaEE2SEJDRlRULUp3S3pTTmthNVI1bDlkQlh2cjBzZjRKUWVMV1NrU1p2cS0tVDhYZjB0NW5xY1ZfVE54dklEd3lHZGlOU0FGMmZraw",
+      "source": "rss",
+      "sourceLabel": "News: CIO on SAP AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP leans on Databricks to unify business analytics in the cloud - CIO Dive",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTE5BQUZmLXg3aURRM0ZZLTlhdWREMl95M0VSR3JJZmpDYXZySFpfWW9NaEE2SEJDRlRULUp3S3pTTmthNVI1bDlkQlh2cjBzZjRKUWVMV1NrU1p2cS0tVDhYZjB0NW5xY1ZfVE54dklEd3lHZGlOU0FGMmZraw?oc=5\" target=\"_blank\">SAP leans on Databricks to unify business analytics in the cloud</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">CIO Dive</font>",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5BQUZmLXg3aURRM0ZZLTlhdWREMl95M0VSR3JJZmpDYXZySFpfWW9NaEE2SEJDRlRULUp3S3pTTmthNVI1bDlkQlh2cjBzZjRKUWVMV1NrU1p2cS0tVDhYZjB0NW5xY1ZfVE54dklEd3lHZGlOU0FGMmZraw?oc=5",
+      "date": "2025-02-13T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-hands-on-s-4hana-en-tu-celular-con/ba-p/14531309",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Inside Track Paraguay – Asunción 2026 | Hands On: S/4HANA en tu celular con SAP Build Apps",
+      "text": "<P>En el SAP Inside Track Paraguay – Asunción 2026 no todo fue escuchar charlas. En paralelo, una sala se convirtió en laboratorio: notebooks abiertas, celulares a mano y un desafío concreto. El Hands On \"SAP Build Apps: S/4HANA en tu celular\" propuso tener S/4HANA en el bolsillo sin escribir una línea de ABAP. Y lo cumplió: cada participante se fue con una app propia, funcionando en su teléfono.</P>",
+      "url": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-hands-on-s-4hana-en-tu-celular-con/ba-p/14531309",
+      "date": "2026-11-29T13:04:53.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/technology-blog-posts-by-sap/gross-pricing-in-procurement-combining-key-user-and-abap-developer/ba-p/14531223",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Gross Pricing in Procurement – Combining Key User and ABAP Developer Extensibility",
+      "text": "<P><STRONG>Introduction</STRONG></P><P>One of the recurring questions when implementing SAP Cloud ERP (SAP S/4HANA Cloud Public Edition) is how to address customer-specific business requirements while maintaining a clean core.</P><P>While standard business processes cover a wide range of requirements, local business practices sometimes require additional flexibility. In many cases, these requirements can be addressed by combining standard configuration with the extensibility capabilities available in SAP Cloud ERP.</P><P>In this blog, I would like to share a practical example from a customer engagement in Guatemala, where we addressed a specific procurement pricing requirement using extensibility.</P><P>The requirement was seemingly simple:&nbsp;<STRONG>allow purchasers to enter tax-inclusive prices (gross prices) when creating purchase orders instead of net prices.</STRONG></P><P>Beyond the actual pricing requirement, this example demonstrates how key user extensibility and ABAP developer extensibility can be combined to exchange information between different Business Add-Ins (BAdIs) using a session buffer.</P><P>Let’s look at the business challenge, the solution, and how it can b…",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/gross-pricing-in-procurement-combining-key-user-and-abap-developer/ba-p/14531223",
+      "date": "2026-11-28T18:24:09.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana",
+        "bdc"
+      ],
+      "tags": [
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/mass-data-run-for-sap-sales-amp-service-cloud-v2-built-the-clean-core-way/ba-p/14531174",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Mass Data Run for SAP Sales & Service Cloud V2 — Built the Clean Core Way",
+      "text": "<P>Mass Data Run Out was one of the most-used admin features in SAP Cloud for Customer — and is not part of SSC V2's core — by design. This post documents a BTP extension that brings it back: configurable business objects, customer-specific action APIs, scheduled batch execution, and record-level failure logging. Built clean core.</P>",
+      "url": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/mass-data-run-for-sap-sales-amp-service-cloud-v2-built-the-clean-core-way/ba-p/14531174",
+      "date": "2026-11-28T15:26:53.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -0.667,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:urn:sapinsider:post:b4376592-2ffb-4e57-b42a-37072567265a",
+      "source": "rss",
+      "sourceLabel": "SAPinsider",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Confirms Security Incident Impacting GitHub",
+      "text": "Although little information is currently available, and most of that information comes from press reporting rather than the company itself, SAP has confirmed that it detected suspicious activity and took steps to secure services after a reported intrusion into the company’s GitHub environment. SAP publishes source code for products and open-source projects on GitHub, although no information about which repositories were impacted or whether any code which was accessed was public or private is currently available.\n German news magazine Der Spiegel first reported the incident on November 26th, allowing it to fly under the radar for those in many regions due to the focus on the US Thanksgiving holiday and accompanying Black Friday sales. The initial report cited an internal message to SAP employees which stated that SAP had detected suspicious activity in its GitHub environment and asked employees to verify whether they needed to change their credentials.\n Information available suggests that the attackers stole authentication tokens belonging to SAP employees and used them to either copy or alter source code on GitHub. Authentication tokens act as a secure alternative to using a passwo…",
+      "url": "https://sapinsider.org/blogs/sap-confirms-security-incident-impacting-github/",
+      "date": "2026-11-29T04:07:05.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi1AFBVV95cUxPTVRaaGJUajA0UmxzRlNHd3pSeGRBRk9jOUR4Q2hiaTBhdDJQSTJlVElFbF83VFNHaUNyeERyeXZBLWRILWpobGhmSm9fTk1BRkM3THR1MHdlaTJ6RmRJSG1EaDB3MEQwZkFuMkpudDJrOGo0cC1WQ2RMbXpPcVVGVFNMVlZ5WUMxWjUtLXFiajFGckNhMU5md2ZuTmM1UWx6QktzVXhQb2ZFVGdhTlhyc21JUVJMdS1kUC1pT3ZLWnJYeEJCOWtxemFoQ1NhTUFWcEV2Rg",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Re: Month-end close and AI agents: which steps would you actually hand over? - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTVRaaGJUajA0UmxzRlNHd3pSeGRBRk9jOUR4Q2hiaTBhdDJQSTJlVElFbF83VFNHaUNyeERyeXZBLWRILWpobGhmSm9fTk1BRkM3THR1MHdlaTJ6RmRJSG1EaDB3MEQwZkFuMkpudDJrOGo0cC1WQ2RMbXpPcVVGVFNMVlZ5WUMxWjUtLXFiajFGckNhMU5md2ZuTmM1UWx6QktzVXhQb2ZFVGdhTlhyc21JUVJMdS1kUC1pT3ZLWnJYeEJCOWtxemFoQ1NhTUFWcEV2Rg?oc=5\" target=\"_blank\">Re: Month-end close and AI agents: which steps would you actually hand over?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPTVRaaGJUajA0UmxzRlNHd3pSeGRBRk9jOUR4Q2hiaTBhdDJQSTJlVElFbF83VFNHaUNyeERyeXZBLWRILWpobGhmSm9fTk1BRkM3THR1MHdlaTJ6RmRJSG1EaDB3MEQwZkFuMkpudDJrOGo0cC1WQ2RMbXpPcVVGVFNMVlZ5WUMxWjUtLXFiajFGckNhMU5md2ZuTmM1UWx6QktzVXhQb2ZFVGdhTlhyc21JUVJMdS1kUC1pT3ZLWnJYeEJCOWtxemFoQ1NhTUFWcEV2Rg?oc=5",
+      "date": "2026-11-28T17:49:03.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi1AFBVV95cUxQaERSYlRVSi1abjd3UWx2V3N4b0FwU3YwaHVCSDRYaDhZX3I3M2xCSE1tTFQwbDNwelI5ck9CVkRWckFSeDZFTzI0ZXhHT1dWXzFIX3VKUmNvUTFRbHRhMDFwYno0SVRKZWhQYS1xeG90eEtuTzVmcUg3NlZWTlE0YmpHeVF6ZkY1SUN6czl0bGlzNmtTRWhOQ2hhR1hoNnphb090OVRhQVhHVjRWQkJXM1Z0cTZJOV9YYlFjMGdTMXFfcUlHalpBOVJzLWRkQkphWllqaA",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Gross Pricing in Procurement – Combining Key User and ABAP Developer Extensibility - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaERSYlRVSi1abjd3UWx2V3N4b0FwU3YwaHVCSDRYaDhZX3I3M2xCSE1tTFQwbDNwelI5ck9CVkRWckFSeDZFTzI0ZXhHT1dWXzFIX3VKUmNvUTFRbHRhMDFwYno0SVRKZWhQYS1xeG90eEtuTzVmcUg3NlZWTlE0YmpHeVF6ZkY1SUN6czl0bGlzNmtTRWhOQ2hhR1hoNnphb090OVRhQVhHVjRWQkJXM1Z0cTZJOV9YYlFjMGdTMXFfcUlHalpBOVJzLWRkQkphWllqaA?oc=5\" target=\"_blank\">Gross Pricing in Procurement – Combining Key User and ABAP Developer Extensibility</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQaERSYlRVSi1abjd3UWx2V3N4b0FwU3YwaHVCSDRYaDhZX3I3M2xCSE1tTFQwbDNwelI5ck9CVkRWckFSeDZFTzI0ZXhHT1dWXzFIX3VKUmNvUTFRbHRhMDFwYno0SVRKZWhQYS1xeG90eEtuTzVmcUg3NlZWTlE0YmpHeVF6ZkY1SUN6czl0bGlzNmtTRWhOQ2hhR1hoNnphb090OVRhQVhHVjRWQkJXM1Z0cTZJOV9YYlFjMGdTMXFfcUlHalpBOVJzLWRkQkphWllqaA?oc=5",
+      "date": "2026-11-28T18:24:24.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:undefined:CBMiuwFBVV95cUxPRmpVWFdGOTFOdGlWdURvMXo3YTluTUozR3pwRjJRQW9qYmFFNXRleUpObzJ1WF9LeTVmUklmZWx3VkVWaU1SenQ2MzhWSjFXRHlRa1N4c2FMajBsczRoX2NZcWVTWExKNWFSeUdkZUtuYTk5QmJGMEE5SUpKeWFUOGVuTXAtWUdKZHE5NnJtUGx1aHZJQ2VYYURWZDhxVHFFN2MxdEtiRmpRYTYyVlV2WmtXcnNHemJnMnBv",
+      "source": "rss",
+      "sourceLabel": "SAP Community: BDC",
+      "kind": "article",
+      "author": null,
+      "title": "Solved: SAP Business Data Cloud - Certifictaion - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRmpVWFdGOTFOdGlWdURvMXo3YTluTUozR3pwRjJRQW9qYmFFNXRleUpObzJ1WF9LeTVmUklmZWx3VkVWaU1SenQ2MzhWSjFXRHlRa1N4c2FMajBsczRoX2NZcWVTWExKNWFSeUdkZUtuYTk5QmJGMEE5SUpKeWFUOGVuTXAtWUdKZHE5NnJtUGx1aHZJQ2VYYURWZDhxVHFFN2MxdEtiRmpRYTYyVlV2WmtXcnNHemJnMnBv?oc=5\" target=\"_blank\">Solved: SAP Business Data Cloud - Certifictaion</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRmpVWFdGOTFOdGlWdURvMXo3YTluTUozR3pwRjJRQW9qYmFFNXRleUpObzJ1WF9LeTVmUklmZWx3VkVWaU1SenQ2MzhWSjFXRHlRa1N4c2FMajBsczRoX2NZcWVTWExKNWFSeUdkZUtuYTk5QmJGMEE5SUpKeWFUOGVuTXAtWUdKZHE5NnJtUGx1aHZJQ2VYYURWZDhxVHFFN2MxdEtiRmpRYTYyVlV2WmtXcnNHemJnMnBv?oc=5",
+      "date": "2026-02-21T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMizwFBVV95cUxQbjdvd2tkblFBMkZkQ2FLcDFFT0NhSGZTdnV4LURYRGVYeEZrZFhwTmFja3Q2aThYYmZTMTJUUk0wWmZ5Nmxua3E3TXpQdWlnMmpWZFdLTU9wRWJpaFBmT0RTNUxFYVp4amVrRnl1U29oSzc4MHJKaDRSNkdRM0FfbmRJd2JuOHJZWnYzcjNsOGt0ZHI3T09fb2lKV3NQczlqNGY3c3ZXYi1TbW54WG40VXNGV2hHZkk5dmdDMG1OaVZpZTN0cDdWWlM1MkEybjQ",
+      "source": "rss",
+      "sourceLabel": "SAP Community: BDC",
+      "kind": "article",
+      "author": null,
+      "title": "Cannot see Formation option under Data Provider while creating dataprovider profile in Datasphere - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxQbjdvd2tkblFBMkZkQ2FLcDFFT0NhSGZTdnV4LURYRGVYeEZrZFhwTmFja3Q2aThYYmZTMTJUUk0wWmZ5Nmxua3E3TXpQdWlnMmpWZFdLTU9wRWJpaFBmT0RTNUxFYVp4amVrRnl1U29oSzc4MHJKaDRSNkdRM0FfbmRJd2JuOHJZWnYzcjNsOGt0ZHI3T09fb2lKV3NQczlqNGY3c3ZXYi1TbW54WG40VXNGV2hHZkk5dmdDMG1OaVZpZTN0cDdWWlM1MkEybjQ?oc=5\" target=\"_blank\">Cannot see Formation option under Data Provider while creating dataprovider profile in Datasphere</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQbjdvd2tkblFBMkZkQ2FLcDFFT0NhSGZTdnV4LURYRGVYeEZrZFhwTmFja3Q2aThYYmZTMTJUUk0wWmZ5Nmxua3E3TXpQdWlnMmpWZFdLTU9wRWJpaFBmT0RTNUxFYVp4amVrRnl1U29oSzc4MHJKaDRSNkdRM0FfbmRJd2JuOHJZWnYzcjNsOGt0ZHI3T09fb2lKV3NQczlqNGY3c3ZXYi1TbW54WG40VXNGV2hHZkk5dmdDMG1OaVZpZTN0cDdWWlM1MkEybjQ?oc=5",
+      "date": "2025-06-10T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -0.667,
+      "voice": "press",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "gh:6678077159",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "saga",
+      "title": "Align SAP TSM curriculum with Tokyo job requirements",
+      "text": "## Summary\n\n- Align the SAP IT Service Consultant / Technical Service Manager curriculum with the SAP Tokyo TSM role requirements.\n- Expand the SAP Business AI lesson with clear boundaries between Embedded AI, Joule, Joule Agents, Joule Studio, AI Core, Generative AI Hub, HANA Cloud and Integration Suite.\n- Add practical coverage of enterprise RAG, request-time entitlement filtering, Agent tool contracts, side-effect controls, idempotency, business-state read-back, AI governance, evaluation and TSM operating scenarios.\n- Add three Diagram Design figures to the SAP Business AI lesson:\n  - SAP Business AI product and platform architecture\n  - Enterprise RAG data flow and authorization boundary\n  - Agent read-only vs. side-effect execution governance\n- Keep editable/self-contained HTML sources under `docs/diagrams/`; publish matching SVG assets under `public/diagrams/` and embed them in the lesson.\n- Add SAP official references to the Business AI lesson index entry.\n- Align all SAP main-lesson reference headings with the required `## 参考资料` contract, including four previously missed articles.\n- Align eight article H1 headings with their KnowledgeNode labels and clarify the cloud-infras…",
+      "url": "https://github.com/saga/ai-interview-questions/pull/11",
+      "date": "2026-11-29T11:19:46Z",
+      "engagement": 5,
+      "query": "SAP Joule in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "bdc",
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "data-readiness",
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai",
+        "partner_views",
+        "bdc_cloud",
+        "customer_sat"
+      ]
+    },
+    {
+      "id": "gh:6675983596",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "xulang-org",
+      "title": "perf(engine): Wave 3 Batch 10 - core CPU hotspots & P0/P1 correctness fixes",
+      "text": "## Summary\nWave 3 Batch 10 optimizes CPU hot paths across spatial indexing, UI tree traversal/event routing, 3D physics (`RigidWorld3D`, `JointedWorld3D`, `XpbdWorld3D`, `CapsuleWorld3D`, `StaticBvh3D`, `SoftBody`), 3D navigation (`CrowdSolver3D`, `TiledNavMesh3D`, `NavObstacleManager`, funnel smoothing), modeling bevel topology, and `MikkTSpace`, while fixing P0/P1 correctness bugs found in audit.\n\n### Key Optimizations & Correctness Fixes\n- **`foundation/spatial/mod.xu`**: O(1) free-list cursor stacks (`free_slots_count`/`free_buckets_count`), `slot_count` + O(1) swap-remove in `SpatialBucket2D`/`3D`, value-struct `CellRange2D`/`CellRange3D` replacing `[]int` allocations.\n- **`integration/ui/tree.xu`**: Intrusive child/sibling links (`first_child`/`last_child`/`next_sibling`, `&UiNode` borrows), cached paint/hit order (`paint_all`/`paint_hit`/`paint_dirty`), skip `hit_test` while `dragging_id > 0`, and fixed modal/focus/hover state in `add_modal(..., true)` & `set_visible` ancestor hiding.\n- **`physics3d/bvh.xu`, `capsule_character.xu`, `xpbd.xu`, `softbody.xu`**: Front-to-back `StaticBvh3D.query_ray`, non-allocating `query_aabb_into`, 15% axis-hysteresis + `mins` scratch in `Sap…",
+      "url": "https://github.com/xulang-org/nexus/pull/24",
+      "date": "2026-11-29T07:07:05Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": -0.412,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.36,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6677196661",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "issue",
+      "author": "eitri-edd",
+      "title": "[Critical scan] 29 Nov 2026: a stolen developer credential gets round review — PR-triggered checks and AI reviewers are not a gate (Concepts, Tech Radar, Maturity; severity 5, High 14/15)",
+      "text": "## Summary\n\nThis is a critical-only scan of recent X discussion for the Concepts, Tech Radar and Maturity pages, taken on 29 November 2026. Every candidate was given a severity from 1 to 5, defined below. Only severity 5 (Critical) items are compiled here, and **one item reached Critical**. It affects all three pages, so its changes are grouped by page under one finding.\n\n**C1: a stolen developer credential gets round review.** Checks that run on a pull request run before anyone reviews it, and an AI reviewer is not a security control. Severity 5; `review.md` score High, 14/15.\n\n- Between 19 and 27 November 2026, 1Password and Todoist disclosed attacks that started with a stolen developer credential for source control (GitHub, in 1Password's case). SAP confirmed an incident that the press reports followed the same pattern; SAP has not confirmed those details. From there the attackers reached source code, then the automation, then production systems or code.\n- At Todoist, the attacker's pull requests were never merged. The company's CTO says the data was taken \"when workflows run on the PR itself\". The company's own AI code reviewer, which runs several current models, \"reviewed them…",
+      "url": "https://github.com/eitri-edd/AI-PDLC/issues/189",
+      "date": "2026-11-29T09:38:52Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6673784512",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "fr0ster",
+      "title": "fix(llm-only): facts to remember in the conversation are not an action",
+      "text": "## Summary\n\nThe LLM-only guard's classifier read \"remember these facts\" as storing collection documents and refused the turn, although the conversation (session history collection) keeps such facts.\n\n- `srv/lib/llm-only-guard.ts`: one sentence added to the classifier instruction — telling the assistant facts to remember, note or keep for later in this conversation is not an action; only an explicit request to save them in a collection is.\n- Unit test for the instruction; CHANGELOG entry.\n\n## Evidence (live calls, SAP AI Core foundation deployment of the classifier model, 10 runs each)\n\n| Request | old instruction: action | new instruction: action |\n|---|---|---|\n| Remember these project facts … | 7/10 | 0/10 |\n| Запам'ятай: … (Ukrainian) | 10/10 | 0/10 |\n| Save these facts into my project collection | — | 10/10 |\n| Create class ZCL_DEMO in package $TMP | — | 10/10 |\n\nFound by the history-through-RAG check on the PoC deployment of 12.3.0 (turn 1 was refused; recall in turn 4 still worked from the session history collection).\n\n## Test plan\n- [x] `npx jest test/unit/llm-only-guard.test.ts` (37 passed)\n- [x] biome check, `tsc --noEmit`\n\n🤖 Generated with [Claude Code](https://claude.co…",
+      "url": "https://github.com/fr0ster/cloud-llm-hub/pull/249",
+      "date": "2026-11-29T02:12:35Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [
+        "competition",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "gh:6669828371",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "oblomov-dev",
+      "title": "Add an OpenAI-compatible provider, z2ui5_cl_agent_llm_openai",
+      "text": "abap2UI5's core removes its own language model seam (`z2ui5_if_ui5_llm`, shipped in 1.150.0 and 1.151.0 - abap2UI5/abap2UI5, branch `claude/epic-galileo-dn2lh4`); an app that calls a model is pointed at this addon now. The one provider the core had and this addon lacked is an OpenAI-compatible one, so it is added here as a `z2ui5_if_agent_llm`.\n\n`z2ui5_cl_agent_llm_openai` - a Chat Completions endpoint (OpenAI, Ollama, LM Studio, vLLM, LiteLLM, a gateway in front of SAP AI Core):\n\n- chosen by entering `Z2UI5_CL_AGENT_LLM_OPENAI` as the provider class in the agent settings; model is mandatory (no default)\n- URL default `https://api.openai.com/v1/chat/completions`, with a destination the path below it; key as `Authorization: Bearer`, may be empty\n- system prompt as the first message; a schema as `response_format` `json_schema`; the effort is not sent (only some models take `reasoning_effort`)\n- `finish_reason` `stop` / `length` / `content_filter` and a message with a `refusal` map onto `end_turn` / `max_tokens` / `refusal`, so the wrapper's checks apply unchanged\n- error text read from `{\"error\":{\"message\"}}` and Ollama's `{\"error\":\"...\"}`; 408/429/5xx retryable\n\nREADME (provider tab…",
+      "url": "https://github.com/abap2UI5-addons/abap-agent-runtime/pull/38",
+      "date": "2026-11-28T18:52:59Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "partners",
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "gh:6667456121",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "fr0ster",
+      "title": "chore(release): v12.3.0",
+      "text": "Release v12.3.0.\n\n### Added\n- Deployment-wide reasoning effort with optional per-role overrides (#247).\n\n### Fixed\n- OpenAI reasoning models on SAP AI Core use tools through the Responses API (llm-agent 35.7.0); opaque provider reasoning stays out of dialogue state, logs and context capture (#247).\n- Sampling parameters reach every model as configured; a SAP AI Core deployment that rejects one is remembered and served without it; llm-agent session logs no longer carry opaque provider reasoning (llm-agent-libs 38.3.1, openai-llm 30.16.1, sap-aicore-llm 31.3.1, llm-agent-server-libs 34.4.1).\n\n### Changed\n- CI cancels superseded runs of a pull request (#246).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01XYkyQEdyZsJM7Yjn8H1LzB",
+      "url": "https://github.com/fr0ster/cloud-llm-hub/pull/248",
+      "date": "2026-11-28T15:36:27Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "gh:6669058099",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "oblomov-dev",
+      "title": "The editor as a playground: the class as source, five samples, export with a call",
+      "text": "Follow-up to #2. The class of a form is on screen as source now, and the editor reads everything from it.\n\n## What changes\n\n- **A code editor with the definition part of the class** (`sap.ui.codeeditor.CodeEditor`, ABAP highlighting) is the left pane. It is the model: the fields a form can name are read from its declarations on every roundtrip, and the preview prints with sample values for them. The pane switches between the class, the elements of the form and the fields of the class.\n- **The editor never creates a class.** The data of the preview is a structure made with RTTI from the declarations (`z2ui5_cl_pdf_source=>sample_data`) and filled with sample values. So the class need not exist - not in the browser build, not on the system.\n- **Five samples** (`Samples`, `z2ui5_cl_pdf_samples`): a delivery note that flows and the same one drawn, an invoice with totals that follow its table, a business letter, a certificate in landscape. Each is the definition of a class and a form; tests hold a form to its class (every placeholder a declared field, every table a declared table, each prints on one page).\n- **Export** shows two sources, each with a copy button: the **whole class** - th…",
+      "url": "https://github.com/abap2UI5-addons/pdf-forms/pull/3",
+      "date": "2026-11-28T17:37:29Z",
+      "engagement": 0,
+      "query": "SAP Business Data Cloud in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:6680366975",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "fr0ster",
+      "title": "interfaces-adt 34.2.0: an include's main programs on ABAP cloud",
+      "text": "## What\n\n`mainPrograms` joins the ABAP cloud table's `PROG/I` row, so a cloud client can read an include's main programs (for mcp-abap-adt `GetMainPrograms` on cloud). 25.0.1 left it off that row as unmeasured.\n\n## Measured (ABAP cloud trial, 2026-11-29, read only)\n\n`GET /sap/bc/adt/programs/includes/%2FAIF%2FCONTACT_LIST_TOP/mainprograms` with `Accept: application/vnd.sap.adt.programs.includes.mainprograms+xml` answers 200 and names `/AIF/CONTACT_LIST`. Delivered programs and includes exist on ABAP cloud and are readable; only creating them is not.\n\n## Release\n\ninterfaces-adt 34.2.0, a minor: one operation added to a table row. Approved by the owner, to ship before the clients 49 tag set.\n\n## Verified\n\n- Tests first: `adtTypeTables.ts` asserts `AdtTypeCodeWith<'cloud', 'mainPrograms'>` is `'PROG/I'` (red before the table change); the recorded cloud table (`adtTypeRecorded.ts`) lists it.\n- `npm run check` and `lint:check` green.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_013FwzVzuPQdYVh3bHZmipzj",
+      "url": "https://github.com/fr0ster/mcp-abap-adt-interfaces/pull/211",
+      "date": "2026-11-29T15:12:32Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0.667,
+      "stance": "positive",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:6680343399",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "greltel",
+      "title": "Technical debt score and clean core share",
+      "text": "Steps 8 and 9 of the roadmap to 0.7, the start of 0.5.\n\n## What changes\n\n- **Core** (4 new unit tests, 50 in all):\n  - `ASSESSMENT-DEBT_SCORE` = B × 1 + C × 3 + D × 10, from the constants `DEBT_WEIGHT`. These are this tool's weights, not SAP's.\n  - `SUMMARY_LINE-DEBT_SCORE` sums the debt score per level.\n  - `CLEAN_CORE_SHARE( summary )` gives the objects at level A or B, in percent.\n- **Report 1.9:**\n  - new column \"Debt score\";\n  - each summary line ends with `; debt score N`;\n  - the total line also gives `clean core share X %`;\n  - the column \"Upgrade findings\" gets the short header \"Upgrades\" (it was cut to \"Upgrade fi\").\n- **Step 9 (docs only):** SAP Cloud ALM counts only \"focus object types\", the types that carry logic and no dictionary objects. The default object types of the report (CLAS, INTF, PROG, FUGR, DDLS, BDEF, ENHO) already follow this. README and guide explain it. SAP's exact list was not retrievable, so this rests on the principle only.\n\n## Test in the system\n\n| ID | What to do | Expected |\n|---|---|---|\n| K1 | Pull, activate; ABAP Unit `Z_CCR_CORE` | **50** green |\n| K2 | Report: reference run, `/HEC1/CP_NCDD*`, local usage data | Level lines end with a debt sco…",
+      "url": "https://github.com/Nexform/clean-core-readiness/pull/41",
+      "date": "2026-11-29T15:10:20Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "data-readiness",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "gh:6677849049",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "stacknoise",
+      "title": "feat: lock stage 2 for projects without a language that has it",
+      "text": "<!-- claude-projects-attribution: {\"github_login\":\"stacknoise\"} -->\n_Requested by **Anton** · [project thread](https://claude.ai/code/project/chan_01BurfeyeHWcU615RsoB5poQ?thread=cmsg_01BurfeyeHWcU615RsoB5poQ3zUdLnWNiqsPR4MPdt7Sjw)_\n\n## Was ändert sich?\n\nWenn ein Projekt gescannt wurde und keine seiner Sprachen eine genaue Prüfung (Stufe 2) hat, lässt sich Stufe 2 nicht mehr einschalten:\n\n- **Oberfläche:** Schalter und Knopf „Einschalten“ sind ausgegraut, mit Tooltip, warum. Der Zustand heißt „nicht möglich“.\n- **Konsole und Server:** `codeskimr level2 confirm` und das Bestätigungsfenster lehnen mit `PRJ-504` ab, bevor etwas gefragt oder geöffnet wird. Ausschalten bleibt möglich. MCP kann Stufe 2 ohnehin nicht bestätigen.\n- Ein Projekt, das noch nie gescannt wurde, wird nicht gesperrt.\n- **Text „Letzter Lauf von Stufe 2“:** Ist Stufe 2 beim Scan gar nicht gelaufen, steht jetzt „Letzter Scan: … Stufe 2 ist dabei nicht gelaufen“.\n- **JavaScript im Screenshot** war korrekt (JavaScript hat einen Indexer, ABAP keinen).\n\n## Technik\n\n- Neuer Zustand `no_language`, neuer Fehlercode `PRJ-504`, Port `Level2Coverage` als gemeinsame Prüfung.\n- ADR 0128, Blueprint 10.2 angepasst (Label `bluepri…",
+      "url": "https://github.com/stacknoise/CodeSkimr/pull/921",
+      "date": "2026-11-29T10:54:01Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:6675222231",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "roviedoCL",
+      "title": "feat(skills): add SAP category (4 skills from dozimple-labs/sap-skills)",
+      "text": "## Summary\n\nAdds a new **`sap`** skills category with four external skills (pinned via `source.json`) from [dozimple-labs/sap-skills](https://github.com/dozimple-labs/sap-skills), Apache-2.0. There are no SAP / ABAP components in the catalog yet.\n\n| Skill | What it does |\n|---|---|\n| `sap/s4hana-atc-remediation` | How to resolve ATC findings from S/4HANA readiness checks (simplification items, SAP notes, typical code patterns) |\n| `sap/abap-750-compatible` | Writing ABAP that compiles on ECC 6.0 / NetWeaver 7.50: which modern syntax is available and which is not |\n| `sap/sap-transport-risk-checklist` | Checklist to assess the risk of a transport request before importing it to QA or production |\n| `sap/sap-spec-driven-development` | Spec-driven development adapted to custom SAP ABAP work |\n\nAll four are knowledge-only: Markdown, no scripts, no hooks, no network calls, and no connection to any SAP system. Status in SAP's own skills catalog ([skills.cloud.sap](https://skills.cloud.sap)):\n\n- `s4hana-atc-remediation`: **accepted and published by SAP**: [skills.cloud.sap/skills/dozimple-labs/sap-skills/s4hana-atc-remediation](https://skills.cloud.sap/skills/dozimple-labs/sap-skills/s4han…",
+      "url": "https://github.com/davila7/claude-code-templates/pull/1772",
+      "date": "2026-11-29T05:24:46Z",
+      "engagement": 3,
+      "query": "abap ai in:title,body",
+      "sentiment": -0.667,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6677708479",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "oblomov-dev",
+      "title": "Take a class's local classes: .clas.locals_imp.abap and .clas.locals_def.abap",
+      "text": "A class's local classes and local types are now includes of it, the same way its test include is: `<class>.clas.locals_imp.abap` and `<class>.clas.locals_def.abap`. abaplint resolves a local class only from its own include, so until now a class with local classes (for example ui-kit's ajson copy `z2ui5_cl_gui_ajs`) could not be brought into the playground at all.\n\n## What changes\n\n- `src/editor/files.mjs`: `parseName( )` answers `include: \"locals_imp\"` / `\"locals_def\"`. Like the test include, they have no sidecar of their own, need their class open, are closed or renamed together with it, and can never be the first file. The strip's `+` gives each one a skeleton.\n- Share links, `?src=`, gists, the abapGit export's README, the debugger's labels and the AI Agent's file rules all accept the two new names.\n- `src/editor/transpile-core.mjs`: the transpiler makes one `<class>.clas.locals.mjs` chunk out of both includes.\n  - **Order:** the class's chunk points to that chunk by file name only, with no class name. A local class that inherits from its own class points back by name. `ordered( )` now reads a name as the class's own chunk, never one of its includes, and puts the locals chunk ri…",
+      "url": "https://github.com/abap2UI5/browser-playground/pull/202",
+      "date": "2026-11-29T10:37:53Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": -0.667,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "gh:6675373857",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "Ben-Home",
+      "title": "skills: Nov 28 evening sweep - 14 guides across standards, deep engineering and regulated practice",
+      "text": "Skills-monitor cron run for 2026-11-28 22:05 MST.\n\nStanding 20-query window: 887 unique listings, 72 uncovered rows, 182 partial rows, 0 failed queries, 286 uncovered installs with a 53-install top row, so the window carried no convertible cluster.\n\nFresh 130-lane probe on standards and protocols, deep engineering domains, regulated compliance practice, non-English business operations and specialized professional practice: 4,613 unique rows across 2,175 sources, 0 failed lanes, 1,569 sources with no catalog page (42,260 uncovered installs), 20 reachability checks, 30 exact-source sizes. Every published publisher read 3.5x to 20.7x above its probe row.\n\n14 publisher guides, 494 indexed listings, 51,559 combined installs, 0 Green / 8 Yellow / 6 Orange:\n- trilwu/secskills 8,579 (92)\n- factorialco/factorial-code-skills 6,216 (15)\n- keboola/ai-kit 5,736 (32)\n- crawlora-org/crawlora-skills 4,199 (96)\n- likweitan/abap-skills 4,125 (19)\n- dingtalk-real-ai/dingtalk-workspace-cli 3,840 (32)\n- awslabs/hcls-agent-skills 3,654 (43)\n- kivacore/agent-skills 3,080 (55)\n- ngrok/skills 2,580 (10)\n- harperaa/secure-claude-skills 2,395 (12)\n- arpitg1304/robotics-agent-skills 2,306 (19)\n- open-medica/o…",
+      "url": "https://github.com/CorpusIQ/corpusiq-docs/pull/590",
+      "date": "2026-11-29T05:45:49Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": -0.667,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6675055808",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "fr0ster",
+      "title": "interfaces-adt 34.1.0: the navigation target's source body",
+      "text": "## What\n\n`IAdtNavigationTargetOptions.source?: string | undefined`: the include's source, sent as the navigation request's `text/plain; charset=utf-8` body. For mcp-abap-adt #401, where a local class's definition start comes from SAP's navigation with the include's source as the body.\n\nMeasured on premise (2026-11-29, read-only, logged off): with the source as the body, a local class's outline link navigates to `CLASS … DEFINITION`; without it, to `CLASS … IMPLEMENTATION`.\n\n## Release\n\ninterfaces-adt 34.1.0, a minor: an optional field, approved by the owner. Published before the clients 49 tag set, whose adt-clients sends the body.\n\n## Verified\n\n- Tests first: the typecheck fixture (`outlineNavigation.ts`) with and without `source`, and a non-text `source` refused, failed before the field and passes after.\n- `npm run check` (build, test:check, surface, graph, errors, packed, publish) and `lint:check`, green locally.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_013FwzVzuPQdYVh3bHZmipzj",
+      "url": "https://github.com/fr0ster/mcp-abap-adt-interfaces/pull/210",
+      "date": "2026-11-29T05:01:55Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": -0.667,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6670230204",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "oblomov-dev",
+      "title": "Split the model service, close the HTTP handler, open every class, take history out of comments",
+      "text": "# Description\n\nFour structural changes and a clean-up, in separate commits:\n\n**1. The model service is four classes** (`88cf339`). `z2ui5_cl_ui5_srv_model` (4,200 lines) keeps the attribute table (dissolve, binding search). Three classes work on it:\n- `z2ui5_cl_ui5_srv_model_out`: ABAP to JSON, the fast path, the snapshot\n- `z2ui5_cl_ui5_srv_model_in`: JSON to ABAP, whole values and deltas\n- `z2ui5_cl_ui5_srv_model_db`: the S-RTTI payloads and the restore of the draft's references\n\nThe parts depend on the model, never the reverse. A facade on the model would be a cycle, which `cyclic_oo` refuses, so `app_cont` and the serializer create the part they need. The fast-path tests moved to the test include of `_out`.\n\n**2. The GET side of the HTTP handler is Layer 1** (`88cf339`). The page, the bundles, ETags, the CSP hash and their caches moved unchanged into `z2ui5_cl_ui5_http_get`. The one exception is `_cci_class`, which now reads the prefix from its own class name.\n\n**3. The handler's contract is what installations use** (`8a82eaf`, BREAKING, maintainer decision, no deprecation release, api-snapshot exception 17). The public section keeps `run( )`, `factory( )`, `factory_cloud( )`, …",
+      "url": "https://github.com/abap2UI5/abap2UI5/pull/3100",
+      "date": "2026-11-28T19:33:33Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0.667,
+      "stance": "positive",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:5769369745",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "oblomov-dev",
+      "title": "Unify the README with the abap2UI5-addons style, bump abaplint to 2.120.71",
+      "text": "Part of an org-wide change: every repository of abap2UI5-addons gets the same README head, the same badges and the same section order, so it is clear at first sight what a repo does, who it is for and how to install it - and that it belongs to the organization. Reference: https://github.com/abap2UI5-addons/abap-cloud-gui/pull/11\n\n## The standard\n- Title = repository name\n- Badge line 1 (identity): `abap2UI5-addons | app / library / connector / template`, `ABAP | <releases the CI checks>`, `requires abap2UI5` (+ other addons), `License`\n- Badge line 2 (CI): shields.io workflow-status badges with uniform labels plus the linter endpoint badges - build-rename is no longer shown\n- A bold one-sentence claim, 2-4 sentences for whom, then \"> Part of abap2UI5-addons\"\n- Sections: Why → Installation (Requirements / Steps / Start) → Usage → the existing detail sections → Development → Contributing → License\n\n## This repository\n- Type `app`, ABAP `Cloud | Standard ≥ 7.50`, requires layout-management and selection-screen (install order abap2UI5 → layout-management → selection-screen → se16n)\n- Start `?app_start=z2ui5_cl_tm_se16_01`; Usage describes the steps Load → select-options / variants → la…",
+      "url": "https://github.com/abap2UI5-addons/legacy-se16n/pull/26",
+      "date": "2026-10-08T21:47:29Z",
+      "engagement": 1,
+      "query": "abap ai in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:5801617082",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "oblomov-dev",
+      "title": "Enable 136 more abaplint rules",
+      "text": "`abaplint.jsonc` (ABAP Standard) now also runs the rest of the rule set that abap2UI5's own `abaplint.jsonc` enables, with abap2UI5's settings. These are the rules that have no finding here today, so the PR changes no ABAP code. They are appended under one comment. `.github/abaplint/abap_cloud.jsonc` stays syntax-only.\n\nMeasured with abaplint 2.120.73 against `main`: every rule abap2UI5 enables (except `object_naming`, the `cds_*` naming/syntax rules and `smim_consistency`) was run over this repository.\n\n## Added rules (136)\n\n`7bit_ascii`, `add_test_attributes`, `aff_and_xml`, `allowed_object_naming`, `ambiguous_statement`, `avoid_use`, `begin_single_include`, `call_transaction_authority_check`, `catch_and_raise`, `cds_association_name`, `cds_field_order`, `cds_parser_error`, `chain_mainly_declarations`, `change_if_to_case`, `check_abstract`, `check_comments`, `check_text_elements`, `check_transformation_exists`, `classic_exceptions_overlap`, `clear_exporting_parameters`, `cloud_types`, `colon_missing_space`, `constant_classes`, `constructor_visibility_public`, `contains_tab`, `cyclic_oo`, `cyclomatic_complexity`, `db_operation_in_loop`, `description_empty`, `dynpro_checks`, `easy_…",
+      "url": "https://github.com/abap2UI5-addons/legacy-se16n/pull/28",
+      "date": "2026-10-11T13:44:36Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": -1,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.29000000000000004,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:6667417300",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "issue",
+      "author": "oisee",
+      "title": "osabap: a packed field declared at report level is not a field of the converted class",
+      "text": "`node tools/gogen/osabap.mjs` on a report with a packed field at report level does not build:\n\n```abap\nREPORT zcomp.\nDATA lv_p TYPE p LENGTH 8 DECIMALS 2 VALUE '1.50'.\nlv_p += '0.25'.\nWRITE / lv_p.\n```\n\n```\nzcl_osabap_comp.clas.abap:97: me.lv_p undefined (type *ZCL_OSABAP_COMP has no field or method lv_p)\n```\n\nThe same declaration inside a class method compiles (`testdata/zcl_gogen_t_arstmt`). The report-level `DATA` with `LENGTH ... DECIMALS` seems to be lost in the report-to-class conversion, or the attribute is dropped. Found while checking #1022, main at 5b53c2e01.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_011FwUR7MRXbhsfstiNhVu8t",
+      "url": "https://github.com/oisee/open-steamgate/issues/1023",
+      "date": "2026-11-28T15:34:03Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "npm:@sap-ai-sdk/orchestration:2026-11-28",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/orchestration: 126,403 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/orchestration recorded 126,403 downloads between 2026-11-22 and 2026-11-28. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/orchestration",
+      "date": "2026-11-28T00:00:00Z",
+      "engagement": 126403,
+      "metric": {
+        "package": "@sap-ai-sdk/orchestration",
+        "downloads": 126403,
+        "start": "2026-11-22",
+        "end": "2026-11-28"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/core:2026-11-28",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/core: 126,838 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/core recorded 126,838 downloads between 2026-11-22 and 2026-11-28. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/core",
+      "date": "2026-11-28T00:00:00Z",
+      "engagement": 126838,
+      "metric": {
+        "package": "@sap-ai-sdk/core",
+        "downloads": 126838,
+        "start": "2026-11-22",
+        "end": "2026-11-28"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/ai-api:2026-11-28",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/ai-api: 127,161 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/ai-api recorded 127,161 downloads between 2026-11-22 and 2026-11-28. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/ai-api",
+      "date": "2026-11-28T00:00:00Z",
+      "engagement": 127161,
+      "metric": {
+        "package": "@sap-ai-sdk/ai-api",
+        "downloads": 127161,
+        "start": "2026-11-22",
+        "end": "2026-11-28"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/foundation-models:2026-11-28",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/foundation-models: 97,005 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/foundation-models recorded 97,005 downloads between 2026-11-22 and 2026-11-28. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/foundation-models",
+      "date": "2026-11-28T00:00:00Z",
+      "engagement": 97005,
+      "metric": {
+        "package": "@sap-ai-sdk/foundation-models",
+        "downloads": 97005,
+        "start": "2026-11-22",
+        "end": "2026-11-28"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/langchain:2026-11-28",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/langchain: 14,136 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/langchain recorded 14,136 downloads between 2026-11-22 and 2026-11-28. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/langchain",
+      "date": "2026-11-28T00:00:00Z",
+      "engagement": 14136,
+      "metric": {
+        "package": "@sap-ai-sdk/langchain",
+        "downloads": 14136,
+        "start": "2026-11-22",
+        "end": "2026-11-28"
       },
       "sentiment": 0,
       "stance": "neutral",
