@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-02T01:20:01.908Z",
-  "count": 8219,
+  "updatedAt": "2026-12-03T06:27:31.017Z",
+  "count": 8288,
   "meta": {
     "engine": "heuristic",
-    "lastTrack": "2026-12-02T01:20:01.906Z"
+    "lastTrack": "2026-12-03T06:27:31.015Z"
   },
   "items": [
     {
@@ -141827,7 +141827,7 @@
       "text": "## What\n\nAudit Alexi static model catalog for missing Claude Opus 4.5/4.6/4.7 dated variants and verify bash tree-sitter tag extraction completeness.\n\n## Why\n\nAider PR #5173 (2026-10-26) expanded the Anthropic model list with recent Claude variants: `claude-opus-4-5-20251101`, `claude-opus-4-6-20260205`, `claude-opus-4-7-20260416`, `claude-3-7-sonnet-20250219`. Alexi's static fallback catalog (`ORCHESTRATION_MODELS` in `src/providers/sapOrchestration.ts`) may be missing these if SAP AI Core exposes them. Additionally, Aider added bash tree-sitter tags for repomap (function definitions, variable declarations); verify Alexi's bash tree-sitter support is complete.\n\n## How\n\n- Audit `src/providers/sapOrchestration.ts`:\n  - Check `ORCHESTRATION_MODELS` array for missing entries: `claude-opus-4-5-20251101`, `claude-opus-4-6-20260205`, `claude-opus-4-7-20260416`, `claude-3-7-sonnet-20250219`\n  - If SAP AI Core deployment catalog includes these variants, add to `ORCHESTRATION_MODELS` array\n  - Add corresponding entries to `ORCHESTRATION_MODEL_METADATA` map with capabilities: `{ supportsVision: true, supportsThinking: true, maxOutputTokens: 16384, contextWindow: 200000 }` (adjust context win…",
       "url": "https://github.com/ausardcompany/alexi/issues/2183",
       "date": "2026-10-26T12:36:29Z",
-      "engagement": 256,
+      "engagement": 258,
       "query": "sap ai-core in:title,body",
       "sentiment": -0.667,
       "stance": "negative",
@@ -162113,7 +162113,7 @@
       "text": "<!-- claude-projects-attribution: {\"github_login\":\"pl4nty\"} -->\n_Requested by **Tom** · [project thread](https://claude.ai/code/project/chan_01XBJHjARzwKidtFyQix9zH3?thread=cmsg_01XBJHjARzwKidtFyQix9zH34YneVPR6Wv2h6BtJpkt65d)_\n\nAdds a sort-versions shard for `SAP.btp` from SAP Development Tools (tools.hana.ondemand.com). Latest upstream is 2.116.3; vendor is at 2.116.3. No open upstream PR.\nThe page links windows-amd64 tar.gz files; the shard takes the version from those and downloads the matching .zip with the same acceptEula query upstream uses. SAP ships no Windows arm64 build. Upstream has no ReleaseNotesUrl, so none is set.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01Q1YhaNk7r2VWcZJomFzcbs",
       "url": "https://github.com/pl4nty/winget-recipes/pull/4864",
       "date": "2026-11-04T03:41:36Z",
-      "engagement": 0,
+      "engagement": 1,
       "query": "SAP BTP AI in:title,body",
       "sentiment": 0,
       "stance": "neutral",
@@ -186776,7 +186776,7 @@
       "text": "## Context\n\nCloses SAP/ai-sdk-js-backlog#659.\n\n## What this PR does and why it is needed\n\nAdds async polling helpers for Prompt & Context Registry and Document Grounding.\n\n- **Engine (`@sap-ai-sdk/core`):** public `pollEach` (async-generator pull primitive) + `pollUntilTerminal`, with fixed-interval default (exponential backoff opt-in), wall-clock budget (`PollTimeoutError`), `Retry-After` handling, retryable/fatal error classification, and abort support.\n- **Generic entrypoints:** `createAndWait` / `deleteAndWait` over an `AsyncFlowDescriptor`, preserving standard `execute(destination, requestConfig)` ergonomics.\n- **Per-service wrappers:** context-registry (data destination create/delete) and document-grounding (collection, pipeline).\n- Discriminated `PollResult` (`success` / `partial` / `failure`); 404-as-deleted gated behind an opt-in flag.\n\nImplements ADR 012 (#2429). `pollEach` is public per review request (pull-model primitive).\n\n## Definition of Done\n\n- [x] Code is tested (Unit, E2E) <!-- unit + nock; E2E deferred (needs creds) -->\n- [x] Error handling created / updated & covered by the tests above\n- [ ] Documentation updated <!-- docs-js follow-up -->\n- [ ] (Optional) Alig…",
       "url": "https://github.com/SAP/ai-sdk-js/pull/2588",
       "date": "2026-11-13T14:34:40Z",
-      "engagement": 14,
+      "engagement": 15,
       "query": "sap ai-core in:title,body",
       "sentiment": 0,
       "stance": "mixed",
@@ -207482,7 +207482,7 @@
       "text": "Signed-off-by: Sicheng Dong <sicheng.dong@sap.com>\r\n\r\n## What does this PR do\r\n\r\nAdds a new `aicore-sdk-python` skill to the `aicore-skills` plugin. The skill\r\ngenerates working Python boilerplate for SAP GenAI Hub using `sap-ai-sdk-gen`,\r\ncovering the native OpenAI proxy, Google GenAI, Amazon Bedrock, LangChain, and a\r\nbroad set of use cases (tool calling, structured output, streaming, async,\r\nbatch jobs, prompt registry, document grounding / RAG, and tabular prediction\r\nvia SAP RPT).\r\n\r\nThis is the Python counterpart to the existing `aicore-sdk-js` and\r\n`aicore-sdk-java` skills.\r\n\r\n### What's included\r\n\r\n- **`SKILL.md`**\r\n- **`references/SDK_PYTHON.md`**\r\n- **`assets/*.py`**\r\n  - `chat_native_openai.py`\r\n  - `streaming.py`\r\n  - `chat_langchain.py`\r\n  - `tool_calling.py`\r\n  - `responses_api.py`\r\n  - `structured_output.py`\r\n  - `multi_turn.py`\r\n  - `async_chat.py`\r\n  - `embeddings.py`\r\n  - `batch_service.py`\r\n  - `prompt_registry.py`\r\n  - `document_grounding.py`\r\n  - `rpt.py`\r\n- **`evals/evals.json`** + **`evals/trigger_evals.json`**\r\n\r\nCompared with the internal skill, we add changes below:\r\n\r\n- Add a `README.md` file for the aicore-sdk-python skill\r\n- change the skill name from `…",
       "url": "https://github.com/SAP/ai-skills-library/pull/131",
       "date": "2026-11-25T12:31:09Z",
-      "engagement": 3,
+      "engagement": 5,
       "query": "sap ai-core in:title,body",
       "sentiment": 0,
       "stance": "neutral",
@@ -207621,7 +207621,7 @@
       "text": "### Issue for this PR\n\nCloses #66153\n\n### Type of change\n\n- [x] Bug fix\n- [ ] New feature\n- [ ] Refactor / code improvement\n- [ ] Documentation\n\n### What does this PR do?\n\nHey everyone, hope you're doing well! SAP AI Core (and any provider that ships an AI SDK V2 model) failed every turn with `Schema validation failed`, and this PR lets those models finish their steps and report token usage again.\n\nBig thanks to @fyx99 for the detailed report and the repro repo, and to the bot for narrowing it down: the value the schema rejects is `undefined`, not `\"other\"`. That pointed straight at the cause. The step finish schema itself looks right to me and stays as is; instead `finishReason()` now turns any reason outside it into `\"unknown\"`, thanks to @Guembri01 (more below). Happy to be corrected if I misread it.\n\n@Veld101 already worked on this in #50797 (closed by the stale PR cleanup, not on review), and @ton618to confirmed the same failure with SAP AI Core there, so credit to both of you. That PR reads both shapes inside the finish handler; this one converts the model once by `specificationVersion`, copying what the `ai` package does, so the finish handler keeps reading only V3. I'd love…",
       "url": "https://github.com/anomalyco/opencode/pull/66164",
       "date": "2026-11-24T19:31:11Z",
-      "engagement": 1,
+      "engagement": 2,
       "query": "sap ai-core in:title,body",
       "sentiment": -0.319,
       "stance": "negative",
@@ -209726,7 +209726,7 @@
       "text": "## Heads-Up\n\nThis tool is an ADT-to-MCP bridge. It talks to SAP systems over `/sap/bc/adt/*`. SAP's API Policy (the live version is **v.4.2026a**) [1] and its FAQ v1.3 [2] cover exactly this kind of access, so they are worth a careful read. This is a heads-up, not legal advice.\n\n## What The Policy Says\n\nThe policy is not limited to productive systems. The word \"productive\" does not appear in it, and neither the policy nor the FAQ makes an exception for dev or test systems when it comes to ADT [1][2]. Section 1.2 says:\n\n> \"Customer and third-party applications must not access, invoke, or interact in any manner with APIs that are not Published APIs, in particular those that are labeled internal, private, or with a similar designation […] except as permitted by the Documentation or otherwise authorized by SAP […]. These interfaces may change or be removed without notice.\" [1]\n\nSection 1.1 says an API counts as published if it is on the Business Accelerator Hub \"or otherwise identified in product-specific Documentation\". Section 2.2.2 adds rules for AI systems \"that plan, select, or execute sequences of API calls\" [1].\n\n## Why It Hits ADT-Based Tooling\n\n- The FAQ now names ADT directly…",
       "url": "https://github.com/oisee/vibing-steampunk/issues/124",
       "date": "2026-04-24T10:02:20Z",
-      "engagement": 13,
+      "engagement": 15,
       "query": "SAP Joule in:title,body",
       "sentiment": 0,
       "stance": "mixed",
@@ -220527,6 +220527,1925 @@
         "downloads": 14032,
         "start": "2026-11-24",
         "end": "2026-11-30"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "hn:50724485",
+      "source": "hackernews",
+      "sourceLabel": "Hacker News",
+      "kind": "comment",
+      "author": "chandrafernanda",
+      "title": "Ask HN: Who wants to be hired? (December 2026)",
+      "text": "Location: Semarang, Indonesia (UTC+7)\nRemote: Yes (part-time contract&#x2F;freelance)\nWilling to relocate: No\nTechnologies: SAP ABAP, SAP BTP (RAP, CAP, Integration Suite), S&#x2F;4HANA, CDS, Fiori, PO&#x2F;PI,\n  Python, LLMs, MCP servers, RAG, JavaScript\nRésumé&#x2F;CV: linkedin.com&#x2F;in&#x2F;chandrafernanda | github.com&#x2F;CAF103\nEmail: chandra.fernanda.work@gmail.com<p>SAP developer + AI engineer (Accenture). I built an MCP server that lets LLMs query and act\non SAP data via BTP, plus GenAI tooling that writes SAP specs, test cases and ABAP code.\n2 full ECC→S&#x2F;4HANA migrations. M.Sc. in ML (ITB). Looking for freelance work on\nSAP + AI integrations, ABAP&#x2F;BTP development, or LLM agents for enterprise systems.",
+      "url": "https://news.ycombinator.com/item?id=50724485",
+      "date": "2026-12-02T03:04:04Z",
+      "engagement": 0,
+      "query": "SAP AI",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "partner_views",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:sap-news:https://news.sap.com/?p=250057",
+      "source": "rss",
+      "sourceLabel": "SAP News Center",
+      "kind": "article",
+      "author": null,
+      "title": "Colleagues on Four Paws: Assistance Dogs at SAP",
+      "text": "At first glance, Freya may simply look like a remarkably calm dog. She settles down while SAP employee Chris Lafleur works, accompanies him through the office, and stays close when they move through busy spaces. \n\n Explore our innovative neuroinclusion practices that empower colleagues \n \n Learn more \n \n \n\n But viewing Freya only as a dog misses the point. She’s there to work.\n\n Lafleur is autistic and describes Freya as an important part of how he manages everyday life, both at home and at work: “She provides routine, encourages breaks, and supports me when I become stressed without me realizing it myself.”\n\n A dog with a job \n\n While guide dogs for the blind are the most well-known, trained four-legged experts also assist people with a variety of challenges, including post-traumatic stress disorders (PTSD), or alert their human to upcoming threats due to a medical condition like diabetes, asthma, or epilepsy.\n\n The training of an official assistance dog is extensive. Lafleur and Freya underwent joint training for one and a half years until they came to the point of living together as a team in March 2026. \n\n Freya was trained primarily to pick up on signs of stress and over-focus…",
+      "url": "https://news.sap.com/2026/12/assistance-dogs-sap-workplace-colleagues-on-four-paws/",
+      "date": "2026-12-02T11:15:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:erp-today:https://erp.today/?p=138859",
+      "source": "rss",
+      "sourceLabel": "ERP Today",
+      "kind": "article",
+      "author": null,
+      "title": "Microsoft Brings Dynamics 365 Activate to ERP in Private Preview",
+      "text": "Microsoft Dynamics 365 Activate , the company’s AI-assisted tool for moving to Dynamics 365 from legacy systems, now reaches from CRM into ERP.\n\n At Microsoft Ignite in San Francisco (November 17–20), Microsoft opened a private preview of the ERP experience and made the Salesforce CRM path generally available. The ERP preview opens with discovery for SAP ECC, the first legacy system Activate can assess. Requirements, configuration, and data migration are also in preview, and Microsoft says they apply whether the source is SAP ECC or another existing system.\n\n Across those stages, Activate reads an existing system, drafts requirements and configuration for Dynamics 365, and moves the data, while the project team reviews and approves each decision. Swamy Narayana, Microsoft’s vice president of customer success and experience for Dynamics 365, describes the goal as using a system change to modernize the business.\n\n How the ERP Preview Works From Discovery to Data \n Discovery is the stage that currently targets SAP ECC. Activate assesses how the system is configured and customized, along with its integrations and dependencies, across finance, procurement, manufacturing, and supply chai…",
+      "url": "https://erp.today/microsoft-brings-dynamics-365-activate-to-erp-in-private-preview/",
+      "date": "2026-12-02T23:06:50.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "partners",
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "vs_competitors",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-joule:CBMingFBVV95cUxQRERfUlJpU1RzaWdDLVZSWDcxU0ZVdnc5WXYyNEV4NTdCQjN0d1pzZTR5cFcxWldGaHJpdVl5UWxiakl3UnRaN1hiaHdRVWhDWGdGWGJVZkttZWcxMF96SWEwUmhQVlpRLUtfTFF3dFVtem5PdHpmM1BPekVrTU1ScUpINnlGbEVScGV6X3VxWkNIbDB0T08zdFdMT3VRUQ",
+      "source": "rss",
+      "sourceLabel": "News: SAP Joule",
+      "kind": "article",
+      "author": null,
+      "title": "SAP's Vision for the Future of Autonomous Procurement - Procurement Magazine",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxQRERfUlJpU1RzaWdDLVZSWDcxU0ZVdnc5WXYyNEV4NTdCQjN0d1pzZTR5cFcxWldGaHJpdVl5UWxiakl3UnRaN1hiaHdRVWhDWGdGWGJVZkttZWcxMF96SWEwUmhQVlpRLUtfTFF3dFVtem5PdHpmM1BPekVrTU1ScUpINnlGbEVScGV6X3VxWkNIbDB0T08zdFdMT3VRUQ?oc=5\" target=\"_blank\">SAP's Vision for the Future of Autonomous Procurement</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Procurement Magazine</font>",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRERfUlJpU1RzaWdDLVZSWDcxU0ZVdnc5WXYyNEV4NTdCQjN0d1pzZTR5cFcxWldGaHJpdVl5UWxiakl3UnRaN1hiaHdRVWhDWGdGWGJVZkttZWcxMF96SWEwUmhQVlpRLUtfTFF3dFVtem5PdHpmM1BPekVrTU1ScUpINnlGbEVScGV6X3VxWkNIbDB0T08zdFdMT3VRUQ?oc=5",
+      "date": "2026-12-02T17:58:34.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-joule:CBMiqgFBVV95cUxPVkhwd2gyTm5GcnRpNHhLdVNGUVE0ZHRFcExMWlRyMnBwOW5pSldXdUtpak01MDhaT2g5SXhCOWFSdG9YSzdQSDR3QlRWbm1JMHgxVEltZDFTejMxQ3hKNXVZV1lOMWlpTjlkXzZYQ3ctWU1XSkQ4b3FOWTVadXJoanBielBqdVo3YWRJMmpvZ2tpdHNlUHlFOEhFeng2aFhXQTlUVEdpNHBYUQ",
+      "source": "rss",
+      "sourceLabel": "News: SAP Joule",
+      "kind": "article",
+      "author": null,
+      "title": "How IBM uses SAP Joule for consultants to accelerate the autonomous enterprise - IBM",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVkhwd2gyTm5GcnRpNHhLdVNGUVE0ZHRFcExMWlRyMnBwOW5pSldXdUtpak01MDhaT2g5SXhCOWFSdG9YSzdQSDR3QlRWbm1JMHgxVEltZDFTejMxQ3hKNXVZV1lOMWlpTjlkXzZYQ3ctWU1XSkQ4b3FOWTVadXJoanBielBqdVo3YWRJMmpvZ2tpdHNlUHlFOEhFeng2aFhXQTlUVEdpNHBYUQ?oc=5\" target=\"_blank\">How IBM uses SAP Joule for consultants to accelerate the autonomous enterprise</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">IBM</font>",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPVkhwd2gyTm5GcnRpNHhLdVNGUVE0ZHRFcExMWlRyMnBwOW5pSldXdUtpak01MDhaT2g5SXhCOWFSdG9YSzdQSDR3QlRWbm1JMHgxVEltZDFTejMxQ3hKNXVZV1lOMWlpTjlkXzZYQ3ctWU1XSkQ4b3FOWTVadXJoanBielBqdVo3YWRJMmpvZ2tpdHNlUHlFOEhFeng2aFhXQTlUVEdpNHBYUQ?oc=5",
+      "date": "2026-09-28T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "partner_views"
+      ]
+    },
+    {
+      "id": "rss:gnews-agents:CBMi-wFBVV95cUxPT3VLOEZXTkFGc21XVW1KQm1Jb0EwcEh3MFR3SzJBcWZrdU1Mb0JKY3luOHctVE5OYTJqblhYN05yTXlVcUR6ZkQwS0RfVW9fWXIyOFI0SkptR3VLdkg5QnF0STJLUWZtYkIyYUo3VVh5U3BqNklCT055U2RmTjZzak1xS2s1Mk9ZbDJWVHhKN2ppU2dPaU00OGxMSi1TWFcxRVdXelJiVUNwMlRQVEZuSG05VWFrRVo1TmFWMVhiSEg0SUp1NzRCN3RIOUl2a04tM0k4cnFxaF9oZHV1TC1fbWVBSHBQSmNENzUyMHdyZlVyVjlPN2dCeXpJOA",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI agents",
+      "kind": "article",
+      "author": null,
+      "title": "Artificio Introduces SAP AI Agent Readiness Program to Help Enterprises Move from AI Pilots to Production - The Des Moines Register",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi-wFBVV95cUxPT3VLOEZXTkFGc21XVW1KQm1Jb0EwcEh3MFR3SzJBcWZrdU1Mb0JKY3luOHctVE5OYTJqblhYN05yTXlVcUR6ZkQwS0RfVW9fWXIyOFI0SkptR3VLdkg5QnF0STJLUWZtYkIyYUo3VVh5U3BqNklCT055U2RmTjZzak1xS2s1Mk9ZbDJWVHhKN2ppU2dPaU00OGxMSi1TWFcxRVdXelJiVUNwMlRQVEZuSG05VWFrRVo1TmFWMVhiSEg0SUp1NzRCN3RIOUl2a04tM0k4cnFxaF9oZHV1TC1fbWVBSHBQSmNENzUyMHdyZlVyVjlPN2dCeXpJOA?oc=5\" target=\"_blank\">Artificio Introduces SAP AI Agent Readiness Program to Help Enterprises Move from AI Pilots to Production</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Des Moines Register</font>",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPT3VLOEZXTkFGc21XVW1KQm1Jb0EwcEh3MFR3SzJBcWZrdU1Mb0JKY3luOHctVE5OYTJqblhYN05yTXlVcUR6ZkQwS0RfVW9fWXIyOFI0SkptR3VLdkg5QnF0STJLUWZtYkIyYUo3VVh5U3BqNklCT055U2RmTjZzak1xS2s1Mk9ZbDJWVHhKN2ppU2dPaU00OGxMSi1TWFcxRVdXelJiVUNwMlRQVEZuSG05VWFrRVo1TmFWMVhiSEg0SUp1NzRCN3RIOUl2a04tM0k4cnFxaF9oZHV1TC1fbWVBSHBQSmNENzUyMHdyZlVyVjlPN2dCeXpJOA?oc=5",
+      "date": "2026-12-02T15:56:58.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-agents:CBMingFBVV95cUxQRERfUlJpU1RzaWdDLVZSWDcxU0ZVdnc5WXYyNEV4NTdCQjN0d1pzZTR5cFcxWldGaHJpdVl5UWxiakl3UnRaN1hiaHdRVWhDWGdGWGJVZkttZWcxMF96SWEwUmhQVlpRLUtfTFF3dFVtem5PdHpmM1BPekVrTU1ScUpINnlGbEVScGV6X3VxWkNIbDB0T08zdFdMT3VRUQ",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI agents",
+      "kind": "article",
+      "author": null,
+      "title": "SAP's Vision for the Future of Autonomous Procurement - Procurement Magazine",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMingFBVV95cUxQRERfUlJpU1RzaWdDLVZSWDcxU0ZVdnc5WXYyNEV4NTdCQjN0d1pzZTR5cFcxWldGaHJpdVl5UWxiakl3UnRaN1hiaHdRVWhDWGdGWGJVZkttZWcxMF96SWEwUmhQVlpRLUtfTFF3dFVtem5PdHpmM1BPekVrTU1ScUpINnlGbEVScGV6X3VxWkNIbDB0T08zdFdMT3VRUQ?oc=5\" target=\"_blank\">SAP's Vision for the Future of Autonomous Procurement</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Procurement Magazine</font>",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRERfUlJpU1RzaWdDLVZSWDcxU0ZVdnc5WXYyNEV4NTdCQjN0d1pzZTR5cFcxWldGaHJpdVl5UWxiakl3UnRaN1hiaHdRVWhDWGdGWGJVZkttZWcxMF96SWEwUmhQVlpRLUtfTFF3dFVtem5PdHpmM1BPekVrTU1ScUpINnlGbEVScGV6X3VxWkNIbDB0T08zdFdMT3VRUQ?oc=5",
+      "date": "2026-12-02T17:58:34.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-agents:CBMi7gFBVV95cUxPRmlyNjdOeTZYUDl6SUlITUQwd21HOEFvQ0NZODM4U1FqeF9GUkYyeUxFWVgxNGN2WEh4b001MUVDUUU3QVdfbTFyWE92d2dRZ3pnSkctZnNWbW5XTUo2MGVYcWRjaExEZEhQMkxCeGlFX19CS0dncXgyQjgxVUVDMEFLbXJEYUU3RG5adUpVZEtWTEZMaW0wV2NQU1p2T3Y2T0VYOUJabXBjYTZlOHRST2JqNFBfYnBuS29ndGJ6bUFSODhhdDVlWFFjazY4TEVNTUZ3WDFqYVVCNTExMzdiWUYybjBsU3lyNHRSMlFn",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI agents",
+      "kind": "article",
+      "author": null,
+      "title": "Artificio Launches Governed SAP AI Agents for Finance, Supply Chain, Manufacturing and IT Operations - Enterprise News",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi7gFBVV95cUxPRmlyNjdOeTZYUDl6SUlITUQwd21HOEFvQ0NZODM4U1FqeF9GUkYyeUxFWVgxNGN2WEh4b001MUVDUUU3QVdfbTFyWE92d2dRZ3pnSkctZnNWbW5XTUo2MGVYcWRjaExEZEhQMkxCeGlFX19CS0dncXgyQjgxVUVDMEFLbXJEYUU3RG5adUpVZEtWTEZMaW0wV2NQU1p2T3Y2T0VYOUJabXBjYTZlOHRST2JqNFBfYnBuS29ndGJ6bUFSODhhdDVlWFFjazY4TEVNTUZ3WDFqYVVCNTExMzdiWUYybjBsU3lyNHRSMlFn?oc=5\" target=\"_blank\">Artificio Launches Governed SAP AI Agents for Finance, Supply Chain, Manufacturing and IT Operations</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Enterprise News</font>",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPRmlyNjdOeTZYUDl6SUlITUQwd21HOEFvQ0NZODM4U1FqeF9GUkYyeUxFWVgxNGN2WEh4b001MUVDUUU3QVdfbTFyWE92d2dRZ3pnSkctZnNWbW5XTUo2MGVYcWRjaExEZEhQMkxCeGlFX19CS0dncXgyQjgxVUVDMEFLbXJEYUU3RG5adUpVZEtWTEZMaW0wV2NQU1p2T3Y2T0VYOUJabXBjYTZlOHRST2JqNFBfYnBuS29ndGJ6bUFSODhhdDVlWFFjazY4TEVNTUZ3WDFqYVVCNTExMzdiWUYybjBsU3lyNHRSMlFn?oc=5",
+      "date": "2026-11-06T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-agents:CBMi5gFBVV95cUxOVnRoNXl2blRpY0NRV2pfdTdrU3R5c0QxR3ZBR0tpSDhQOWRNY0JiWDVtNmNkdlVTdElnVnFlbkgxUmVLdHFNSGRINzZIYWZmSjF1TjNfb19oMkI3MXB0cDd3M2pfVHBIdTlaek1hSHA5ZFNlWWdUYXhFaUZ1UnNnOU1sTGhybnVSTDBJVWhRN2dNb01VV1E0bXdVVkFYWnlUVXU4amxLVVBQWF9hNTVoMWFCN2ZZWlhkTkZpa1dYQnpRNk42Q0x2MVJfci05TjYyTFdKSHZRWHlIejZEUlVNelktNWZhQQ",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI agents",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Empowers AI Developers to Build What Matters and Turn Intent into Autonomous Execution - TradingView",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi5gFBVV95cUxOVnRoNXl2blRpY0NRV2pfdTdrU3R5c0QxR3ZBR0tpSDhQOWRNY0JiWDVtNmNkdlVTdElnVnFlbkgxUmVLdHFNSGRINzZIYWZmSjF1TjNfb19oMkI3MXB0cDd3M2pfVHBIdTlaek1hSHA5ZFNlWWdUYXhFaUZ1UnNnOU1sTGhybnVSTDBJVWhRN2dNb01VV1E0bXdVVkFYWnlUVXU4amxLVVBQWF9hNTVoMWFCN2ZZWlhkTkZpa1dYQnpRNk42Q0x2MVJfci05TjYyTFdKSHZRWHlIejZEUlVNelktNWZhQQ?oc=5\" target=\"_blank\">SAP Empowers AI Developers to Build What Matters and Turn Intent into Autonomous Execution</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">TradingView</font>",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOVnRoNXl2blRpY0NRV2pfdTdrU3R5c0QxR3ZBR0tpSDhQOWRNY0JiWDVtNmNkdlVTdElnVnFlbkgxUmVLdHFNSGRINzZIYWZmSjF1TjNfb19oMkI3MXB0cDd3M2pfVHBIdTlaek1hSHA5ZFNlWWdUYXhFaUZ1UnNnOU1sTGhybnVSTDBJVWhRN2dNb01VV1E0bXdVVkFYWnlUVXU4amxLVVBQWF9hNTVoMWFCN2ZZWlhkTkZpa1dYQnpRNk42Q0x2MVJfci05TjYyTFdKSHZRWHlIejZEUlVNelktNWZhQQ?oc=5",
+      "date": "2026-10-27T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-agents:CBMif0FVX3lxTE9NT2cxOEhYZENBZnZvd24xdFplazA4V242ejNOU2JMaEdaUFRUdzhjZVBScE9nUS1yRFZEeTF0b1JNSndQc2QyQ0NqTWQ4MXBmMFZTV1lXdWltOENuVll1d1IyU3dsN2hSYmFYUzh5ekVTcU5TVW55TzlKY2NKa2s",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI agents",
+      "kind": "article",
+      "author": null,
+      "title": "Key software company SAP hit with hack with fears AI agents used - AOL.co.uk",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMif0FVX3lxTE9NT2cxOEhYZENBZnZvd24xdFplazA4V242ejNOU2JMaEdaUFRUdzhjZVBScE9nUS1yRFZEeTF0b1JNSndQc2QyQ0NqTWQ4MXBmMFZTV1lXdWltOENuVll1d1IyU3dsN2hSYmFYUzh5ekVTcU5TVW55TzlKY2NKa2s?oc=5\" target=\"_blank\">Key software company SAP hit with hack with fears AI agents used</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">AOL.co.uk</font>",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9NT2cxOEhYZENBZnZvd24xdFplazA4V242ejNOU2JMaEdaUFRUdzhjZVBScE9nUS1yRFZEeTF0b1JNSndQc2QyQ0NqTWQ4MXBmMFZTV1lXdWltOENuVll1d1IyU3dsN2hSYmFYUzh5ekVTcU5TVW55TzlKY2NKa2s?oc=5",
+      "date": "2026-11-27T09:28:09.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-agents:CBMimgFBVV95cUxPSU9oT2N5UWdUY3JtMG9RSzVNTG00UTMzREl4eWZ5ZjJuYzhUbkRpdHp0M0doa05WYURLWlZheXVUczRmYjh0cnJpbGpvZk8xRU1Fay1yQ1hibmdNOHNOcVo5ZjU3cXVBVGh3U1VsSFZPbHBPQWlPSW0yOTZnV2xkT2hpQl9hZ3pXRFdxNXBESzJ3UVRmRUhWRWRR",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI agents",
+      "kind": "article",
+      "author": null,
+      "title": "SAP rolls out customer experience AI agents, assistants - TechTarget",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxPSU9oT2N5UWdUY3JtMG9RSzVNTG00UTMzREl4eWZ5ZjJuYzhUbkRpdHp0M0doa05WYURLWlZheXVUczRmYjh0cnJpbGpvZk8xRU1Fay1yQ1hibmdNOHNOcVo5ZjU3cXVBVGh3U1VsSFZPbHBPQWlPSW0yOTZnV2xkT2hpQl9hZ3pXRFdxNXBESzJ3UVRmRUhWRWRR?oc=5\" target=\"_blank\">SAP rolls out customer experience AI agents, assistants</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">TechTarget</font>",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSU9oT2N5UWdUY3JtMG9RSzVNTG00UTMzREl4eWZ5ZjJuYzhUbkRpdHp0M0doa05WYURLWlZheXVUczRmYjh0cnJpbGpvZk8xRU1Fay1yQ1hibmdNOHNOcVo5ZjU3cXVBVGh3U1VsSFZPbHBPQWlPSW0yOTZnV2xkT2hpQl9hZ3pXRFdxNXBESzJ3UVRmRUhWRWRR?oc=5",
+      "date": "2026-05-12T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-agents:CBMivwFBVV95cUxQaUZDTmNvNzhrYm9vU2hyd0wwZmd4OHBZNU0yaVlRdDhEN2xkVHgzM2JOblJzVXFZdzFOMEo1WldHMlFDaFE0cGlOdGQ5NExYNUpVeDAtNmVnNzg3WXVmM1AzTzdYZjNOeHFydTRqeGliNmloZDVsMmVjZE1NR3RaUWRTeFBfRUN6N3IwdFVERmxUY0J6OU50SGFKM1VNN19tTFJvNVh1Q2hwa1p3SXRDZ3BDdkQzenBrcTg3VXVuaw",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI agents",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Empowers AI Developers to Build What Matters and Turn Intent into Autonomous Execution - African Media Agency",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxQaUZDTmNvNzhrYm9vU2hyd0wwZmd4OHBZNU0yaVlRdDhEN2xkVHgzM2JOblJzVXFZdzFOMEo1WldHMlFDaFE0cGlOdGQ5NExYNUpVeDAtNmVnNzg3WXVmM1AzTzdYZjNOeHFydTRqeGliNmloZDVsMmVjZE1NR3RaUWRTeFBfRUN6N3IwdFVERmxUY0J6OU50SGFKM1VNN19tTFJvNVh1Q2hwa1p3SXRDZ3BDdkQzenBrcTg3VXVuaw?oc=5\" target=\"_blank\">SAP Empowers AI Developers to Build What Matters and Turn Intent into Autonomous Execution</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">African Media Agency</font>",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaUZDTmNvNzhrYm9vU2hyd0wwZmd4OHBZNU0yaVlRdDhEN2xkVHgzM2JOblJzVXFZdzFOMEo1WldHMlFDaFE0cGlOdGQ5NExYNUpVeDAtNmVnNzg3WXVmM1AzTzdYZjNOeHFydTRqeGliNmloZDVsMmVjZE1NR3RaUWRTeFBfRUN6N3IwdFVERmxUY0J6OU50SGFKM1VNN19tTFJvNVh1Q2hwa1p3SXRDZ3BDdkQzenBrcTg3VXVuaw?oc=5",
+      "date": "2026-10-27T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:medium-sap:https://medium.com/p/74a5801f78ab",
+      "source": "rss",
+      "sourceLabel": "Medium: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "Full-Stack SAP Observability with New Relic: Navigating Modern Hybrid Architectures",
+      "text": "Why legacy monitoring falls short in the era of S/4HANA, RISE with SAP, and BTP &#x2014; and how to unify SAP and non-SAP telemetry in a single&#x2026;\n Continue reading on Medium »",
+      "url": "https://medium.com/@minsookim_76403/full-stack-sap-observability-with-new-relic-navigating-modern-hybrid-architectures-74a5801f78ab?source=rss------sap-5",
+      "date": "2026-12-03T06:03:39.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:medium-sap:https://medium.com/p/990c6fdd5b91",
+      "source": "rss",
+      "sourceLabel": "Medium: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "C_STC_2610 AI Roleplay Interview Scenario: Preparing For The SAP Cloud ALM Certification",
+      "text": "Quick Summary\n Continue reading on Medium »",
+      "url": "https://medium.com/@teqofficial/c-stc-2610-ai-roleplay-interview-scenario-preparing-for-the-sap-cloud-alm-certification-990c6fdd5b91?source=rss------sap-5",
+      "date": "2026-12-02T20:56:05.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:medium-sap:https://medium.com/p/d66e367f1164",
+      "source": "rss",
+      "sourceLabel": "Medium: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Fiori Development Training | AI-Assisted SAP BTP",
+      "text": "&#x1F680; Visualpath delivers industry-focused SAP Fiori Development Training with expert trainers, live sessions, hands-on labs, and real-time&#x2026;\n Continue reading on Medium »",
+      "url": "https://medium.com/@naveenkvisualpath/sap-fiori-development-training-ai-assisted-sap-btp-d66e367f1164?source=rss------sap-5",
+      "date": "2026-12-02T11:16:58.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:medium-sap-btp:https://medium.com/p/37598ec174d8",
+      "source": "rss",
+      "sourceLabel": "Medium: SAP BTP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP ABAP and Clean Core Architecture in Cloud Development",
+      "text": "Implementing Clean Core Architecture Using SAP ABAP Cloud\n Continue reading on Medium »",
+      "url": "https://medium.com/@disha.allentics/sap-abap-and-clean-core-architecture-in-cloud-development-37598ec174d8?source=rss------sap_btp-5",
+      "date": "2026-12-03T04:27:58.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:medium-sap-btp:https://medium.com/p/d66e367f1164",
+      "source": "rss",
+      "sourceLabel": "Medium: SAP BTP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Fiori Development Training | AI-Assisted SAP BTP",
+      "text": "&#x1F680; Visualpath delivers industry-focused SAP Fiori Development Training with expert trainers, live sessions, hands-on labs, and real-time&#x2026;\n Continue reading on Medium »",
+      "url": "https://medium.com/@naveenkvisualpath/sap-fiori-development-training-ai-assisted-sap-btp-d66e367f1164?source=rss------sap_btp-5",
+      "date": "2026-12-02T11:16:58.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:devto-sap:https://dev.to/apurva_sapsol/sap-pipo-mainstream-maintenance-ends-in-2027-what-should-enterprises-migrate-first-j1a",
+      "source": "rss",
+      "sourceLabel": "dev.to: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP PI/PO Mainstream Maintenance Ends in 2027: What Should Enterprises Migrate First?",
+      "text": "<p>With SAP Process Integration / Process Orchestration (PI/PO) mainstream maintenance ending in 2027, integration architects face a critical prioritisation challenge: migrating hundreds of interfaces to SAP Integration Suite without disrupting order-to-cash, finance, or manufacturing flows.</p>\n\n<h2>\n \n \n How to Prioritise PI/PO Interface Waves\n</h2>\n\n<ol>\n<li>\n<strong>Inventory Active vs. Dormant Channels:</strong> Decommission unused interfaces before designing target flows.</li>\n<li>\n<strong>Wave 1 (High-Frequency Core):</strong> Prioritise standard EDI, REST/OData, and S/4HANA-connected interfaces using pre-packaged SAP Integration Suite content.</li>\n<li>\n<strong>Wave 2 (Custom Mappings &amp; B2B):</strong> Refactor legacy Java/XSLT mappings and complex BPM orchestrations cleanly on SAP BTP.</li>\n</ol>\n\n<p><em>Originally published on SAPSOL Technologies LLC: <a href=\"https://sapsol.com/sap-pi-po-maintenance-ends-2027-what-to-migrate-first/?utm_source=devto&amp;utm_medium=distribution&amp;utm_campaign=SAPSOL-2026-W49\" rel=\"noopener noreferrer\">SAP PI/PO Mainstream Maintenance Ends in 2027: What Should Businesses Migrate First?</a></em></p>\n\n<p><em>Download the 22-Page Playbook…",
+      "url": "https://dev.to/apurva_sapsol/sap-pipo-mainstream-maintenance-ends-in-2027-what-should-enterprises-migrate-first-j1a",
+      "date": "2026-12-02T16:26:07.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "customer_sat",
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:devto-sap:https://dev.to/apurva_sapsol/zero-trust-for-sap-s4hana-safeguarding-enterprise-operations-against-behavioral-anomalies-30jj",
+      "source": "rss",
+      "sourceLabel": "dev.to: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "Zero Trust for SAP S/4HANA: Safeguarding Enterprise Operations Against Behavioral Anomalies",
+      "text": "<p>Traditional network perimeters and static GRC role checks are no longer sufficient when legitimate SAP credentials are hijacked or abused. Safeguarding SAP S/4HANA requires continuous behavioral verification across ABAP transactions, RFC trusts, and HANA database queries.</p>\n\n<h2>\n \n \n Core Pillars of Behavioral ERP Defense\n</h2>\n\n<ul>\n<li>\n<strong>Continuous Transaction Telemetry:</strong> Monitor high-risk financial and procurement transactions (such as vendor bank changes and payment runs) in real time.</li>\n<li>\n<strong>Dynamic Anomaly Scoring:</strong> Correlate user behavior, time, velocity, and monetary impact to eliminate SOC alert fatigue.</li>\n<li>\n<strong>Graduated Response:</strong> Apply step-up verification or surgical session revocation before unauthorized transfers execute.</li>\n</ul>\n\n<p><em>Originally published on SAPSOL Technologies LLC: <a href=\"https://sapsol.com/zero-trust-sap-s4hana-behavioral-defense/?utm_source=devto&amp;utm_medium=distribution&amp;utm_campaign=SAPSOL-2026-W49\" rel=\"noopener noreferrer\">Zero Trust for SAP S/4HANA: Safeguarding Enterprise Operations Against Behavioral Anomalies</a></em></p>\n\n<p><em>Download the 22-Page Playbook: <a href=…",
+      "url": "https://dev.to/apurva_sapsol/zero-trust-for-sap-s4hana-safeguarding-enterprise-operations-against-behavioral-anomalies-30jj",
+      "date": "2026-12-02T16:26:01.000Z",
+      "engagement": 0,
+      "stance": "mixed",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.29000000000000004,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:devto-sap:https://dev.to/apurva_sapsol/sap-s4hana-clean-core-7-architectural-decisions-before-your-2027-program-3c4c",
+      "source": "rss",
+      "sourceLabel": "dev.to: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP S/4HANA Clean Core: 7 Architectural Decisions Before Your 2027 Program",
+      "text": "<p>Enterprise SAP teams preparing for SAP S/4HANA before the December 31, 2027 SAP ECC maintenance deadline often stall not on infrastructure, but on seven foundational clean core decisions around custom ABAP code, side-by-side extensions, integration governance, and data stewardship.</p>\n\n<h2>\n \n \n Key Decisions to Lock Before Build\n</h2>\n\n<ol>\n<li>\n<strong>Retire Unused Custom Objects First:</strong> Use 12-month production usage telemetry before running automated remediation.</li>\n<li>\n<strong>Isolate Differentiation on SAP BTP:</strong> Keep the S/4HANA core upgradeable by routing custom workflows and UIs to SAP BTP and released APIs.</li>\n<li>\n<strong>Standardise Integration Governance:</strong> Replace legacy point-to-point and PI/PO interfaces with SAP Integration Suite.</li>\n<li>\n<strong>Enforce Business Data Ownership:</strong> Pair automated cleansing with named stewards in SAP Master Data Governance (MDG).</li>\n</ol>\n\n<p><em>Originally published on SAPSOL Technologies LLC: <a href=\"https://sapsol.com/sap-s4hana-clean-core-decisions-2027/?utm_source=devto&amp;utm_medium=distribution&amp;utm_campaign=SAPSOL-2026-W49\" rel=\"noopener noreferrer\">SAP S/4HANA Clean Core: 7 Deci…",
+      "url": "https://dev.to/apurva_sapsol/sap-s4hana-clean-core-7-architectural-decisions-before-your-2027-program-3c4c",
+      "date": "2026-12-02T15:39:32.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.433,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "data-readiness",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:devto-sap:https://dev.to/abapforagents/saps-adt-mcp-server-for-abap-connect-claude-code-copilot-and-codex-read-only-first-5ffd",
+      "source": "rss",
+      "sourceLabel": "dev.to: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP's ADT MCP server for ABAP: connect Claude Code, Copilot and Codex, read-only first",
+      "text": "<p>In 2026 SAP shipped an official MCP server for ABAP. It's part of the <strong>ABAP development tools for VS Code</strong> extension (<code>SAPSE.adt-vscode</code>), which appeared on the Visual Studio Marketplace on 29 May 2026. Version 1.2.0, released on 16 October 2026, is the one SAP's own tutorials now ask for. SAP describes the ADT MCP server as an implementation of the Model Context Protocol \"offering MCP tools for ABAP development tasks such as creating ABAP development objects, creating transports, and generating complete RAP applications\".</p>\n\n<p>For an AI agent, the useful part is not code generation. It's that the agent can ask your system instead of guessing: does this class exist, what's its signature, does the syntax check pass, what does ATC say. Missing objects and wrong signatures are the most common failure in AI-written ABAP.</p>\n\n<p>This post covers what the server gives an agent, how to connect GitHub Copilot, Claude Code and Codex, and a setup that starts read-only. Everything comes from SAP's documentation on the SAP Help Portal, SAP's tutorials on GitHub, the setting descriptions shipped with extension version 1.2.0, and the MCP documentation of Claude C…",
+      "url": "https://dev.to/abapforagents/saps-adt-mcp-server-for-abap-connect-claude-code-copilot-and-codex-read-only-first-5ffd",
+      "date": "2026-12-02T15:03:49.000Z",
+      "engagement": 0,
+      "stance": "mixed",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "competition",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.43000000000000005,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai",
+        "vs_competitors",
+        "customer_sat",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:devto-sap:https://dev.to/gold_red/sap-consulting-company-usa-driving-business-transformation-3in3",
+      "source": "rss",
+      "sourceLabel": "dev.to: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Consulting Company USA: Driving Business Transformation",
+      "text": "<p>Businesses across the United States are investing in enterprise technology to improve efficiency, manage complex operations, and make smarter decisions. However, choosing and implementing the right SAP solutions requires more than technical expertise. Organizations also need a clear strategy that connects technology investments with business objectives. This is where an experienced SAP Consulting Company USA can make a meaningful difference.</p>\n\n<p>From ERP modernization and <a href=\"https://wergrc.com/blog/sap-s4hana-data-migration/\" rel=\"noopener noreferrer\">SAP S/4HANA migration</a> to data management and process optimization, SAP consultants help organizations build reliable technology environments. With the right consulting partner, businesses can reduce operational challenges, improve visibility, and prepare their systems for future growth.</p>\n\n<h2>\n \n \n What Does an SAP Consulting Company Do?\n</h2>\n\n<p>An <a href=\"https://wergrc.com/\" rel=\"noopener noreferrer\">SAP consulting company</a> helps organizations plan, implement, manage, and optimize SAP enterprise solutions. These services are designed to align business processes with technology while addressing operational a…",
+      "url": "https://dev.to/gold_red/sap-consulting-company-usa-driving-business-transformation-3in3",
+      "date": "2026-12-02T08:18:10.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.433,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "partner_views",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-s4hana:CBMi-wFBVV95cUxPT3VLOEZXTkFGc21XVW1KQm1Jb0EwcEh3MFR3SzJBcWZrdU1Mb0JKY3luOHctVE5OYTJqblhYN05yTXlVcUR6ZkQwS0RfVW9fWXIyOFI0SkptR3VLdkg5QnF0STJLUWZtYkIyYUo3VVh5U3BqNklCT055U2RmTjZzak1xS2s1Mk9ZbDJWVHhKN2ppU2dPaU00OGxMSi1TWFcxRVdXelJiVUNwMlRQVEZuSG05VWFrRVo1TmFWMVhiSEg0SUp1NzRCN3RIOUl2a04tM0k4cnFxaF9oZHV1TC1fbWVBSHBQSmNENzUyMHdyZlVyVjlPN2dCeXpJOA",
+      "source": "rss",
+      "sourceLabel": "News: S/4HANA AI",
+      "kind": "article",
+      "author": null,
+      "title": "Artificio Introduces SAP AI Agent Readiness Program to Help Enterprises Move from AI Pilots to Production - The Des Moines Register",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi-wFBVV95cUxPT3VLOEZXTkFGc21XVW1KQm1Jb0EwcEh3MFR3SzJBcWZrdU1Mb0JKY3luOHctVE5OYTJqblhYN05yTXlVcUR6ZkQwS0RfVW9fWXIyOFI0SkptR3VLdkg5QnF0STJLUWZtYkIyYUo3VVh5U3BqNklCT055U2RmTjZzak1xS2s1Mk9ZbDJWVHhKN2ppU2dPaU00OGxMSi1TWFcxRVdXelJiVUNwMlRQVEZuSG05VWFrRVo1TmFWMVhiSEg0SUp1NzRCN3RIOUl2a04tM0k4cnFxaF9oZHV1TC1fbWVBSHBQSmNENzUyMHdyZlVyVjlPN2dCeXpJOA?oc=5\" target=\"_blank\">Artificio Introduces SAP AI Agent Readiness Program to Help Enterprises Move from AI Pilots to Production</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">The Des Moines Register</font>",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPT3VLOEZXTkFGc21XVW1KQm1Jb0EwcEh3MFR3SzJBcWZrdU1Mb0JKY3luOHctVE5OYTJqblhYN05yTXlVcUR6ZkQwS0RfVW9fWXIyOFI0SkptR3VLdkg5QnF0STJLUWZtYkIyYUo3VVh5U3BqNklCT055U2RmTjZzak1xS2s1Mk9ZbDJWVHhKN2ppU2dPaU00OGxMSi1TWFcxRVdXelJiVUNwMlRQVEZuSG05VWFrRVo1TmFWMVhiSEg0SUp1NzRCN3RIOUl2a04tM0k4cnFxaF9oZHV1TC1fbWVBSHBQSmNENzUyMHdyZlVyVjlPN2dCeXpJOA?oc=5",
+      "date": "2026-12-02T15:56:58.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-s4hana:CBMiiwFBVV95cUxPakJEZVZHYWxrVi15N1VTdmRyT2Q3UWJTSkswTmVqWDl4ZnJ2cUxYNFBPOHB4RVEyeEIzTHZpbHp6bnh4U1pMNmhLdmRieUpOYkdTS2JOSHZZem1qQ05OQXgtU1Z5R2ZGX2I5S25QNGNONTl2NFZfSWg2aGV6UXN1aFNQT1FXSDdEbFBZ",
+      "source": "rss",
+      "sourceLabel": "News: S/4HANA AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Patches Critical S/4HANA, Commerce Vulnerabilities - SecurityWeek",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiiwFBVV95cUxPakJEZVZHYWxrVi15N1VTdmRyT2Q3UWJTSkswTmVqWDl4ZnJ2cUxYNFBPOHB4RVEyeEIzTHZpbHp6bnh4U1pMNmhLdmRieUpOYkdTS2JOSHZZem1qQ05OQXgtU1Z5R2ZGX2I5S25QNGNONTl2NFZfSWg2aGV6UXN1aFNQT1FXSDdEbFBZ?oc=5\" target=\"_blank\">SAP Patches Critical S/4HANA, Commerce Vulnerabilities</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SecurityWeek</font>",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPakJEZVZHYWxrVi15N1VTdmRyT2Q3UWJTSkswTmVqWDl4ZnJ2cUxYNFBPOHB4RVEyeEIzTHZpbHp6bnh4U1pMNmhLdmRieUpOYkdTS2JOSHZZem1qQ05OQXgtU1Z5R2ZGX2I5S25QNGNONTl2NFZfSWg2aGV6UXN1aFNQT1FXSDdEbFBZ?oc=5",
+      "date": "2026-05-12T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:gnews-s4hana:CBMivAJBVV95cUxPTXcyQ2E2Zi0wUlpXT0U2NlVaUEV4SHA1QlZ2cTh6a1JUazRaenNQeHlDRm5NcERBUlk3LVliYVBCSExzckw2M2VHcUhvRVI1QlZsalJxX2hNRG43alB1NE9EZ2FoakxIdmxfZTdvdnAyRUxvV2w0VDY0MWtyWDVibTB5cUpmZnVGV053VDR2LW9yQVFzYk84SFJfbHdIQ1NJLVhYYkg4T245OHpVZGZveG9XQmRMc1AzUnZkQ2RFMTVHLWdRSkpaTjB4ZHVOU0dZbzVvc1JsUXdacC1hamtwLUVVYTNoYTN6ZjdORGhrY1RNV0NVcHRRdnRzODRPZmMyZms2Q0xNYktOaFRucTBta3c0a0YtOGZuUDFPbFYydmhMRERfNUlNNU5FUUdBWUMzY19WMUJJWV9LWDNC",
+      "source": "rss",
+      "sourceLabel": "News: S/4HANA AI",
+      "kind": "article",
+      "author": null,
+      "title": "New Research from Precisely and ASUG Reveals SAP Modernization Momentum as AI Adoption Accelerates and Migration Challenges Intensify | Corporate - EQS News",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMivAJBVV95cUxPTXcyQ2E2Zi0wUlpXT0U2NlVaUEV4SHA1QlZ2cTh6a1JUazRaenNQeHlDRm5NcERBUlk3LVliYVBCSExzckw2M2VHcUhvRVI1QlZsalJxX2hNRG43alB1NE9EZ2FoakxIdmxfZTdvdnAyRUxvV2w0VDY0MWtyWDVibTB5cUpmZnVGV053VDR2LW9yQVFzYk84SFJfbHdIQ1NJLVhYYkg4T245OHpVZGZveG9XQmRMc1AzUnZkQ2RFMTVHLWdRSkpaTjB4ZHVOU0dZbzVvc1JsUXdacC1hamtwLUVVYTNoYTN6ZjdORGhrY1RNV0NVcHRRdnRzODRPZmMyZms2Q0xNYktOaFRucTBta3c0a0YtOGZuUDFPbFYydmhMRERfNUlNNU5FUUdBWUMzY19WMUJJWV9LWDNC?oc=5\" target=\"_blank\">New Research from Precisely and ASUG Reveals SAP Modernization Momentum as AI Adoption Accelerates and Migration Challenges Intensify | Corporate</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">EQS News</font>",
+      "url": "https://news.google.com/rss/articles/CBMivAJBVV95cUxPTXcyQ2E2Zi0wUlpXT0U2NlVaUEV4SHA1QlZ2cTh6a1JUazRaenNQeHlDRm5NcERBUlk3LVliYVBCSExzckw2M2VHcUhvRVI1QlZsalJxX2hNRG43alB1NE9EZ2FoakxIdmxfZTdvdnAyRUxvV2w0VDY0MWtyWDVibTB5cUpmZnVGV053VDR2LW9yQVFzYk84SFJfbHdIQ1NJLVhYYkg4T245OHpVZGZveG9XQmRMc1AzUnZkQ2RFMTVHLWdRSkpaTjB4ZHVOU0dZbzVvc1JsUXdacC1hamtwLUVVYTNoYTN6ZjdORGhrY1RNV0NVcHRRdnRzODRPZmMyZms2Q0xNYktOaFRucTBta3c0a0YtOGZuUDFPbFYydmhMRERfNUlNNU5FUUdBWUMzY19WMUJJWV9LWDNC?oc=5",
+      "date": "2026-11-04T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-s4hana:CBMitwFBVV95cUxOYzVLa0o1b29Zd0R5bkZNM2NvTlJmWmNHMklhSVg2Q1ZzVFFvMTQ2RnJOWFdKQzktS1hZRDJPMnlCbXZXaGNkbHJ5RjJlNWd3eDVSaHREUk5LSFNDWWtSX3cxSVRGdnVNNk0xU3ZGcHBiR2gyVURQcm9FOFhLQ29QQmZFQ29OMWJjSUEwRmtpRFYxMVViSkZIVFEzM0MySk9EbkdTWWVQLWZsUEtqa2htR082aFEwUFk",
+      "source": "rss",
+      "sourceLabel": "News: S/4HANA AI",
+      "kind": "article",
+      "author": null,
+      "title": "Firms Moving to SAP S/4HANA Prioritize Short-Term Stability Over Long-Term Transformation: ISG Study - Quantisnow",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxOYzVLa0o1b29Zd0R5bkZNM2NvTlJmWmNHMklhSVg2Q1ZzVFFvMTQ2RnJOWFdKQzktS1hZRDJPMnlCbXZXaGNkbHJ5RjJlNWd3eDVSaHREUk5LSFNDWWtSX3cxSVRGdnVNNk0xU3ZGcHBiR2gyVURQcm9FOFhLQ29QQmZFQ29OMWJjSUEwRmtpRFYxMVViSkZIVFEzM0MySk9EbkdTWWVQLWZsUEtqa2htR082aFEwUFk?oc=5\" target=\"_blank\">Firms Moving to SAP S/4HANA Prioritize Short-Term Stability Over Long-Term Transformation: ISG Study</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Quantisnow</font>",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYzVLa0o1b29Zd0R5bkZNM2NvTlJmWmNHMklhSVg2Q1ZzVFFvMTQ2RnJOWFdKQzktS1hZRDJPMnlCbXZXaGNkbHJ5RjJlNWd3eDVSaHREUk5LSFNDWWtSX3cxSVRGdnVNNk0xU3ZGcHBiR2gyVURQcm9FOFhLQ29QQmZFQ29OMWJjSUEwRmtpRFYxMVViSkZIVFEzM0MySk9EbkdTWWVQLWZsUEtqa2htR082aFEwUFk?oc=5",
+      "date": "2026-02-02T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-satisfaction:CBMiowFBVV95cUxPZFU5aC01bXhjVFh2aHZpdXQ5QUNSOHcwRU8yTDNfdF9aYWhfRl9OaENNN3gwTWt4TjJKTnloM1BNdVBUYWZKSU5yRDI0ZWpXOEZ0RlZtTzhhdlVudFprV3NSWE5Kb1N1Yk5yYzlmTTc0cVVEMkppTnZCRG1oZWNtOU13QjY2cHVXck1zMmc3RFFld1VwUHpwR2hkUUdHR3E3aUFB",
+      "source": "rss",
+      "sourceLabel": "News: SAP customer view",
+      "kind": "article",
+      "author": null,
+      "title": "SAP plans 10,000 job cuts amid AI business model shift - TechGig",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiowFBVV95cUxPZFU5aC01bXhjVFh2aHZpdXQ5QUNSOHcwRU8yTDNfdF9aYWhfRl9OaENNN3gwTWt4TjJKTnloM1BNdVBUYWZKSU5yRDI0ZWpXOEZ0RlZtTzhhdlVudFprV3NSWE5Kb1N1Yk5yYzlmTTc0cVVEMkppTnZCRG1oZWNtOU13QjY2cHVXck1zMmc3RFFld1VwUHpwR2hkUUdHR3E3aUFB?oc=5\" target=\"_blank\">SAP plans 10,000 job cuts amid AI business model shift</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">TechGig</font>",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPZFU5aC01bXhjVFh2aHZpdXQ5QUNSOHcwRU8yTDNfdF9aYWhfRl9OaENNN3gwTWt4TjJKTnloM1BNdVBUYWZKSU5yRDI0ZWpXOEZ0RlZtTzhhdlVudFprV3NSWE5Kb1N1Yk5yYzlmTTc0cVVEMkppTnZCRG1oZWNtOU13QjY2cHVXck1zMmc3RFFld1VwUHpwR2hkUUdHR3E3aUFB?oc=5",
+      "date": "2026-11-29T02:34:35.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:gnews-risks:CBMiU0FVX3lxTE5pbmktN3ZtMjUza0JQZmtOeFRUc1QxSkNEcmJoNmdid3hPQmVlNU80ZThwOHNmSlFfS0l3dG5vSVc5VXpRVFNDNENqdy1nMHlKTkxZ",
+      "source": "rss",
+      "sourceLabel": "News: SAP AI criticism",
+      "kind": "article",
+      "author": null,
+      "title": "AI Firm Accuses SAP of Stealing Supply Chain Trade Secrets - SupplyChainBrain",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiU0FVX3lxTE5pbmktN3ZtMjUza0JQZmtOeFRUc1QxSkNEcmJoNmdid3hPQmVlNU80ZThwOHNmSlFfS0l3dG5vSVc5VXpRVFNDNENqdy1nMHlKTkxZ?oc=5\" target=\"_blank\">AI Firm Accuses SAP of Stealing Supply Chain Trade Secrets</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SupplyChainBrain</font>",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5pbmktN3ZtMjUza0JQZmtOeFRUc1QxSkNEcmJoNmdid3hPQmVlNU80ZThwOHNmSlFfS0l3dG5vSVc5VXpRVFNDNENqdy1nMHlKTkxZ?oc=5",
+      "date": "2025-11-26T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:erp-news:https://erpnews.com/?p=18846",
+      "source": "rss",
+      "sourceLabel": "ERP News",
+      "kind": "article",
+      "author": null,
+      "title": "SAP S/4HANA Overtakes ECC for the First Time in Dentsu Soken’s Japan Survey",
+      "text": "For the first time since Dentsu Soken began surveying SAP users in Japan in 2018, more respondents reported running SAP S/4HANA than SAP ERP Central Component (ECC) 6.0. S/4HANA led by seven companies, 127 to 120. Its share of responses rose from 44.2% in 2025 to 51.4% in 2026.\n\n Among companies still running ECC, interest in keeping the system under third-party maintenance also grew. Nearly one in four respondents to the question about future plans was considering that option, up from 14% two years earlier.\n\n Dentsu Soken released the findings on December 2, 2026, just over a year before SAP’s mainstream maintenance ends for eligible releases of its core Business Suite 7 applications. The survey shows how companies in Japan are approaching that deadline and what those already on S/4HANA spent to get there.\n\n In Dentsu Soken’s 2026 survey of SAP users in Japan, 127 companies reported running S/4HANA and 120 reported running ECC. Illustration © ERP News \n Keeping ECC gains ground among users weighing their next move \n Of the 117 ECC users who answered the question about their plans, 38 (32.5%) expected to move to S/4HANA by converting their existing system. That was the most common …",
+      "url": "https://erpnews.com/sap-s4hana-overtakes-ecc-japan-survey/",
+      "date": "2026-12-02T18:54:44.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:erp-news:https://erpnews.com/?p=18841",
+      "source": "rss",
+      "sourceLabel": "ERP News",
+      "kind": "article",
+      "author": null,
+      "title": "SAP CFO Estimates Extended ECC Maintenance Will Cost About 10% More After 2027",
+      "text": "Mainstream maintenance for eligible SAP ECC systems ends on December 31, 2027. Customers who choose extended maintenance starting January 1, 2028, will pay about 10% more in annual maintenance fees, SAP Chief Financial Officer Dominik Asam estimated.\n\n Speaking at the UBS Global Technology Conference in Scottsdale, Arizona, on December 1, 2026, Asam said the scope of a company’s S/4HANA project carries more weight in deciding when to migrate. Executives have to decide whether to move existing business processes to the new system or redesign them as part of the project.\n\n For finance teams preparing migration budgets, SAP’s published terms give them a way to put a dollar figure on another year of support. The company adds two percentage points to the annual maintenance rate for covered SAP Business Suite 7 software. How close that comes to Asam’s 10% estimate depends on the rate a customer already pays.\n\n SAP CFO Dominik Asam estimates that customers who choose extended maintenance for eligible ECC systems in 2028 will pay about 10% more for support. Editorial composite by ERP News. \n How two percentage points can raise the annual fee by 10% \n The calculation starts with the mainten…",
+      "url": "https://erpnews.com/sap-ecc-extended-maintenance-cost-2028/",
+      "date": "2026-12-02T17:36:08.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3-sap-s-4hana-cloud-public-edition-%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8D%A0%E7%94%A8%E5%88%86%E6%9E%90%E5%92%8C%E7%BC%A9%E5%87%8F%E6%8C%87%E5%8D%97/ba-p/14534691",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "深入了解 SAP S/4HANA Cloud Public Edition 的数据占用分析和缩减指南",
+      "text": "<P><A href=\"https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/how-to-get-insights-in-the-data-footprint-of-your-sap-s-4hana-cloud-public/ba-p/14295467\" target=\"_blank\" rel=\"noopener\">原文：SAP Community</A></P><UL><LI><A href=\"#heading_0\" target=\"_blank\" rel=\"noopener\">引言</A></LI><LI><A href=\"#heading_1\" target=\"_blank\" rel=\"noopener\">目的</A></LI><LI><A href=\"#heading_2\" target=\"_blank\" rel=\"noopener\">文章结构</A></LI><LI><A href=\"#heading_3\" target=\"_blank\" rel=\"noopener\">目标读者</A></LI><LI><A href=\"#heading_4\" target=\"_blank\" rel=\"noopener\">内存消耗概览——HANA Memory Analysis 应用</A></LI><LI><A href=\"#heading_5\" target=\"_blank\" rel=\"noopener\">查询处理——检查 SQL Statement Analysis</A></LI><LI><A href=\"#heading_6\" target=\"_blank\" rel=\"noopener\">数据占用</A></LI><LI><A href=\"#heading_7\" target=\"_blank\" rel=\"noopener\">数据占用——ILM Advisor：按 ILM 对象查看</A></LI><LI><A href=\"#heading_8\" target=\"_blank\" rel=\"noopener\">数据占用——HANA Table Analysis</A></LI><LI><A href=\"#heading_9\" target=\"_blank\" rel=\"noopener\">数据占用——Cloud Application Lifecycle Management（CALM）：按应用组件查看</A></LI><LI><A href=\"#heading_10\" target=\"_blank\" rel=\"noopener\">总结</A></LI><LI><A href=\"#heading_11\" target=\"_blank\" rel=\"noopener\"…",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3-sap-s-4hana-cloud-public-edition-%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8D%A0%E7%94%A8%E5%88%86%E6%9E%90%E5%92%8C%E7%BC%A9%E5%87%8F%E6%8C%87%E5%8D%97/ba-p/14534691",
+      "date": "2026-12-03T06:03:37.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana",
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/%E7%90%86%E8%A7%A3-sap-s-4hana-cloud-public-edition-%E4%B8%AD-hana-%E5%86%85%E5%AD%98%E7%9B%B8%E5%85%B3%E7%9A%84%E8%AE%B8%E5%8F%AF%E8%AF%81%E4%BD%BF%E7%94%A8%E9%87%8F/ba-p/14534626",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "理解 SAP S/4HANA Cloud Public Edition 中 HANA 内存相关的许可证使用量",
+      "text": "<P><A href=\"https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/understanding-hana-memory-related-license-utilization-in-sap-s-4hana-cloud/ba-p/14112835\" target=\"_blank\" rel=\"noopener\">原文：SAP Community</A></P><P>使用 SAP S/4HANA Cloud Public Edition 时，许可证使用量取决于多个因素，包括不同类型用户的数量、业务对象的数量、服务调用次数，以及系统资源的使用程度。本篇博客重点讨论最后一个因素：资源使用量。</P><P>在这篇由 SAP <STRONG>性能与可扩展性团队（Performance and Scalability group</STRONG><STRONG>）</STRONG>撰写的博客中，我们将具体介绍内存相关许可证指标的计算方式，并解答一些常见问题。另一篇博客<A href=\"https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/%E6%B7%B1%E5%85%A5%E4%BA%86%E8%A7%A3-sap-s-4hana-cloud-public-edition-%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8D%A0%E7%94%A8%E5%88%86%E6%9E%90%E5%92%8C%E7%BC%A9%E5%87%8F%E6%8C%87%E5%8D%97/ba-p/14534691\" target=\"_blank\" rel=\"noopener\">《如何深入了解 SAP S/4HANA Cloud Public Edition 的数据占用》</A>则说明如何深入分析内存占用，并提供有关处理一些经常持续增长的数据表的指导。</P><P>SAP S/4HANA Cloud Public Edition 的内存使用量计量方式经历了演变，目前有三种方式并存：适用于双系统架构（2-System Landscape，2SL）的 C414，以及适用于三系统架构（3-System Landscape，3SL）的 CY263 或 CY500。具体适用哪一种方式取决于您的合同。本文将解释这三种方式，先介绍它们共同适用的一般信息，再分别深入说明各自的具体内容。</P><P><span class=\"lia-inline-image-display-wrapper lia-image-align-inline\" image-alt=\"Vincent_Zhu_0-1…",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/%E7%90%86%E8%A7%A3-sap-s-4hana-cloud-public-edition-%E4%B8%AD-hana-%E5%86%85%E5%AD%98%E7%9B%B8%E5%85%B3%E7%9A%84%E8%AE%B8%E5%8F%AF%E8%AF%81%E4%BD%BF%E7%94%A8%E9%87%8F/ba-p/14534626",
+      "date": "2026-12-03T06:05:18.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana",
+        "bdc"
+      ],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/implementing-sap-customer-data-cloud-identity-with-joule-work-a-step-by/ba-p/14534562",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Implementing SAP Customer Data Cloud Identity with Joule Work: A Step-by-Step Guide",
+      "text": "<H2>Introduction</H2><P>Building identity-enabled web experiences with <STRONG>SAP Customer Data Cloud (CDC)</STRONG> doesn't have to be a steep climb. The WebSDK — built on the <CODE>gigya.js</CODE> library — provides a powerful, low-code path to adding registration, login, and profile management screens to any webpage. But knowing where to start, what to configure, and how to write the right code can still slow teams down.</P><P>That's where <STRONG>Joule Work</STRONG> changes the game.</P><P>Joule Work is SAP's AI-powered desktop assistant. It can read your files, search the web, run code, and — critically for developers — generate, explain, and troubleshoot implementation code through a simple conversation. In this post, you'll learn how to use Joule Work as your co-pilot for the entire CDC WebSDK setup journey: from creating a site in the Console to delivering a live, identity-enabled webpage.</P><HR /><H2>What You'll Build</H2><P>By the end of this guide, you'll have:</P><UL><LI>A <STRONG>site configured</STRONG> in the SAP Customer Data Cloud Console (with API Key, Trusted URLs, and WebSDK Configuration)</LI><LI>A <STRONG>Default Screen-Set</STRONG> ready for login and regis…",
+      "url": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/implementing-sap-customer-data-cloud-identity-with-joule-work-a-step-by/ba-p/14534562",
+      "date": "2026-12-03T01:06:46.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.268,
+      "voice": "vendor",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.36,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/getting-started-with-sap-customer-data-platform-using-joule-work-a-step-by/ba-p/14534561",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Getting Started with SAP Customer Data Platform Using Joule Work: A Step-by-Step Setup Guide",
+      "text": "<H2>Introduction</H2><P>Standing up <STRONG>SAP Customer Data Platform (SAP CDP)</STRONG> doesn't have to feel like assembling a jigsaw in the dark. SAP CDP is a unified data management system that connects first-party, second-party, and third-party customer data to build enriched, real-time customer profiles — profiles that power personalized, omni-channel experiences while keeping data privacy and governance intact. But before any of that value appears, several foundations need to be set up coherently: the <STRONG>schema</STRONG>, <STRONG>processing purposes</STRONG>, <STRONG>unification</STRONG> rules, <STRONG>ingestion</STRONG>, <STRONG>insights</STRONG> (segments, indicators, explorations, and AI), and <STRONG>activation</STRONG>.</P><P>That's where <STRONG>Joule Work</STRONG> changes the game.</P><P>Joule is SAP's AI solution that brings AI assistants and agents together, embedded into the flow of work across SAP and non-SAP systems. Its conversational UI gives you contextual insights and task guidance right where you work, on desktop and mobile. In this post, you'll learn how to use Joule Work as your co-pilot for the entire SAP CDP setup journey: explaining concepts, helpin…",
+      "url": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/getting-started-with-sap-customer-data-platform-using-joule-work-a-step-by/ba-p/14534561",
+      "date": "2026-12-03T01:03:50.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.433,
+      "voice": "vendor",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "data-readiness",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/technology-blog-posts-by-sap/intent-based-development/ba-p/14534550",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Intent-based development",
+      "text": "<P><EM>In this blog post I explain the term \"Intent-based development (IBD)\" (in the context of SAP's AI-first development solution <A href=\"https://www.sap.com/products/artificial-intelligence/joule-studio.html\">Joule Studio</A>) and outline how this new development paradigm will change the role of the application developer. This post is not just me and my thoughts - rather, it's the result/summary of long, honest, and challenging conversations we had internally at SAP. It therefore represents a shared understanding of IBD across teams. However, this blog post does not claim to be exhaustive and does not serve as an accurate technical documentation.</EM></P>",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/intent-based-development/ba-p/14534550",
+      "date": "2026-12-02T22:50:20.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/technology-blog-posts-by-sap/getting-started-with-joule-work-desktop-an-administrator-guide/ba-p/14532601",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Getting Started with Joule Work Desktop – an Administrator Guide",
+      "text": "<H1>Getting Started with Joule Work Desktop – an Administrator Guide</H1><P>Joule Work Desktop is an AI-powered desktop application designed to help business users work more efficiently by bringing research, analysis, summarization, drafting, and contextual assistance into a single, secure workspace. It works seamlessly across local files, business applications, emails, and calendar data — supporting both text- and voice-based interactions while maintaining enterprise-grade security and data protection.</P><P><STRONG>Provisioning</STRONG></P><P>Joule Work Desktop is provisioned automatically alongside Joule Work in SAP for Me — no separate provisioning step is required. This gives JWD immediate, out-of-the-box connectivity to all SAP systems already integrated with Joule Work, including any activated assistants in the landscape, along with the full suite of existing Joule features.</P><P>JWD follows the same three-tier landscape model as Joule Work — Development, Test, and Production. For every Joule Work tenant provisioned in SAP for Me, a corresponding JWD tenant is automatically provisioned in the same tier, inheriting the same landscape connections and activated assistants of t…",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/getting-started-with-joule-work-desktop-an-administrator-guide/ba-p/14532601",
+      "date": "2026-12-02T22:35:09.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 1,
+      "voice": "vendor",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.36,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/data-and-ai-professionals-blog-posts/sap-bw-modernization-with-sap-business-data-cloud-part-1-optimize/ba-p/14533204",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "SAP BW Modernization with SAP Business Data Cloud - Part 1: Optimize",
+      "text": "<P>Data products and AI scenarios get all the attention. Their foundation needs to get built first. This blog covers what it takes.</P>",
+      "url": "https://community.sap.com/t5/data-and-ai-professionals-blog-posts/sap-bw-modernization-with-sap-business-data-cloud-part-1-optimize/ba-p/14533204",
+      "date": "2026-12-02T22:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/technology-blog-posts-by-members/getting-joule-work-and-joule-studio-live-with-sap-managed-provisioning-a/ba-p/14534017",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Getting Joule Work and Joule Studio Live with SAP-Managed Provisioning: A Practical Walkthrough",
+      "text": "<P>SAP is rolling out Joule Work, Joule Studio and the Autonomous Enterprise agents in phases, across customer segments and regions. If your tenant is already eligible, the good news is that setup is far less painful than a typical BTP onboarding: SAP-Managed Provisioning wires most of the integrations for you.</P><P>This post is a condensed field guide. It covers what to prepare, the order to provision things in, what you should see afterwards, and a few mistakes worth avoiding. Because capabilities change quickly, treat SAP Help Portal as the source of truth and use this as a companion.</P><H2>The mental model: three building blocks</H2><P>Before you click anything, it helps to know that the Joule offering is provisioned as three separate pieces:</P><OL><LI><STRONG>Core Components</STRONG>: the foundation. Joule Work and Joule Studio both depend on it.</LI><LI><STRONG>Joule Work</STRONG>: the user-facing workspace, where you also pick which line-of-business (LoB) systems to connect.</LI><LI><STRONG>Joule Studio</STRONG>: optional. It is where you build and extend your own agents and AI scenarios, and it runs on SAP BTP consumption credits.</LI></OL><P>That last point is a useful …",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-members/getting-joule-work-and-joule-studio-live-with-sap-managed-provisioning-a/ba-p/14534017",
+      "date": "2026-12-02T15:53:56.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -0.319,
+      "voice": "vendor",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.5,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/technology-blog-posts-by-sap/how-a-bdc-discovery-workshop-turns-data-and-ai-ambition-into-a-value-led/ba-p/14531083",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "How a BDC Discovery Workshop turns data and AI ambition into a value-led adoption plan",
+      "text": "<DIV class=\"\"><SPAN>Do not expect from&nbsp;the SAP Business Data Cloud Discovery Workshop another data-platform pitch — it is a completely different mental model of how SAP and non-SAP data can finally work together, with business context intact. In this post I walk through the three kinds of sessions, why BDC is really a trust engine for AI rather than just another data store, and the part I valued most: a concrete, value-led adoption plan.</SPAN></DIV><P>&nbsp;</P>",
+      "url": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-a-bdc-discovery-workshop-turns-data-and-ai-ambition-into-a-value-led/ba-p/14531083",
+      "date": "2026-12-02T15:53:42.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "vendor",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/atul-insight-3-why-great-sap-architecture-starts-with-business-outcomes-not/ba-p/14526563",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "ATUL INSIGHT #3: WHY GREAT SAP ARCHITECTURE STARTS WITH BUSINESS OUTCOMES, NOT TECHNOLOGY",
+      "text": "<P><STRONG>In my experience, SAP transformations rarely struggle because of technology limitations. They struggle when architecture decisions slowly lose their connection to the business outcomes they were supposed to deliver.</STRONG></P><P>Walk into almost any SAP transformation kickoff meeting, and you will hear familiar questions:</P><UL><LI><EM>\"Should we use SAP BTP?\"</EM></LI><LI><EM>\"Can we leverage AI?\"</EM></LI><LI><EM>\"Do we need SAP Event Mesh?\"</EM></LI><LI><EM>\"Which hyperscaler should we choose?\"</EM></LI><LI><EM>\"Should we adopt a microservices architecture?\"</EM></LI></UL><P>The technology discussion starts immediately.</P><P>The business discussion often starts later.</P><P><STRONG>That is where the problem begins.</STRONG></P><P>Twelve to eighteen months later, many transformation programs find themselves dealing with familiar challenges: growing architectural complexity, expanding budgets, delayed timelines, increasing technical debt, and business stakeholders questioning whether the promised value will ever materialize.</P><P>When I look back at the programs that went this way, the technology itself was rarely the root cause.</P><P>More often, architecture had …",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/atul-insight-3-why-great-sap-architecture-starts-with-business-outcomes-not/ba-p/14526563",
+      "date": "2026-12-02T15:18:11.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -1,
+      "voice": "vendor",
+      "pillars": [],
+      "tags": [
+        "data-readiness",
+        "licensing",
+        "partners",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.5,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/tokyo-blog-posts/eventreport-sap-%E3%81%AF%E4%BB%8A%E3%82%82%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E4%BC%9A%E7%A4%BE%E3%81%8B-teched-%E3%81%8B%E3%82%89-sapphire-%E3%81%B8%E9%80%86%E3%81%AB%E3%81%9F%E3%81%A9%E3%82%8B-is-sap-still-a/ba-p/14531162",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "【EventReport】SAP は今もソフトウェア会社か？——TechEd から Sapphire へ逆にたどる / Is SAP Still a Software Company?",
+      "text": "<P>SAP の2026年の3つの大会（Sapphire・Connect・TechEd）を、TechEd の技術から逆にたどってみました。Sapphire の「SAP は将来もソフトウェア会社か」という問いに、3つの大会は聞き手ごとに答えていました。12月8日の JSUG Conference の補足としてお読みください。（English below）</P><P>I traced SAP's three major 2026 events backwards, from the technology at TechEd to the strategy at Sapphire. Sapphire opened with the question \"Will SAP still be a software company?\", and each event answered it for its own audience.</P>",
+      "url": "https://community.sap.com/t5/tokyo-blog-posts/eventreport-sap-%E3%81%AF%E4%BB%8A%E3%82%82%E3%82%BD%E3%83%95%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A2%E4%BC%9A%E7%A4%BE%E3%81%8B-teched-%E3%81%8B%E3%82%89-sapphire-%E3%81%B8%E9%80%86%E3%81%AB%E3%81%9F%E3%81%A9%E3%82%8B-is-sap-still-a/ba-p/14531162",
+      "date": "2026-12-02T15:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [],
+      "tags": [
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/performance-analysis-in-s-4hana-cloud-and-abap-cloud-on-sap-btp-an-overview/ba-p/14531844",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Performance Analysis in S/4HANA Cloud and ABAP Cloud on SAP BTP — An Overview",
+      "text": "<P><LI-TOC indent=\"15\" liststyle=\"disc\" maxheadinglevel=\"4\"></LI-TOC></P><H1><SPAN>Performance Analysis in S/4HANA Cloud and ABAP Cloud on SAP BTP — An Overview</SPAN></H1><P><STRONG><SPAN>Author:</SPAN></STRONG><SPAN> Jürgen Reidl,&nbsp;SAP Performance and Scalability Team</SPAN></P><P><STRONG><SPAN>Target Audience:</SPAN></STRONG><SPAN> Developers, Administrators, and Consultants.</SPAN></P><P><SPAN>This blog post series from the <STRONG>SAP Performance and Scalability group</STRONG> focusses on the Performance Analysis in SAP S/4HANA Public Cloud, S/4HANA Private Cloud, or the ABAP Environment on SAP BTP.</SPAN></P><H2><SPAN>1. Introduction</SPAN></H2><P><SPAN>A user reports that a Fiori app is slow. A batch job misses its time window. As a developer or administrator, the core task is identifying the root cause — whether it lies in the application code, the database layer, or a transient system condition such as resource contention or locking. With a range of SAP tools available and multiple possible causes, a structured approach is essential.</SPAN></P><P><SPAN>This series covers the full analysis path from first symptom to root cause — applicable to SAP S/4HANA Public Cloud, P…",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/performance-analysis-in-s-4hana-cloud-and-abap-cloud-on-sap-btp-an-overview/ba-p/14531844",
+      "date": "2026-12-02T13:44:27.000Z",
+      "engagement": 0,
+      "stance": "mixed",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana",
+        "bdc"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.29000000000000004,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "partner_views",
+        "bdc_cloud",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/curitiba-blog-posts/relembre-a-palestra-joule-e-clean-core-o-que-muda-na-segunda-feira/ba-p/14522531",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "Relembre a palestra: Joule e Clean Core, o que muda na segunda-feira #SITCWB2026",
+      "text": "<P><span class=\"lia-inline-image-display-wrapper lia-image-align-inline\" image-alt=\"dante.jpg\" style=\"width: 999px;\"><img src=\"https://community.sap.com/t5/image/serverpage/image-id/479365iC74048A6ECE54B16/image-size/large/is-moderation-mode/true?v=v2&amp;px=999\" role=\"button\" title=\"dante.jpg\" alt=\"dante.jpg\" /></span></P><P>No dia 7 de novembro, no Auditório Carlos Costa da PUCPR, Leandro Dante, SAP Business AI Architect da lab2dev, apresentou no SAP Inside Track Curitiba 2026 a palestra \"Joule e Clean Core: o que muda na segunda-feira\".</P><H2>Sobre a palestra</H2><P>Leandro organizou a palestra em sete perguntas que ele mais ouve em clientes. A apresentação foi interativa, aberta com perguntas à plateia, e cada slide trazia uma faixa com o que pesquisar depois.</P><H2>As sete perguntas</H2><UL><LI>O que é um agente? Chat responde, copilot sugere e o agente executa. A diferença é quem aperta o botão. Um agente tem objetivo, raciocínio, ferramentas, contexto e guardrails.</LI><LI>Quantos Joules existem? Um nome para cinco lugares: Joule nos apps, Joule Work, Joule for Developers, Joule for Consultants e Joule Studio. Os agentes podem ser standard, custom ou assistants, e a skill …",
+      "url": "https://community.sap.com/t5/curitiba-blog-posts/relembre-a-palestra-joule-e-clean-core-o-que-muda-na-segunda-feira/ba-p/14522531",
+      "date": "2026-12-02T12:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana",
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "licensing",
+        "partners",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "partner_views",
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:urn:sapinsider:post:43cc6ae7-97b7-48fb-9569-c3d04364d505",
+      "source": "rss",
+      "sourceLabel": "SAPinsider",
+      "kind": "article",
+      "author": null,
+      "title": "DataXstream Launches Soey AI Assistant Inside OMS+",
+      "text": "Key Takeaways \n \n DataXstream announced Soey, an AI assistant for sales and customer service reps using its OMS+ platform for SAP, on December 2, 2026. \n Inside OMS+ from DataXstream, Soey greets users with a personalized summary of quotes to convert, customers at churn risk, and orders needing attention. \n Built on the SAP Business AI Platform and compatible with SAP Joule, the assistant follows DataXstream's earlier AI agent work for SAP sales. \n \n DataXstream announced Soey on December 2, an AI assistant embedded in OMS+, the company's platform for sales and order execution in SAP. The assistant was built with the SAP Business AI Platform, is compatible with SAP Joule, and is available now after a recent showing at the Berlin edition of SAP TechEd, held October 27–29.\n\n Soey lists what needs attention for each user, and users can work through those items in conversation without leaving the screen.\n\n How Soey Works Inside OMS+ \n When a user lands on the OMS+ home page, Soey presents a summary built for that person. The summary can surface quotes awaiting conversion, customers at risk of churn, and orders that need attention. Users can set it aside and carry on with their work, or…",
+      "url": "https://sapinsider.org/articles/dataxstream-launches-soey-ai-assistant-inside-oms/",
+      "date": "2026-12-02T20:42:29.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -1,
+      "voice": "vendor",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "partners",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.29000000000000004,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:urn:sapinsider:post:4db28473-5559-4918-9cfe-be496077d729",
+      "source": "rss",
+      "sourceLabel": "SAPinsider",
+      "kind": "article",
+      "author": null,
+      "title": "Resulting IT delivers AI Accelerated Data Migration for Discovery Silver's Greenfield S/4HANA Implementation",
+      "text": "Resulting IT Delivers AI-Accelerated Data Migration for Discovery Silver A real-world example of Agentic AI applied to a greenfield S/4HANA implementation, compressing timelines and reducing the cost of data migration significantly.",
+      "url": "https://sapinsider.org/articles/resulting-it-delivers-ai-accelerated-data-migration-for-discovery-silver-s/",
+      "date": "2026-12-02T17:04:33.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana",
+        "agents"
+      ],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:urn:sapinsider:post:4a18fb25-33ef-44ad-973d-9805fb898f3b",
+      "source": "rss",
+      "sourceLabel": "SAPinsider",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Security in 2026: Limited-Access Flaws, Patch Backlogs, Cloud Ownership Gaps",
+      "text": "SAP security teams close 2026 facing patches that arrive in greater volume and severity, threats aimed at accounts and connections, and a cloud ERP transition that blurs who secures what. Each trend widens what an SAP security program has to cover: whether patches are applied and verified, who can reach what, and who owns each control as the move to cloud ERP proceeds. MindFore, which provides GRC and cybersecurity services for SAP customers, describes services for businesses that need help with each.\n\n Critical Flaws Often Need Only Limited Access \n Several of this year's critical SAP flaws can be exploited with access that ordinary users already hold. SAP shops need role design and access control alongside patching.\n\n SAPinsider's month-by-month Patch Day analysis shows the pattern across the year. January's S/4HANA Financials SQL injection works under permissive remote function call authorizations, October's S/4HANA code injection needs business permissions, and November's ABAP command injection and S4CRM flaw need low or limited privileges.\n\n Such flaws are hard to catch. A user can hold only the permissions the business granted and still reach a function whose flaw hands over …",
+      "url": "https://sapinsider.org/map/sap-security-in-2026-limited-access-flaws-patch-backlogs-cloud-ownership-gaps/",
+      "date": "2026-12-02T16:22:46.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -0.714,
+      "voice": "vendor",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.43000000000000005,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:urn:sapinsider:post:5a352c7a-508c-4117-9a68-b1329a1790de",
+      "source": "rss",
+      "sourceLabel": "SAPinsider",
+      "kind": "article",
+      "author": null,
+      "title": "SAP Reportedly Preparing to Cut at Least 10,000 Positions",
+      "text": "Key Takeaways \n \n Bloomberg reported that SAP is putting together a plan to remove at least 10,000 positions as part of an AI restructuring, a total that may still shift after labor negotiations. \n SAP CFO Dominik Asam told a Morgan Stanley conference on November 19 that SAP's headcount should trend down as AI productivity outpaces the work added by growth in the business. \n A new revenue measure planned for January will cover AI use, transformation tools, and Business Data Cloud, businesses Asam expects to outgrow SAP's traditional application business. \n \n SAP is putting together a plan that would remove at least 10,000 positions as it reshapes its software business for the AI era, Bloomberg reported on November 26, citing people familiar with the matter. The cuts would reach at least 9% of employees worldwide, the people said, and labor negotiations could still alter the final number.\n\n The company withheld comment on whether cuts are planned and described its organization as under regular review against its strategy and customer needs. The report arrives a week after SAP CFO Dominik Asam told a Morgan Stanley conference in Barcelona on November 19 that headcount should now tren…",
+      "url": "https://sapinsider.org/articles/sap-reported-10-000-position-plan-asam-headcount-remarks/",
+      "date": "2026-12-02T15:46:20.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://dev.to/abapforagents/saps-adt-mcp-server-for-abap-connect-claude-code-copilot-and-codex-read-only-first-5ffd",
+      "source": "rss",
+      "sourceLabel": "dev.to: ABAP",
+      "kind": "article",
+      "author": null,
+      "title": "SAP's ADT MCP server for ABAP: connect Claude Code, Copilot and Codex, read-only first",
+      "text": "<p>In 2026 SAP shipped an official MCP server for ABAP. It's part of the <strong>ABAP development tools for VS Code</strong> extension (<code>SAPSE.adt-vscode</code>), which appeared on the Visual Studio Marketplace on 29 May 2026. Version 1.2.0, released on 16 October 2026, is the one SAP's own tutorials now ask for. SAP describes the ADT MCP server as an implementation of the Model Context Protocol \"offering MCP tools for ABAP development tasks such as creating ABAP development objects, creating transports, and generating complete RAP applications\".</p>\n\n<p>For an AI agent, the useful part is not code generation. It's that the agent can ask your system instead of guessing: does this class exist, what's its signature, does the syntax check pass, what does ATC say. Missing objects and wrong signatures are the most common failure in AI-written ABAP.</p>\n\n<p>This post covers what the server gives an agent, how to connect GitHub Copilot, Claude Code and Codex, and a setup that starts read-only. Everything comes from SAP's documentation on the SAP Help Portal, SAP's tutorials on GitHub, the setting descriptions shipped with extension version 1.2.0, and the MCP documentation of Claude C…",
+      "url": "https://dev.to/abapforagents/saps-adt-mcp-server-for-abap-connect-claude-code-copilot-and-codex-read-only-first-5ffd",
+      "date": "2026-12-02T15:03:49.000Z",
+      "engagement": 0,
+      "stance": "mixed",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "competition",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.43000000000000005,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai",
+        "vs_competitors",
+        "customer_sat",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://dev.to/ciphernutz/how-to-build-an-inventory-management-workflow-in-n8n-5-step-blueprint-5c23",
+      "source": "rss",
+      "sourceLabel": "dev.to: ERP",
+      "kind": "article",
+      "author": null,
+      "title": "How to Build an Inventory Management Workflow in n8n (5-Step Blueprint)",
+      "text": "<p>If you are setting up your first manufacturing or supply chain automation in n8n, follow this five-step implementation sequence:</p>\n\n<p><strong>1. Connect Your ERP and WMS Systems:</strong> Authenticate your core systems - whether through native REST APIs (Odoo, Microsoft Dynamics 365), RFC/OData connectors (SAP), direct SQL nodes, or SFTP credentials.</p>\n\n<p><strong>2. Configure Event or Schedule Triggers:</strong> Use Webhook nodes for real-time order and goods-receipt events, or Schedule Triggers for legacy ERP delta-polling.</p>\n\n<p><strong>3. Add Business Rules and Threshold Logic:</strong> Use IF and Switch nodes to enforce safety-stock minimums, BOM component multipliers, and multi-warehouse allocation rules.</p>\n\n<p><strong>4. Automate Alerts and Downstream Actions:</strong> Route low-stock approvals to Slack or Microsoft Teams, generate PDF Purchase Orders, and push updated ATP counts to your WMS and reporting dashboards.</p>\n\n<p><strong>5. Test in Shadow Mode and Monitor:</strong> Run the pipeline in read-only mode for 5–7 days to validate stock math, then enable live writes alongside automated error alerts.</p>\n\n<p>For a deeper look at manufacturing use cases, ERP c…",
+      "url": "https://dev.to/ciphernutz/how-to-build-an-inventory-management-workflow-in-n8n-5-step-blueprint-5c23",
+      "date": "2026-12-02T12:07:48.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "vs_competitors"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi3AFBVV95cUxNeEN1NGwtZVlhRUhZZk9Qc3VWN2VsLTNCRW5VV3Q4aGo1ZFpxeXljNzU5N2VyQklHRm9RVDhhdzJLeUNIVHRPaUxONk14bWVIZm93bkktc3dCZ1Z0bTNPU1pTeWJQZlBTNHcxTTNvNzFROWtZV2o5M2ZSR3phTUpLd3hmQzZxMm1RTXp0YkFyd0N0cFFYNTJZa1VkTEVVRnF1cHE3c1J1aDhRNGdlY21zeXkzZDhPV3REZkdXSjlha1d1LXZTUXBzSWhERWkzakFicVM4NWk1UzNNTWhj",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "How a BDC Discovery Workshop turns data and AI ambition into a value-led adoption plan - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeEN1NGwtZVlhRUhZZk9Qc3VWN2VsLTNCRW5VV3Q4aGo1ZFpxeXljNzU5N2VyQklHRm9RVDhhdzJLeUNIVHRPaUxONk14bWVIZm93bkktc3dCZ1Z0bTNPU1pTeWJQZlBTNHcxTTNvNzFROWtZV2o5M2ZSR3phTUpLd3hmQzZxMm1RTXp0YkFyd0N0cFFYNTJZa1VkTEVVRnF1cHE3c1J1aDhRNGdlY21zeXkzZDhPV3REZkdXSjlha1d1LXZTUXBzSWhERWkzakFicVM4NWk1UzNNTWhj?oc=5\" target=\"_blank\">How a BDC Discovery Workshop turns data and AI ambition into a value-led adoption plan</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeEN1NGwtZVlhRUhZZk9Qc3VWN2VsLTNCRW5VV3Q4aGo1ZFpxeXljNzU5N2VyQklHRm9RVDhhdzJLeUNIVHRPaUxONk14bWVIZm93bkktc3dCZ1Z0bTNPU1pTeWJQZlBTNHcxTTNvNzFROWtZV2o5M2ZSR3phTUpLd3hmQzZxMm1RTXp0YkFyd0N0cFFYNTJZa1VkTEVVRnF1cHE3c1J1aDhRNGdlY21zeXkzZDhPV3REZkdXSjlha1d1LXZTUXBzSWhERWkzakFicVM4NWk1UzNNTWhj?oc=5",
+      "date": "2026-12-02T09:57:47.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi4gFBVV95cUxNUDE0R3Q5aGY1b2JiRVhWemttc0RSajVlQmUxY3lJa19ZVmZsR2J5bVRtS0hIOS1raDN6akxMa25XWmo3N3NtUGxVQmdyMlAxS2QtRW5Rc3FSam5KRW1WR0xlaE5zbGhVX0xTTnhCYmprbUpicGxCMlk4eWxka1VwOHVVYnppNnp5dWI1UFNCbUsxLTBsSzEwbmR2MW9keFFPTFN0LTRTXzhpR1U0aTZFQU1CSDd5a1Q3UGtTS01TdTZOR0pFeFRzSkMzLS1kQWhlLXhBRHVnSmZ6RDRqTy1OU3VR",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Getting Joule Work and Joule Studio Live with SAP-Managed Provisioning: A Practical Walkthrough - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi4gFBVV95cUxNUDE0R3Q5aGY1b2JiRVhWemttc0RSajVlQmUxY3lJa19ZVmZsR2J5bVRtS0hIOS1raDN6akxMa25XWmo3N3NtUGxVQmdyMlAxS2QtRW5Rc3FSam5KRW1WR0xlaE5zbGhVX0xTTnhCYmprbUpicGxCMlk4eWxka1VwOHVVYnppNnp5dWI1UFNCbUsxLTBsSzEwbmR2MW9keFFPTFN0LTRTXzhpR1U0aTZFQU1CSDd5a1Q3UGtTS01TdTZOR0pFeFRzSkMzLS1kQWhlLXhBRHVnSmZ6RDRqTy1OU3VR?oc=5\" target=\"_blank\">Getting Joule Work and Joule Studio Live with SAP-Managed Provisioning: A Practical Walkthrough</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNUDE0R3Q5aGY1b2JiRVhWemttc0RSajVlQmUxY3lJa19ZVmZsR2J5bVRtS0hIOS1raDN6akxMa25XWmo3N3NtUGxVQmdyMlAxS2QtRW5Rc3FSam5KRW1WR0xlaE5zbGhVX0xTTnhCYmprbUpicGxCMlk4eWxka1VwOHVVYnppNnp5dWI1UFNCbUsxLTBsSzEwbmR2MW9keFFPTFN0LTRTXzhpR1U0aTZFQU1CSDd5a1Q3UGtTS01TdTZOR0pFeFRzSkMzLS1kQWhlLXhBRHVnSmZ6RDRqTy1OU3VR?oc=5",
+      "date": "2026-12-02T15:53:53.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMizwFBVV95cUxOdFoxX3BOUXBKRXI2Sm5YQVFfWFlNbk1STzJxaVFzUWhlQ2hMOE9sRjgyQ2hCc04zQlIwYmNTbXl4eFhuajkxWlQ0VnlnZDV4WFlOblhkck9DMUZ5SElkLUZCODdNb1ZjNXhMYllpMUllZkRiTTFRNE90QkJUdHJSRDlZWjl3MkZXb2p5OHU2Y2h0WFFpNU9ZYm9IcGs4YURYelVLdEIwb1F4RFZkcEdFOEF5TlhpWUZDVjIwZVFUZ0xKcllHWlUtT0NlOWxhUDQ",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Getting Started with Joule Work Desktop – an Administrator Guide - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxOdFoxX3BOUXBKRXI2Sm5YQVFfWFlNbk1STzJxaVFzUWhlQ2hMOE9sRjgyQ2hCc04zQlIwYmNTbXl4eFhuajkxWlQ0VnlnZDV4WFlOblhkck9DMUZ5SElkLUZCODdNb1ZjNXhMYllpMUllZkRiTTFRNE90QkJUdHJSRDlZWjl3MkZXb2p5OHU2Y2h0WFFpNU9ZYm9IcGs4YURYelVLdEIwb1F4RFZkcEdFOEF5TlhpWUZDVjIwZVFUZ0xKcllHWlUtT0NlOWxhUDQ?oc=5\" target=\"_blank\">Getting Started with Joule Work Desktop – an Administrator Guide</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOdFoxX3BOUXBKRXI2Sm5YQVFfWFlNbk1STzJxaVFzUWhlQ2hMOE9sRjgyQ2hCc04zQlIwYmNTbXl4eFhuajkxWlQ0VnlnZDV4WFlOblhkck9DMUZ5SElkLUZCODdNb1ZjNXhMYllpMUllZkRiTTFRNE90QkJUdHJSRDlZWjl3MkZXb2p5OHU2Y2h0WFFpNU9ZYm9IcGs4YURYelVLdEIwb1F4RFZkcEdFOEF5TlhpWUZDVjIwZVFUZ0xKcllHWlUtT0NlOWxhUDQ?oc=5",
+      "date": "2026-12-02T22:33:02.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi2wFBVV95cUxPaFJJOV8wTEo4RnNobDJSVlY0NzVnZ0hBdUY4aGJ3WE0xb3dtTG5wWnNMUl9XXzhucmprOUdzaGx2OVdZbkRqb3V4blRnZmNYbHpCR1Q1Z2NrTWlYc3Nkc0ZPRWNrWUNDT3RNLXU5ZWpWUi1NTFRnWk5pNnd4NTdXZk14NFdzVnBzX1hORDFkdWVCd2VScHljOW9ibWkyNkV4bl9PUDdXSFJiQ1llWHZkeFlSYmwtWmttcUMtWmJ3ZmpxaWNZWUpaX2thYmdXclMwVVJQRTVPWl9kX0k",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Implementing SAP Customer Data Cloud Identity with Joule Work: A Step-by-Step Guide - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxPaFJJOV8wTEo4RnNobDJSVlY0NzVnZ0hBdUY4aGJ3WE0xb3dtTG5wWnNMUl9XXzhucmprOUdzaGx2OVdZbkRqb3V4blRnZmNYbHpCR1Q1Z2NrTWlYc3Nkc0ZPRWNrWUNDT3RNLXU5ZWpWUi1NTFRnWk5pNnd4NTdXZk14NFdzVnBzX1hORDFkdWVCd2VScHljOW9ibWkyNkV4bl9PUDdXSFJiQ1llWHZkeFlSYmwtWmttcUMtWmJ3ZmpxaWNZWUpaX2thYmdXclMwVVJQRTVPWl9kX0k?oc=5\" target=\"_blank\">Implementing SAP Customer Data Cloud Identity with Joule Work: A Step-by-Step Guide</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPaFJJOV8wTEo4RnNobDJSVlY0NzVnZ0hBdUY4aGJ3WE0xb3dtTG5wWnNMUl9XXzhucmprOUdzaGx2OVdZbkRqb3V4blRnZmNYbHpCR1Q1Z2NrTWlYc3Nkc0ZPRWNrWUNDT3RNLXU5ZWpWUi1NTFRnWk5pNnd4NTdXZk14NFdzVnBzX1hORDFkdWVCd2VScHljOW9ibWkyNkV4bl9PUDdXSFJiQ1llWHZkeFlSYmwtWmttcUMtWmJ3ZmpxaWNZWUpaX2thYmdXclMwVVJQRTVPWl9kX0k?oc=5",
+      "date": "2026-12-03T01:06:44.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi2AFBVV95cUxNcGFKSDVtZVJWWVVNTWtoU19uNEJBeVlXTkgyUjdlb0tvTDBEam0yTGxwcjVwaVE4S2o3LWJNOUpKekRfaXNYT3RkMWt0VmY0T3N6cTBabkxEZjlYd3JjbC1tTkxvSTEybHNYNDIxOGZpbjlscEZRZFlOUF9JUElpbkV1Z0xfRVA3NDNRX3lLTEFQVmlxelhFNENRa1RaYTE1OEdyWTFRYmtLbWZ2c2R1N3AxR01tWG5USjgtVnY4OWNBYmZLcWdFNGV1ZklKM05tNFBEbUNQUjA",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Hello from Texas: 26 years across digital transformation, cloud, ERP, and AI - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi2AFBVV95cUxNcGFKSDVtZVJWWVVNTWtoU19uNEJBeVlXTkgyUjdlb0tvTDBEam0yTGxwcjVwaVE4S2o3LWJNOUpKekRfaXNYT3RkMWt0VmY0T3N6cTBabkxEZjlYd3JjbC1tTkxvSTEybHNYNDIxOGZpbjlscEZRZFlOUF9JUElpbkV1Z0xfRVA3NDNRX3lLTEFQVmlxelhFNENRa1RaYTE1OEdyWTFRYmtLbWZ2c2R1N3AxR01tWG5USjgtVnY4OWNBYmZLcWdFNGV1ZklKM05tNFBEbUNQUjA?oc=5\" target=\"_blank\">Hello from Texas: 26 years across digital transformation, cloud, ERP, and AI</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNcGFKSDVtZVJWWVVNTWtoU19uNEJBeVlXTkgyUjdlb0tvTDBEam0yTGxwcjVwaVE4S2o3LWJNOUpKekRfaXNYT3RkMWt0VmY0T3N6cTBabkxEZjlYd3JjbC1tTkxvSTEybHNYNDIxOGZpbjlscEZRZFlOUF9JUElpbkV1Z0xfRVA3NDNRX3lLTEFQVmlxelhFNENRa1RaYTE1OEdyWTFRYmtLbWZ2c2R1N3AxR01tWG5USjgtVnY4OWNBYmZLcWdFNGV1ZklKM05tNFBEbUNQUjA?oc=5",
+      "date": "2026-12-03T00:22:49.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:undefined:CBMi3wFBVV95cUxQbXBpaTVVSlUtT0dGbDFWMU1ZaUF1bWhpdVBqX2Y2azZFZGxJWEpyZWhiS3ZSM1dVdUJwWHRjWEVZaXVRVEhkSHB5M1hMTTRZeVR2WEh3TEphM3RlM2NuRUVGbEtNdndVeWdSUEpCZzd5NkNPR2dkWFhMQnlYaEEwa2pXNE1mUTlaazRCelV0bWR6LWhpWmJHTkQ0TW9WVEFsQTRUSWxUa2xkTGVUY3NwMDFjcTVhVkVfSzR6R2QyVnloZERJdVB5eERYYURpd2dlc3liV0xGdmM2V1dPaUhv",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Getting Started with SAP Customer Data Platform Using Joule Work: A Step-by-Step Setup Guide - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi3wFBVV95cUxQbXBpaTVVSlUtT0dGbDFWMU1ZaUF1bWhpdVBqX2Y2azZFZGxJWEpyZWhiS3ZSM1dVdUJwWHRjWEVZaXVRVEhkSHB5M1hMTTRZeVR2WEh3TEphM3RlM2NuRUVGbEtNdndVeWdSUEpCZzd5NkNPR2dkWFhMQnlYaEEwa2pXNE1mUTlaazRCelV0bWR6LWhpWmJHTkQ0TW9WVEFsQTRUSWxUa2xkTGVUY3NwMDFjcTVhVkVfSzR6R2QyVnloZERJdVB5eERYYURpd2dlc3liV0xGdmM2V1dPaUhv?oc=5\" target=\"_blank\">Getting Started with SAP Customer Data Platform Using Joule Work: A Step-by-Step Setup Guide</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQbXBpaTVVSlUtT0dGbDFWMU1ZaUF1bWhpdVBqX2Y2azZFZGxJWEpyZWhiS3ZSM1dVdUJwWHRjWEVZaXVRVEhkSHB5M1hMTTRZeVR2WEh3TEphM3RlM2NuRUVGbEtNdndVeWdSUEpCZzd5NkNPR2dkWFhMQnlYaEEwa2pXNE1mUTlaazRCelV0bWR6LWhpWmJHTkQ0TW9WVEFsQTRUSWxUa2xkTGVUY3NwMDFjcTVhVkVfSzR6R2QyVnloZERJdVB5eERYYURpd2dlc3liV0xGdmM2V1dPaUhv?oc=5",
+      "date": "2026-12-03T01:03:42.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi3gFBVV95cUxOYXUydjE5a1NfcGl6al91cG1uNHJOQVc5THhjNFkxemQzeTFyVzdwVnN4RkRDOGRGZGczeWp3dlFQd0VENXBrRUlrUEJNaHAyNnl0VTFMcTFyZnBfVFJ5QU9aTnM3Q2ZHNVBLUGphTHB1WkhtTzBaamZQWjI2ZWdrMVVaYkpnTk95LUV3VkdSaGlyTGgtRGZVRU5mUUxKWmZoLWRGdUczdHNMWlp3eFg3SzNUMERyNFhHTktEc0Izb05SakpuSUVwSEhlX2F0V3dueUY1V0VTNVRjWjcyR0E",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "SAP BW Modernization with SAP Business Data Cloud ... - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi3gFBVV95cUxOYXUydjE5a1NfcGl6al91cG1uNHJOQVc5THhjNFkxemQzeTFyVzdwVnN4RkRDOGRGZGczeWp3dlFQd0VENXBrRUlrUEJNaHAyNnl0VTFMcTFyZnBfVFJ5QU9aTnM3Q2ZHNVBLUGphTHB1WkhtTzBaamZQWjI2ZWdrMVVaYkpnTk95LUV3VkdSaGlyTGgtRGZVRU5mUUxKWmZoLWRGdUczdHNMWlp3eFg3SzNUMERyNFhHTktEc0Izb05SakpuSUVwSEhlX2F0V3dueUY1V0VTNVRjWjcyR0E?oc=5\" target=\"_blank\">SAP BW Modernization with SAP Business Data Cloud ...</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOYXUydjE5a1NfcGl6al91cG1uNHJOQVc5THhjNFkxemQzeTFyVzdwVnN4RkRDOGRGZGczeWp3dlFQd0VENXBrRUlrUEJNaHAyNnl0VTFMcTFyZnBfVFJ5QU9aTnM3Q2ZHNVBLUGphTHB1WkhtTzBaamZQWjI2ZWdrMVVaYkpnTk95LUV3VkdSaGlyTGgtRGZVRU5mUUxKWmZoLWRGdUczdHNMWlp3eFg3SzNUMERyNFhHTktEc0Izb05SakpuSUVwSEhlX2F0V3dueUY1V0VTNVRjWjcyR0E?oc=5",
+      "date": "2026-12-02T21:59:48.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi8AFBVV95cUxNLVFKU3RBSjJ0MDIySk45NU1YSWc0RzVGcW5ZT3ZxdDFOX05oRG94MzljbzQ4N0VaZlYydTJjc1JZTlZnM084MmhFLXpEclpuT2lEaXluZU5tRFhPVldFZFpTRjFDNTVSQWtHSFh5bEFIeDFqZTI4NmtrRlFQT285R2hjcVZtRC1rVlk3OW1UbUpiMUQtT2FhX0dpelcxT09DSGd2eG9XVWlpWEFzYmlkUXloUURLd0sxY2RhS0hXdTdKQjl2VEhXVVZIYjdseExjT1hubllsdENpTDY3ZHE4dUNzLXZSdUtOQU9tYnZfMTE",
+      "source": "rss",
+      "sourceLabel": "SAP Community: BDC",
+      "kind": "article",
+      "author": null,
+      "title": "Streamlining Operational Transfer Pricing with SAP PaPM Cloud and S/4HANA - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi8AFBVV95cUxNLVFKU3RBSjJ0MDIySk45NU1YSWc0RzVGcW5ZT3ZxdDFOX05oRG94MzljbzQ4N0VaZlYydTJjc1JZTlZnM084MmhFLXpEclpuT2lEaXluZU5tRFhPVldFZFpTRjFDNTVSQWtHSFh5bEFIeDFqZTI4NmtrRlFQT285R2hjcVZtRC1rVlk3OW1UbUpiMUQtT2FhX0dpelcxT09DSGd2eG9XVWlpWEFzYmlkUXloUURLd0sxY2RhS0hXdTdKQjl2VEhXVVZIYjdseExjT1hubllsdENpTDY3ZHE4dUNzLXZSdUtOQU9tYnZfMTE?oc=5\" target=\"_blank\">Streamlining Operational Transfer Pricing with SAP PaPM Cloud and S/4HANA</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNLVFKU3RBSjJ0MDIySk45NU1YSWc0RzVGcW5ZT3ZxdDFOX05oRG94MzljbzQ4N0VaZlYydTJjc1JZTlZnM084MmhFLXpEclpuT2lEaXluZU5tRFhPVldFZFpTRjFDNTVSQWtHSFh5bEFIeDFqZTI4NmtrRlFQT285R2hjcVZtRC1rVlk3OW1UbUpiMUQtT2FhX0dpelcxT09DSGd2eG9XVWlpWEFzYmlkUXloUURLd0sxY2RhS0hXdTdKQjl2VEhXVVZIYjdseExjT1hubllsdENpTDY3ZHE4dUNzLXZSdUtOQU9tYnZfMTE?oc=5",
+      "date": "2026-12-02T10:59:36.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "gh:6750781859",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "issue",
+      "author": "samuel-davila",
+      "title": "Register skill: daily-task-radar",
+      "text": "### Repository URL\n\nhttps://github.com/samuel-davila/Daily-Task-Radar-Joule-Skill\n\n### Skills in this repository\n\ndaily-task-radar — Your morning to-do list, built from your inbox. Scans 3 months of email and updates a live dashboard card with every open action item sorted by urgency.\n\n\n### Readiness checklist\n\n- [x] The repository is public on github.com\n- [x] Each skill has a `skills/<slug>/SKILL.md` file with `name` and `description` frontmatter\n- [x] Author information is available (e.g. in README or `package.json`)\n\n### Compliance\n\n- [x] The repository is published under an approved open-source license, declared in a `LICENSE` file or `package.json`\n- [x] The skill conforms to the [SAP API Policy](https://help.sap.com/doc/sap-api-policy/latest/en-US/API_Policy_latest.pdf)\n- [x] I confirm that, if I am an SAP employee, I am following the [OSPO Outbound Process](https://wiki.one.int.sap/wiki/spaces/ospodocs/pages/2042105240/Contributing)\n\n### Additional context\n\nTarget audience: Joule Work Desktop users on Microsoft 365.\nThis skill performs a daily email triage scan and maintains a persistent task dashboard card. It auto-discovers internal platform names on first run and cross-c…",
+      "url": "https://github.com/SAP/ai-skills-library/issues/137",
+      "date": "2026-12-02T17:26:46Z",
+      "engagement": 0,
+      "query": "SAP Joule in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [
+        "licensing",
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "vs_competitors",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6737197235",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "dassharma",
+      "title": "Update the resume for the Deloitte role and make it easier to find",
+      "text": "<!-- CURSOR_AGENT_PR_BODY_BEGIN -->\n## Summary\n\nBrings the resume in line with Tamit’s current role and makes the GitHub Pages site easier to preview and find. The sproogen/resume-theme layout is unchanged. Not merged — ready for review.\n\n## Changes\n\n1. **Header tagline.** `title` is now: SAP Evangelist & Architect | Engagement Manager @ Deloitte | S/4HANA Greenfield & Clean Core | BTP · RAP · AI in ABAP | Agile Software Engineering Coach | Ex-SAP Labs.\n\n2. **About.** Replaces the “Solution Architect (Product Owner) with 11+ years” paragraph, which did not mention Deloitte. The new copy covers Engagement Manager at Deloitte since April 2026 (Walldorf, remote), focused on greenfield SAP S/4HANA, clean core, and BTP, then lists experience newest to oldest: Deloitte, SAP Technical Architect at EXA AG (2022–2026), developer at SAP Labs Bengaluru (May 2017–March 2022), and Senior Software Engineer at Capgemini (December 2014–April 2017). Kept the existing 11+ years, RAP/Fiori, clean-core, and 60–85% analytics wording. Ends with a “Connect with me on LinkedIn” link.\n\n3. **SAP Community posts.** All 9 titles are markdown links, and the section links to the SAP Community profile. The old u…",
+      "url": "https://github.com/dassharma/dassharma.github.io/pull/1",
+      "date": "2026-12-02T04:47:32Z",
+      "engagement": 0,
+      "query": "SAP BTP AI in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "s4hana",
+        "agents"
+      ],
+      "tags": [
+        "partners",
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "partner_views",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "gh:6750206358",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "fr0ster",
+      "title": "feat!: upgrade to @mcp-abap-adt/lib 26.0.3 with every new read feature",
+      "text": "## Summary\n\nUpgrade to `@mcp-abap-adt/lib` 26.0.3 (adt-clients 49.0.1, connection 25.2.2) and make every lib 25/26 read feature reachable through core tools on every channel.\n\n- **Source parts:** `part: \"size\"`, `GetObjectOutline` views, `GetSourcePart`; keyword documentation; type groups; the reads moved into the read-only sets; failure causes in answers.\n- **Read buffer per long hub session and SAP user**, released with the session, for both `EmbeddableMcpServer` and `HandlerExporter` calls.\n- **Read envelopes** with an owner per instance; the envelope tools join tool selection whenever an envelope-capable read is selected.\n- **Core tools only** — no compact facade in the hub (owner decision).\n- Row counts are required (lib 25); callers state them.\n- **Committed AI Core tool bundle** regenerated for resource group `cloud-llm-hub` (owner decision); other groups build their own at deploy.\n- **SAP Cloud SDK query parameters are encoded** (`parameterEncoder: encodeAllParameters`) — a multi-word keyword documentation query failed with `ERR_UNESCAPED_CHARACTERS`.\n- Debug log line with each ADT response status (`AUTH_LOG_LEVEL=debug`).\n- Lockfile: axios/zod back to the versions that kee…",
+      "url": "https://github.com/fr0ster/cloud-llm-hub/pull/254",
+      "date": "2026-12-02T16:56:25Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": -1,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.36,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6752701190",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "jerome-benoit",
+      "title": "fix(core): accept both sap-ai-provider package names",
+      "text": "### Issue for this PR\n\nRelated to #66153 and anomalyco/models.dev#14509. This does not close the V2 stream issue.\n\n### Type of change\n\n- [x] Bug fix\n\n### What does this PR do?\n\nIf models.dev switches to the unsuffixed SAP package today, Core puts reasoning options under the provider ID instead of `sap-ai`. Both package names now share the `sap-ai` options key, SAP reasoning variants, and catalog base URL exclusion. No flag or catalog change is needed.\n\nCore loads the unsuffixed package root (`.`), which returns a V3 model. [#66164](https://github.com/anomalyco/opencode/pull/66164) adapts legacy V2 models to V3; it is not needed for this entrypoint. This PR leaves the legacy loader and V2 stream behavior unchanged.\n\nThe [`v1` publish workflow](https://github.com/anomalyco/opencode/actions/runs/44034188806) still has a release path, and npm `latest` is 1.19.6. Backport: #67849.\n\n### How did you verify your code works?\n\n- Core: `bun run script/test.ts test/aisdk.test.ts test/variant.test.ts test/provider.test.ts test/plugin/models-dev.test.ts test/plugin/provider-sap-ai-core.test.ts` — 90 passed. The request test checks SAP's actual `modelParams.reasoning_effort` field for both packag…",
+      "url": "https://github.com/anomalyco/opencode/pull/67848",
+      "date": "2026-12-02T19:21:47Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": -0.667,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:6751924634",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "czinabu",
+      "title": "Ashfront: cover to close the gap for blades (saps, wrecks, smoke screens)",
+      "text": "<!-- claude-projects-attribution: {\"github_login\":\"czinabu\"} -->\n_Requested by **Caleb** · [project thread](https://claude.ai/code/project/chan_01KygPDMQX2DjrPtFS7uwTgW?thread=cmsg_01KygPDMQX2DjrPtFS7uwTgWHitZbjEmmGxax21c3BtMNH)_\n\nCaleb's pick \"Cover to close the gap\": instead of weakening guns up close, Ashfront's open field is broken up so a blade can close on a group of shooters.\n\n## What changed\n- **Approach cover on Ashfront** (`worlds/ashfront/map.gd`). The map works out how far each open spot of the field is from cover (`cover_gaps`, a 4 m grid). Cover means anything solid a crouch tall, a trench or sap, a deep crater, or a smoke screen. Then:\n  - **Saps**: 12 zigzag trenches dug in from the outer field between the drop points (`_plan_saps`, own seed). They're kept apart from `_trenches`, so nothing placed with the layout's numbers moves. 10 get dug (kept 40 m clear of the Works so its street keeps its grade).\n  - **Small tank wrecks and barricades**: placed on the spots furthest from cover, widest first, until no open spot is more than `APPROACH_GAP` (15 m) from cover or `APPROACH_MAX` (150) are down (`_add_approach_cover`, own RNG lent to `_add_wreck` and `_add_cover`).\n  …",
+      "url": "https://github.com/czinabu/Verge/pull/538",
+      "date": "2026-12-02T18:35:58Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": -0.412,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.36,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:6744616560",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "MariaDColeman",
+      "title": "Serve TabPFN v2 on SAP AI Core",
+      "text": "Adds TabPFN v2 (Prior Labs' small tabular foundation model) as an SAP AI Core deployment that exposes an HTTP API.\n\n## What's included\n- `TabPFN/server/`: FastAPI server with `GET /v1/health` and `POST /v1/predict` for in-context classification and regression. Each request sends labelled example rows plus the rows to score.\n- `TabPFN/Dockerfile`: CPU-only image with the v2 weights built in (v2 weights don't need a license token).\n- `TabPFN/tabpfn-serving.yaml`: AI Core ServingTemplate (scenario `tabpfn`, executable `tabpfn-serving`, resource plan `starter`, image `ghcr.io/mariadcoleman/tabpfn-aicore:0.1`).\n- `.github/workflows/tabpfn-image.yml`: builds and publishes the image to ghcr.io whenever `TabPFN/` changes. No local Docker needed.\n- `TabPFN/README.md`: step-by-step AI Launchpad deployment, a curl test, and an ABAP call example. `TabPFN/sample.json` is a sample request.\n\n## Tested\n- Server tested locally: classification with mixed numeric and text features, regression, and a bad request (returns 400). A 1,000-row request used about 720 MB of memory.\n- The GitHub Actions image build passed. The image downloads from ghcr.io without credentials.\n- Not yet deployed on AI Core.\n\n-…",
+      "url": "https://github.com/MariaDColeman/aicore-pipelines/pull/1",
+      "date": "2026-12-02T12:22:59Z",
+      "engagement": 0,
+      "query": "sap ai-core in:title,body",
+      "sentiment": 0.433,
+      "stance": "positive",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai",
+        "rpt1"
+      ]
+    },
+    {
+      "id": "gh:6760259905",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "fr0ster",
+      "title": "chore(release): version packages (chronological history, delimited request)",
+      "text": "## Summary\n\nVersion packages: `@mcp-abap-adt/llm-agent-libs` 38.3.2 (#524: chronological history with times, a delimited current request, calendar date arithmetic).\n\nThe changelog entry #524 wrote into an old `Unreleased` section moves to its changeset.\n\n## Test plan\n\n- [x] `lint:check`, `build`, `typecheck`\n- [x] `test/repo/*.test.ts`\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01XYkyQEdyZsJM7Yjn8H1LzB",
+      "url": "https://github.com/fr0ster/llm-agent/pull/525",
+      "date": "2026-12-03T03:47:36Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": -0.667,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [
+        "agents"
+      ],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "npm:@sap-ai-sdk/orchestration:2026-12-01",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/orchestration: 117,863 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/orchestration recorded 117,863 downloads between 2026-11-25 and 2026-12-01. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/orchestration",
+      "date": "2026-12-01T00:00:00Z",
+      "engagement": 117863,
+      "metric": {
+        "package": "@sap-ai-sdk/orchestration",
+        "downloads": 117863,
+        "start": "2026-11-25",
+        "end": "2026-12-01"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/core:2026-12-01",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/core: 119,143 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/core recorded 119,143 downloads between 2026-11-25 and 2026-12-01. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/core",
+      "date": "2026-12-01T00:00:00Z",
+      "engagement": 119143,
+      "metric": {
+        "package": "@sap-ai-sdk/core",
+        "downloads": 119143,
+        "start": "2026-11-25",
+        "end": "2026-12-01"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/ai-api:2026-12-01",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/ai-api: 119,402 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/ai-api recorded 119,402 downloads between 2026-11-25 and 2026-12-01. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/ai-api",
+      "date": "2026-12-01T00:00:00Z",
+      "engagement": 119402,
+      "metric": {
+        "package": "@sap-ai-sdk/ai-api",
+        "downloads": 119402,
+        "start": "2026-11-25",
+        "end": "2026-12-01"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/foundation-models:2026-12-01",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/foundation-models: 90,394 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/foundation-models recorded 90,394 downloads between 2026-11-25 and 2026-12-01. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/foundation-models",
+      "date": "2026-12-01T00:00:00Z",
+      "engagement": 90394,
+      "metric": {
+        "package": "@sap-ai-sdk/foundation-models",
+        "downloads": 90394,
+        "start": "2026-11-25",
+        "end": "2026-12-01"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/langchain:2026-12-01",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/langchain: 14,256 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/langchain recorded 14,256 downloads between 2026-11-25 and 2026-12-01. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/langchain",
+      "date": "2026-12-01T00:00:00Z",
+      "engagement": 14256,
+      "metric": {
+        "package": "@sap-ai-sdk/langchain",
+        "downloads": 14256,
+        "start": "2026-11-25",
+        "end": "2026-12-01"
       },
       "sentiment": 0,
       "stance": "neutral",
