@@ -16,7 +16,7 @@ import { readJson } from './store.mjs';
 import { topicsFor } from './topicmatch.mjs';
 
 const BASE = process.env.FIRECRAWL_BASE || 'https://api.firecrawl.dev';
-const VERSIONS = [process.env.FIRECRAWL_VERSION || 'v2', 'v1'];
+const VERSIONS = [process.env.FIRECRAWL_VERSION || 'v2']; // v1 was retired (HTTP 410) on 2026-12-10
 const CORPUS_PATH = 'data/corpus.json';
 
 let firecrawlExhausted = false;
@@ -42,9 +42,9 @@ async function callFirecrawl(path, body, { log = () => {} } = {}) {
         body: JSON.stringify(body),
       });
       const text = await res.text();
-      if (res.status === 402) {
+      if (res.status === 402 || res.status === 410) {
         firecrawlExhausted = true;
-        log(`    ! Firecrawl credits exhausted (${version}${path} → HTTP 402) — switching to resilient search`);
+        log(`    ! Firecrawl ${res.status === 402 ? 'credits exhausted' : 'API version retired'} (${version}${path} → HTTP ${res.status}) — switching to resilient search`);
         return null;
       }
       if (res.status === 404 || res.status === 400) {
