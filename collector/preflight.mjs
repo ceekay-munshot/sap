@@ -22,7 +22,7 @@ console.log(`\n  key looks like: ${looksAnthropic ? 'Anthropic first-party' : 'N
 
 console.log('\nFIRECRAWL');
 let fcVersion = null;
-for (const v of ['v2', 'v1']) {
+for (const v of ['v2']) { // v1 was retired (HTTP 410) on 2026-12-10
   try {
     const res = await fetch(`https://api.firecrawl.dev/${v}/search`, {
       method: 'POST',
