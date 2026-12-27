@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-26T12:40:48.937Z",
-  "count": 9824,
+  "updatedAt": "2026-12-27T12:55:00.941Z",
+  "count": 9848,
   "meta": {
     "engine": "heuristic",
-    "lastTrack": "2026-12-26T12:40:48.934Z"
+    "lastTrack": "2026-12-27T12:55:00.937Z"
   },
   "items": [
     {
@@ -141722,7 +141722,7 @@
       "text": "## What\n\nAudit Alexi static model catalog for missing Claude Opus 4.5/4.6/4.7 dated variants and verify bash tree-sitter tag extraction completeness.\n\n## Why\n\nAider PR #5173 (2026-10-26) expanded the Anthropic model list with recent Claude variants: `claude-opus-4-5-20251101`, `claude-opus-4-6-20260205`, `claude-opus-4-7-20260416`, `claude-3-7-sonnet-20250219`. Alexi's static fallback catalog (`ORCHESTRATION_MODELS` in `src/providers/sapOrchestration.ts`) may be missing these if SAP AI Core exposes them. Additionally, Aider added bash tree-sitter tags for repomap (function definitions, variable declarations); verify Alexi's bash tree-sitter support is complete.\n\n## How\n\n- Audit `src/providers/sapOrchestration.ts`:\n  - Check `ORCHESTRATION_MODELS` array for missing entries: `claude-opus-4-5-20251101`, `claude-opus-4-6-20260205`, `claude-opus-4-7-20260416`, `claude-3-7-sonnet-20250219`\n  - If SAP AI Core deployment catalog includes these variants, add to `ORCHESTRATION_MODELS` array\n  - Add corresponding entries to `ORCHESTRATION_MODEL_METADATA` map with capabilities: `{ supportsVision: true, supportsThinking: true, maxOutputTokens: 16384, contextWindow: 200000 }` (adjust context win…",
       "url": "https://github.com/ausardcompany/alexi/issues/2183",
       "date": "2026-10-26T12:36:29Z",
-      "engagement": 396,
+      "engagement": 406,
       "query": "sap ai-core in:title,body",
       "sentiment": -0.667,
       "stance": "negative",
@@ -207516,7 +207516,7 @@
       "text": "### Issue for this PR\n\nCloses #66153\n\n### Type of change\n\n- [x] Bug fix\n- [ ] New feature\n- [ ] Refactor / code improvement\n- [ ] Documentation\n\n### What does this PR do?\n\nHey everyone, hope you're doing well! SAP AI Core (and any provider that ships an AI SDK V2 model) failed every turn with `Schema validation failed`, and this PR lets those models finish their steps and report token usage again.\n\nBig thanks to @fyx99 for the detailed report and the repro repo, and to the bot for narrowing it down: the value the schema rejects is `undefined`, not `\"other\"`. That pointed straight at the cause. The step finish schema itself looks right to me and stays as is; instead `finishReason()` now turns any reason outside it into `\"unknown\"`, thanks to @Guembri01 (more below). Happy to be corrected if I misread it.\n\n@Veld101 already worked on this in #50797 (closed by the stale PR cleanup, not on review), and @ton618to confirmed the same failure with SAP AI Core there, so credit to both of you. That PR reads both shapes inside the finish handler; this one converts the model once by `specificationVersion`, copying what the `ai` package does, so the finish handler keeps reading only V3. I'd love…",
       "url": "https://github.com/anomalyco/opencode/pull/66164",
       "date": "2026-11-24T19:31:11Z",
-      "engagement": 2,
+      "engagement": 5,
       "query": "sap ai-core in:title,body",
       "sentiment": -0.319,
       "stance": "negative",
@@ -254631,7 +254631,7 @@
       "text": "Going through the provider dirs I found 10 providers with no logo.svg at all: chutes, cline-pass, cortecs, gmicloud, morph, requesty, sakana, sap-ai-core, synthetic and upstage.\n\nAGENTS.md treats a logo as required for new providers, so these presumably predate that or slipped through - the website just falls back to a default logo for them. Happy to add them if I can source each brand's official svg, flagging it here first so it is on the record.",
       "url": "https://github.com/anomalyco/models.dev/issues/17469",
       "date": "2026-12-21T10:46:37Z",
-      "engagement": 0,
+      "engagement": 1,
       "query": "sap ai-core in:title,body",
       "sentiment": 0,
       "stance": "neutral",
@@ -261438,7 +261438,7 @@
       "text": "> Part of #1109. The rules, the commands and what \"tested\" means are in the [run book](https://github.com/Nexgile-Technologies-Pvt-Ltd/Nexgile_OpenCode/blob/main/docs/test-scenarios/open-source/README.md): read it first, and `CLAUDE.md`. This issue says what is different for **dev177**.\n\n## The company\n\n**Riverbend Municipal Services.** A city that took over a large open platform and has nobody left who knows why it does what it does. The first year is only about finding that out.\n\n**Who works there:** a CIO (owner), an analyst who cannot read code, two developers, six experts in the departments (tax, water, permits, fire, waste, certificates) who get questions by mail. Each is a sign-in of their own; more people have made-up addresses that end in `.test`.\n\n| | |\n| --- | --- |\n| System | [egovernments/DIGIT-OSS](https://github.com/egovernments/DIGIT-OSS/tree/7db958d69bd66fcc48bd6382566aa41b0165fe75) at `7db958d69bd6`: Java, JavaScript (React), 21,567 files, MIT |\n| Older system it replaces | [abapGit/abapGit](https://github.com/abapGit/abapGit/tree/f0cc99d947dd71ff9a6935b2c235b9247c528b18) at `f0cc99d947dd`: ABAP, 1,665 files, MIT |\n| First Git host | GitHub; the older system on Gi…",
       "url": "https://github.com/Nexgile-Technologies-Pvt-Ltd/Nexgile_OpenCode/issues/1121",
       "date": "2026-12-24T06:05:33Z",
-      "engagement": 13,
+      "engagement": 14,
       "query": "abap ai in:title,body",
       "sentiment": -1,
       "stance": "negative",
@@ -263630,7 +263630,7 @@
       "text": "Fixes #17469\n\n## What\n\nTen active providers ship `provider.toml` and `models/` but no `logo.svg`, so the catalog serves the default placeholder for them:\n\n- `chutes`\n- `cline-pass`\n- `cortecs`\n- `gmicloud`\n- `morph`\n- `requesty`\n- `sakana`\n- `sap-ai-core`\n- `synthetic`\n- `upstage`\n\nThis adds the missing files. Logo-only change: no provider metadata, models, or API output is touched.\n\n## Source of the logos\n\nEach SVG follows the `AGENTS.md` logo rules: `currentColor` only, no hardcoded colors, no fixed `width`/`height`, and plain drawing markup accepted by `logoErrors`.\n\n| Provider | Official source | Adaptation |\n| --- | --- | --- |\n| `chutes` | Inline SVG on https://chutes.ai | Removed non-drawing attributes |\n| `cline-pass` | Official Cline mark from https://cline.bot | Converted fill to `currentColor`, removed fixed size |\n| `cortecs` | Inline SVG on https://cortecs.ai | Replaced `var(--logo)` with `currentColor`, removed fixed width |\n| `gmicloud` | Inline SVG on https://gmicloud.ai | Removed clipPath and white fills, inherited `currentColor` |\n| `morph` | Official dark logo from https://docs.morphllm.com | Recolored mark and wordmark to `currentColor` |\n| `requesty` | Official…",
       "url": "https://github.com/anomalyco/models.dev/pull/17860",
       "date": "2026-12-24T07:02:07Z",
-      "engagement": 7,
+      "engagement": 9,
       "query": "sap ai-core in:title,body",
       "sentiment": -0.433,
       "stance": "negative",
@@ -264001,6 +264001,685 @@
         "downloads": 10493,
         "start": "2026-12-19",
         "end": "2026-12-25"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:gnews-partners:CBMibkFVX3lxTE5CNng3VUQwQW00bTlwY002WjZSZUpGTVVlTjFnT1Vqc3drcWtJYkZWek1EUlFLOE4wb2VXMHVfZmJpZ29FQlhESVBuOXFfRmhERUl3MENHWFI3TkxxTExfUEttYmlyTHpacWVDWjh3",
+      "source": "rss",
+      "sourceLabel": "News: SAP + integrators",
+      "kind": "article",
+      "author": null,
+      "title": "Tarang Puranik on Moving SAP AI From Pilots to Process - Infosys",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMibkFVX3lxTE5CNng3VUQwQW00bTlwY002WjZSZUpGTVVlTjFnT1Vqc3drcWtJYkZWek1EUlFLOE4wb2VXMHVfZmJpZ29FQlhESVBuOXFfRmhERUl3MENHWFI3TkxxTExfUEttYmlyTHpacWVDWjh3?oc=5\" target=\"_blank\">Tarang Puranik on Moving SAP AI From Pilots to Process</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Infosys</font>",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5CNng3VUQwQW00bTlwY002WjZSZUpGTVVlTjFnT1Vqc3drcWtJYkZWek1EUlFLOE4wb2VXMHVfZmJpZ29FQlhESVBuOXFfRmhERUl3MENHWFI3TkxxTExfUEttYmlyTHpacWVDWjh3?oc=5",
+      "date": "2026-11-03T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "partners",
+        "roadmap"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "partner_views"
+      ]
+    },
+    {
+      "id": "rss:medium-sap:https://medium.com/p/fb528a8762b8",
+      "source": "rss",
+      "sourceLabel": "Medium: SAP",
+      "kind": "article",
+      "author": null,
+      "title": "How a SAP AI Consultant USA Can Help Businesses Build Smarter Financial Operations",
+      "text": "Businesses today are handling more financial information than ever before. From processing vendor invoices to managing payments and&#x2026;\n Continue reading on Medium »",
+      "url": "https://medium.com/@sureshsadhusapfico/how-a-sap-ai-consultant-usa-can-help-businesses-build-smarter-financial-operations-fb528a8762b8?source=rss------sap-5",
+      "date": "2026-12-27T09:33:18.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "partner_views"
+      ]
+    },
+    {
+      "id": "rss:gnews-satisfaction:CBMiekFVX3lxTE9EMFV2SjF3ZXBoWTRYejAyQkxzbzFUUW9tTkVuVHlGd3BBYnZHOExHMTRrQWxzMjFJTG16THJEUV8zNk4taUFacU01cU1NSGRaQW5jSXdkaUotdFhmbV9hZnRuRmpyaWpsbm0yeENZM1RNQkctQmtjejJ3",
+      "source": "rss",
+      "sourceLabel": "News: SAP customer view",
+      "kind": "article",
+      "author": null,
+      "title": "SAP and Microsoft Partnership Delivers Enterprise AI Value - Emergent",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiekFVX3lxTE9EMFV2SjF3ZXBoWTRYejAyQkxzbzFUUW9tTkVuVHlGd3BBYnZHOExHMTRrQWxzMjFJTG16THJEUV8zNk4taUFacU01cU1NSGRaQW5jSXdkaUotdFhmbV9hZnRuRmpyaWpsbm0yeENZM1RNQkctQmtjejJ3?oc=5\" target=\"_blank\">SAP and Microsoft Partnership Delivers Enterprise AI Value</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">Emergent</font>",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9EMFV2SjF3ZXBoWTRYejAyQkxzbzFUUW9tTkVuVHlGd3BBYnZHOExHMTRrQWxzMjFJTG16THJEUV8zNk4taUFacU01cU1NSGRaQW5jSXdkaUotdFhmbV9hZnRuRmpyaWpsbm0yeENZM1RNQkctQmtjejJ3?oc=5",
+      "date": "2026-11-20T08:00:00.000Z",
+      "engagement": 0,
+      "stance": "positive",
+      "sentiment": 0.667,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "vs_competitors"
+      ]
+    },
+    {
+      "id": "rss:cio-sap:CBMijwFBVV95cUxQU3VuNDR1aFdoNE8zU2x6TXdYMUUxNVNtYVZqSENacHpvU1U1a2FZQ1RXWGtzYmZ0QVhDOFZ0dVlVajY3X2xNRmxQZGMwSFRDeVhfZ01LV2JCblktNXdob1dKTHRlTkQ4anBlbHpqNUZ0Wm41aVZZdkVpcVRMWGlVUFJIbDBfem1DRm9ETk1Pbw",
+      "source": "rss",
+      "sourceLabel": "News: CIO on SAP AI",
+      "kind": "article",
+      "author": null,
+      "title": "SAP's Autonomous Enterprise: Is Joule the ERP Endgame? - futurumgroup.com",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxQU3VuNDR1aFdoNE8zU2x6TXdYMUUxNVNtYVZqSENacHpvU1U1a2FZQ1RXWGtzYmZ0QVhDOFZ0dVlVajY3X2xNRmxQZGMwSFRDeVhfZ01LV2JCblktNXdob1dKTHRlTkQ4anBlbHpqNUZ0Wm41aVZZdkVpcVRMWGlVUFJIbDBfem1DRm9ETk1Pbw?oc=5\" target=\"_blank\">SAP's Autonomous Enterprise: Is Joule the ERP Endgame?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">futurumgroup.com</font>",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQU3VuNDR1aFdoNE8zU2x6TXdYMUUxNVNtYVZqSENacHpvU1U1a2FZQ1RXWGtzYmZ0QVhDOFZ0dVlVajY3X2xNRmxQZGMwSFRDeVhfZ01LV2JCblktNXdob1dKTHRlTkQ4anBlbHpqNUZ0Wm41aVZZdkVpcVRMWGlVUFJIbDBfem1DRm9ETk1Pbw?oc=5",
+      "date": "2026-10-07T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "rss:undefined:https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/what-can-i-do-for-you/ba-p/14548022",
+      "source": "rss",
+      "sourceLabel": "SAP Community blogs",
+      "kind": "article",
+      "author": null,
+      "title": "What can I do for you",
+      "text": "<DIV class=\"\"><DIV><DIV><DIV><DIV><DIV><DIV>Dear SAP Business One community</DIV><DIV>&nbsp;</DIV><DIV><SPAN>Today I want to talk about how you could leverage the AI user defined query functionality within the web client</SPAN>.</DIV></DIV></DIV></DIV></DIV></DIV></DIV><DIV class=\"\"><DIV class=\"\"><DIV class=\"\"><DIV class=\"\"><DIV class=\"\"><DIV class=\"\"><DIV class=\"\"><DIV><SPAN>Let’s look at this&nbsp;video&nbsp;to learn more:</SPAN></DIV><DIV><P><A href=\"https://community.sap.com/source-Ids-list\" target=\"1_7y8d39or\">&nbsp;</A></P><P>&nbsp;You can find additional information in the SAP Business One Web client&nbsp;<A href=\"https://help.sap.com/docs/SAP_BUSINESS_ONE_WEB_CLIENT/2554bf7e9aa347729b0547a737e123ac/db3ac45943dd4f52b5c7e1c3c7dc24f6.html?locale=en-US&amp;version=10.0_SP_2608\" target=\"_self\" rel=\"noreferrer\">user guide</A>&nbsp; and the<SPAN>&nbsp;</SPAN><A href=\"https://learning.sap.com/courses/implementing-customization-tools-and-analytics-in-sap-business-one-web-client?searchId=d7c12f5d-c148-40b1-8098-9760a948bab3&amp;listPosition=4\" target=\"_self\" rel=\"noreferrer\">Learning journey</A>.</P><P data-unlink=\"true\">Best wishes,&nbsp; Ari</P></DIV></DIV></DIV></DIV></DIV></DIV><…",
+      "url": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/what-can-i-do-for-you/ba-p/14548022",
+      "date": "2026-12-26T18:09:08.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "vendor",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:undefined:https://dev.to/jsphhemanth/why-your-s4hana-stock-export-quietly-breaks-month-end-reconciliation-and-the-10-minute-column-45df",
+      "source": "rss",
+      "sourceLabel": "dev.to: ERP",
+      "kind": "article",
+      "author": null,
+      "title": "Why Your S/4HANA Stock Export Quietly Breaks Month-End Reconciliation (And the 10-Minute Column Contract Control That Stops It)",
+      "text": "<p><em>By Hemanth Prathigadapa</em></p>\n\n<p>Most ERP migration risk registers list data conversion, interfaces and training.</p>\n\n<p>Almost none list the spreadsheet.</p>\n\n<p>That is a mistake. In regulated MedTech, pharma and biotech, the month-end stock reconciliation often lives in Excel. Finance signs off on it. Quality leans on it for lot traceability. The board sees the working-capital number that comes out of it.</p>\n\n<p>And it is wired to one thing: the shape of an export.</p>\n\n<h2>\n \n \n The silent failure\n</h2>\n\n<p>Here is the pattern I keep seeing when a business moves from classic SAP ECC to S/4HANA.</p>\n\n<p>The material document report everyone knows, MB51, still exists. Same name. Same purpose.</p>\n\n<p>But the export can come back different:</p>\n\n<ul>\n<li>Columns in a new order.</li>\n<li>Headers renamed.</li>\n<li>Material numbers longer, or with leading zeros handled differently.</li>\n<li>Extra fields that push everything one column to the right.</li>\n</ul>\n\n<p>Nobody gets an error message.</p>\n\n<p>The workbook still opens. The lookups still return numbers. They are just the wrong numbers.</p>\n\n<p>A lookup that used to read quantity now reads a value field. A batch col…",
+      "url": "https://dev.to/jsphhemanth/why-your-s4hana-stock-export-quietly-breaks-month-end-reconciliation-and-the-10-minute-column-45df",
+      "date": "2026-12-26T23:24:05.000Z",
+      "engagement": 0,
+      "stance": "negative",
+      "sentiment": -0.65,
+      "voice": "press",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.29000000000000004,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMi_gFBVV95cUxPWUZXcHpCSWNzeTZXYnF4dV9DdjZSTXZGcnA1M2RMUXg5SXhmeUhmRnFrYlJhWFI5NUxmbDJXbnNBd2pIaTFpUnhLOVN1VlBQN1NqSHBfQ2dPbU1qLThnR3ZwdjVxdlMwakJ3elhNeWlZZmZjZ0ZWOTM3blhWbkdVRU5SX3VKSDhwNGY1OGl6RVRLZHVieDhyaFhsRWo4RzhwUWIxYjI4eVJwNEY2elJIanV3X3RKdkpTOXA3TEo2aHBkQ1dqbXFySTQxb2lIV0V2V18xSHlvMjBORTNUXzh1MUtiYjRtRTdKMHJUZUllc3c0cWZuRmJ6cXZNRGJWZw",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Re: Free Joule Studio certification (C_JSD): how to claim it and plan the 24 hours (EN/PT) - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi_gFBVV95cUxPWUZXcHpCSWNzeTZXYnF4dV9DdjZSTXZGcnA1M2RMUXg5SXhmeUhmRnFrYlJhWFI5NUxmbDJXbnNBd2pIaTFpUnhLOVN1VlBQN1NqSHBfQ2dPbU1qLThnR3ZwdjVxdlMwakJ3elhNeWlZZmZjZ0ZWOTM3blhWbkdVRU5SX3VKSDhwNGY1OGl6RVRLZHVieDhyaFhsRWo4RzhwUWIxYjI4eVJwNEY2elJIanV3X3RKdkpTOXA3TEo2aHBkQ1dqbXFySTQxb2lIV0V2V18xSHlvMjBORTNUXzh1MUtiYjRtRTdKMHJUZUllc3c0cWZuRmJ6cXZNRGJWZw?oc=5\" target=\"_blank\">Re: Free Joule Studio certification (C_JSD): how to claim it and plan the 24 hours (EN/PT)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPWUZXcHpCSWNzeTZXYnF4dV9DdjZSTXZGcnA1M2RMUXg5SXhmeUhmRnFrYlJhWFI5NUxmbDJXbnNBd2pIaTFpUnhLOVN1VlBQN1NqSHBfQ2dPbU1qLThnR3ZwdjVxdlMwakJ3elhNeWlZZmZjZ0ZWOTM3blhWbkdVRU5SX3VKSDhwNGY1OGl6RVRLZHVieDhyaFhsRWo4RzhwUWIxYjI4eVJwNEY2elJIanV3X3RKdkpTOXA3TEo2aHBkQ1dqbXFySTQxb2lIV0V2V18xSHlvMjBORTNUXzh1MUtiYjRtRTdKMHJUZUllc3c0cWZuRmJ6cXZNRGJWZw?oc=5",
+      "date": "2026-10-27T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMiygFBVV95cUxQM2V4X3Q5Szc2RUxheUtGNllmbi1NaHd2ZGxDZTdYUEl0SjdyUGhBV0RwaWpoVjIwMmV3NW42eEdmWTFINkpLZ21JTDcybTZKRDJ2OVdqbl9MNGxEUVZPa1BpV0g3eVJwSE9DUWsxaUV1Q2JKTkowdktvUmJ0eGtXUGFUSGpPYURJVE9vSWhKa1ZqRGl5alBZZHZ3Qkw2aW9DbHg4b0Fna0VMOWMwY0JxMXVsRDZCWVFlZHpaRXB4QnlPMDFqNEU0SldR",
+      "source": "rss",
+      "sourceLabel": "SAP Community via news",
+      "kind": "article",
+      "author": null,
+      "title": "Re: SAP Certified - SAP Generative AI Developer (C_AIG_New Format) - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMiygFBVV95cUxQM2V4X3Q5Szc2RUxheUtGNllmbi1NaHd2ZGxDZTdYUEl0SjdyUGhBV0RwaWpoVjIwMmV3NW42eEdmWTFINkpLZ21JTDcybTZKRDJ2OVdqbl9MNGxEUVZPa1BpV0g3eVJwSE9DUWsxaUV1Q2JKTkowdktvUmJ0eGtXUGFUSGpPYURJVE9vSWhKa1ZqRGl5alBZZHZ3Qkw2aW9DbHg4b0Fna0VMOWMwY0JxMXVsRDZCWVFlZHpaRXB4QnlPMDFqNEU0SldR?oc=5\" target=\"_blank\">Re: SAP Certified - SAP Generative AI Developer (C_AIG_New Format)</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQM2V4X3Q5Szc2RUxheUtGNllmbi1NaHd2ZGxDZTdYUEl0SjdyUGhBV0RwaWpoVjIwMmV3NW42eEdmWTFINkpLZ21JTDcybTZKRDJ2OVdqbl9MNGxEUVZPa1BpV0g3eVJwSE9DUWsxaUV1Q2JKTkowdktvUmJ0eGtXUGFUSGpPYURJVE9vSWhKa1ZqRGl5alBZZHZ3Qkw2aW9DbHg4b0Fna0VMOWMwY0JxMXVsRDZCWVFlZHpaRXB4QnlPMDFqNEU0SldR?oc=5",
+      "date": "2026-07-10T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "rss:undefined:CBMi5gFBVV95cUxOZHZYWmxOU0xtN05fY3B2R2RDa29UVGNZdFVuMWZzUFQ0ODBUbkRRaGdNU0xJV0dRYUNPU1hZa1RxeVZlcE5ONW1yZ0xSUnJVUFMyUS1SeVFZamNUR1V4Rjh5UXNTbDh6UXlIR1JvT25IeFRReWdPajZ3OWppX0h6THY4X2dwWmNmYnNiazVnTXFKbDZ6UEZORnZMUEpKVUVadnRVRl9YaVZWNkwxSzIwMEtQWm9PQmJpdlJvTmRkWkVzTXN6RmNJUkJPb0lpNDdQX05temxpNVFvcHZ2Zko3WE9CTjI1dw",
+      "source": "rss",
+      "sourceLabel": "SAP Community: RPT-1",
+      "kind": "article",
+      "author": null,
+      "title": "Teaching SAP AI Core to Watch Football: RPT + LLM Agents for World Cup 2026 Predictions - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZHZYWmxOU0xtN05fY3B2R2RDa29UVGNZdFVuMWZzUFQ0ODBUbkRRaGdNU0xJV0dRYUNPU1hZa1RxeVZlcE5ONW1yZ0xSUnJVUFMyUS1SeVFZamNUR1V4Rjh5UXNTbDh6UXlIR1JvT25IeFRReWdPajZ3OWppX0h6THY4X2dwWmNmYnNiazVnTXFKbDZ6UEZORnZMUEpKVUVadnRVRl9YaVZWNkwxSzIwMEtQWm9PQmJpdlJvTmRkWkVzTXN6RmNJUkJPb0lpNDdQX05temxpNVFvcHZ2Zko3WE9CTjI1dw?oc=5\" target=\"_blank\">Teaching SAP AI Core to Watch Football: RPT + LLM Agents for World Cup 2026 Predictions</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZHZYWmxOU0xtN05fY3B2R2RDa29UVGNZdFVuMWZzUFQ0ODBUbkRRaGdNU0xJV0dRYUNPU1hZa1RxeVZlcE5ONW1yZ0xSUnJVUFMyUS1SeVFZamNUR1V4Rjh5UXNTbDh6UXlIR1JvT25IeFRReWdPajZ3OWppX0h6THY4X2dwWmNmYnNiazVnTXFKbDZ6UEZORnZMUEpKVUVadnRVRl9YaVZWNkwxSzIwMEtQWm9PQmJpdlJvTmRkWkVzTXN6RmNJUkJPb0lpNDdQX05temxpNVFvcHZ2Zko3WE9CTjI1dw?oc=5",
+      "date": "2026-06-19T07:00:00.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "rss:undefined:CBMivgFBVV95cUxPb3gtbFF0cXExTmJHWXFHU2tBdEFIZGxpbC1EZFNIZWJ5SlJnTHEtUEx2d3pfV0J4ZWFTLW5XNmxMN0RoVlVnYUtKVS03TTYtUlRLTHk1M2o3SWxTeEpPMXpqN0V6YjVoUDg1d2lrRUdPX3NGZDdwZ1RJd1A1Q2lXZWlEY2VFM2JKYXJjazJjZUp4Ym1EZEdnNk5IUUprZlk3WUFodm1TRTNyU2dTQnhPaVBSZmpJZW9nZm45bi13",
+      "source": "rss",
+      "sourceLabel": "SAP Community: RPT-1",
+      "kind": "article",
+      "author": null,
+      "title": "is SAP Logon pad free for every one or does it need any licence ..? - SAP Community",
+      "text": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxPb3gtbFF0cXExTmJHWXFHU2tBdEFIZGxpbC1EZFNIZWJ5SlJnTHEtUEx2d3pfV0J4ZWFTLW5XNmxMN0RoVlVnYUtKVS03TTYtUlRLTHk1M2o3SWxTeEpPMXpqN0V6YjVoUDg1d2lrRUdPX3NGZDdwZ1RJd1A1Q2lXZWlEY2VFM2JKYXJjazJjZUp4Ym1EZEdnNk5IUUprZlk3WUFodm1TRTNyU2dTQnhPaVBSZmpJZW9nZm45bi13?oc=5\" target=\"_blank\">is SAP Logon pad free for every one or does it need any licence ..?</a>&nbsp;&nbsp;<font color=\"#6f6f6f\">SAP Community</font>",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPb3gtbFF0cXExTmJHWXFHU2tBdEFIZGxpbC1EZFNIZWJ5SlJnTHEtUEx2d3pfV0J4ZWFTLW5XNmxMN0RoVlVnYUtKVS03TTYtUlRLTHk1M2o3SWxTeEpPMXpqN0V6YjVoUDg1d2lrRUdPX3NGZDdwZ1RJd1A1Q2lXZWlEY2VFM2JKYXJjazJjZUp4Ym1EZEdnNk5IUUprZlk3WUFodm1TRTNyU2dTQnhPaVBSZmpJZW9nZm45bi13?oc=5",
+      "date": "2024-01-29T10:54:47.000Z",
+      "engagement": 0,
+      "stance": "neutral",
+      "sentiment": 0,
+      "voice": "press",
+      "pillars": [],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:7298559813",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "SVN11X",
+      "title": "docs(content): adapt joule 2 gallery and verified C_JSD_2610 pass notes",
+      "text": "## Task\n\nNone\n\n## What I understood\n\nReplace the study gallery with 13 updated AI-generated Joule Studio illustrations, integrate technical notes from the new study files, and record the author's verified passing result (`C_JSD_2610`, 80 %) along with confirmed roleplay mechanics and rubric lessons without exposing personal data or live exam transcripts.\n\n## Assumptions\n\n- Confirmed the 24-question structure (3 blocks of 8: custom agent, extended assistant, and Part 2 SAP AI Beyond the Build: AI Strategy, Governance, and Agent Operations) with a 60-minute limit per roleplay attempt inside the 2-hour exam window, recorded in `docs/assumptions.md`.\n- Confirmed the roleplay language requirement to present Joule Studio and answer in English while the AI avatar and coaching feedback can appear in Spanish or English, recorded in `docs/assumptions.md`.\n- Kept the 90 px AI-generated disclaimer strip on all 13 illustrations in `figures/` so no image looks like an official SAP screenshot.\n\n## Decisions\n\nNone\n\n## Not done\n\n- Excluded `Hands On Exam.html` and `Hands On Exam_files/` from the repository because they contain personal email/identity details and a live exam transcript.\n- Excluded t…",
+      "url": "https://github.com/SVN11X/sap-joule-fieldnotes/pull/14",
+      "date": "2026-12-26T21:48:18Z",
+      "engagement": 0,
+      "query": "SAP Joule in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule",
+        "agents"
+      ],
+      "tags": [
+        "data-readiness",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "gh:7298310736",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "inafev",
+      "title": "feat(blueprints): European Enterprise AI Data Sovereignty & 8-Market Compliance (#91)",
+      "text": "## Summary\n\nAdds **Blueprint #91**: *European Enterprise AI Data Sovereignty — Where Your Data Goes, Licensing Tiers, Sovereign AI and Country-by-Country Compliance* (100% English, expanded for pan-EU regulation and 8 European markets aligned with Nubenetes `/eu-cloud-*` hubs).\n\n- **Original dark-slate vector SVG** ([`docs/images/nubenetes_european_ai_data_sovereignty_licensing_country_matrix.svg`](docs/images/nubenetes_european_ai_data_sovereignty_licensing_country_matrix.svg)): `1600x1120` valid XML covering (1) license & jurisdiction reality check (Personal/Pro vs. Enterprise ChatGPT/Claude/Gemini/Microsoft EUDB vs. SAP Joule & EU server ≠ EU-only law under CLOUD Act / FISA 702), (2) Green/Amber/Red traffic-light classification & anti-ban Shadow AI rule, (3) 8-market European country compliance matrix (`ES`, `DE`, `FR`, `IT`, `Benelux`, `CH/AT`, `Nordics`, `UK`), and (4) the 3 mandatory audit questions (storage, processing, governing law).\n- **V2 Category Deep Dive** ([`src/cloud_landing_zone_blueprints.py`](src/cloud_landing_zone_blueprints.py) → `v2-docs/eu-sovereign-cloud.md`): Adds licensing-tier table, traffic-light model, 8-country matrix linking all `/eu-cloud-*` hubs, pl…",
+      "url": "https://github.com/nubenetes/awesome-kubernetes/pull/840",
+      "date": "2026-12-26T21:30:47Z",
+      "engagement": 0,
+      "query": "SAP Joule in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [
+        "licensing",
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "vs_competitors",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:7291857316",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "SVN11X",
+      "title": "docs(content): label the picture on the n8n status slide",
+      "text": "## Task\n\nNone. The owner asked in chat to label the picture on slide 4 of module 05.\n\n## What I understood\n\nThe picture shows SAP Build Process Automation on a slide about n8n, so the slide must say that it is not n8n.\n\n## Assumptions\n\nNone.\n\n## Decisions\n\n- The label is a visible caption under the picture. The speaker notes explain what the screen is.\n- The template compiler has no caption field, so `scripts/style_sap_joule.py` writes the optional `visual.pie` text after rendering. The sibling template repository is unchanged.\n\n## Not done\n\n- The picture was not replaced or removed.\n- The other modules were not rebuilt, because no other spec uses `visual.pie` and their output does not change.\n- The caption is visible from the start, while the picture fades in on a click. The slide show itself was not played.\n\n## How to verify\n\n- Run `python scripts/render_all.py` with `PYTHONIOENCODING=utf-8`. Module 05 reports 0 errors and 0 warnings.\n- Open slide 4 of `decks/05_Orquestacion_n8n_Workflows_y_Gobernanza_GRC.pptx` and read the caption under the picture.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "url": "https://github.com/SVN11X/sap-joule-fieldnotes/pull/11",
+      "date": "2026-12-26T14:23:52Z",
+      "engagement": 0,
+      "query": "SAP Joule in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment"
+      ]
+    },
+    {
+      "id": "gh:7306112889",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "VishnujanNarayanan",
+      "title": "Easy Apply: target jobs only, older ones on thin days (#434)",
+      "text": "Part of #434. The Easy Apply bot applies only to the operator's target jobs: data, DevOps / cloud / platform, AI / ML, Python / backend. It includes the commit of #438.\n\n**How a job is judged** (`src/target_jobs.py`, words and limits under `target_jobs` in the config)\n- A data engineering title is always taken.\n- \"Cloud\", \"AI\" and \"backend\" titles are taken when the advert bears them out.\n- Any other title (full stack, software engineer, analyst) only when the advert is mostly data or cloud work, by the share of such skills among all it names.\n- A job that is not a target is judged once, and its match message says why it was not applied to.\n\n**Measured on the 492 applications of 28 November to 26 December**\n- 117 (24%) would not have been sent: ERP, Boomi, presales, product and full stack engineers, business analysts, most data analysts.\n- No data engineering job is among them. Six with a target word in the title are, for example \"SAP Analytics Cloud Developer\" and \"AI analyst - CEO office\".\n- On the matches of the last 30 hours: 29 of 39 kept.\n\n**Thin days:** from 17:00, between the new searches, target postings of the last 3 days fill what is left of the daily cap. New postings s…",
+      "url": "https://github.com/VishnujanNarayanan/Job_Application_Bot/pull/439",
+      "date": "2026-12-27T07:55:19Z",
+      "engagement": 0,
+      "query": "SAP Business Data Cloud in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "bdc"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "bdc_cloud"
+      ]
+    },
+    {
+      "id": "gh:7292689337",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "suraseehanat",
+      "title": "Add Thai SAP MM material master handbook",
+      "text": "เพิ่มคู่มือ SAP MM Material Master ภาษาไทยทั้งเล่ม เน้น `MM01`, `MM02`, `MM03` บน SAP GUI สำหรับ key user, consultant และ ABAP developer อ้างอิง ECC 6.0 และ S/4HANA on-premise\n\nPR นี้มีแต่ไฟล์ใหม่ ไม่แก้ไฟล์ ABAP เดิม คู่มือ SAP SD ที่อยู่ใน `main` แล้วอ้างถึงเล่มนี้หลายจุด\n\n## มีอะไรบ้าง\n\n- `docs/sap-mm-bible/content/` ต้นฉบับบทที่ 00–28 และภาคผนวก A–F มีจอจำลองและแผนภาพรวม 290 รูป\n  - ภาค 1–3: พื้นฐาน, `MM01` ทีละแท็บ, การแก้ ดู และเลิกใช้วัสดุ\n  - ภาค 4–6: จัดซื้อ คลัง บัญชี ผลิต ขาย คุณภาพ, ตาราง customizing ABAP สิทธิ์ และการแก้ปัญหา, งานเดียวกันบน Fiori\n  - ภาคผนวก: T-code, พจนานุกรมฟิลด์, movement type, ศัพท์, แบบฝึกหัด, ดัชนีท้ายเล่ม\n- `docs/sap-mm-bible/tools/` เครื่องมือสร้างกับตรวจเล่ม และ `CANON.md` ที่เก็บข้อมูลบริษัทตัวอย่าง\n\n## วิธีอ่านคู่มือ\n\nไฟล์ HTML กับ PDF ไม่ได้อยู่ใน repo ให้สร้างเอง ไฟล์จะอยู่ที่ `docs/sap-mm-bible/dist/`\n\n```bash\ncd docs/sap-mm-bible/tools && npm ci && node build.js\n```\n\nถ้าไม่ต้องการ PDF ใส่ `--no-pdf` ส่วน PDF ต้องมี Chromium ของ Playwright และ Python 3\n\n`tools/sapdocs.py` ใช้ค้นเอกสาร SAP ตอนเขียนเล่ม คำค้นถูกส่งไปที่ `mcp-sap-docs.marianzeis.de` ซึ่งอยู่นอก SAP การสร้างเล่มไม่เรียกตัวนี้\n\n## ตรวจแล้ว\n\n- สร้างจากสำเนาสะอาดของ branch นี้ได…",
+      "url": "https://github.com/suraseehanat/ABAP/pull/4",
+      "date": "2026-12-26T15:16:57Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "s4hana"
+      ],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "partner_views",
+        "s4hana_ai"
+      ]
+    },
+    {
+      "id": "gh:7307026112",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "Exc3pt10n",
+      "title": "Nachschlagewerke auch ohne passendes Projekt zeigen und laden (0.30.42)",
+      "text": "## Problem\n\nUnter Einstellungen › Sprachen stand „Alle Werkzeuge sind da“, obwohl OpenUI5 und der SAP-Standard zum Nachschlagen fehlten. Beide erschienen nur, wenn gerade ein passendes Projekt geöffnet war.\n\n## Änderung\n\n- OpenUI5, SAP-Standard, schema.org und WordPress stehen dort immer, als „Freiwillig: weitere Nachschlagewerke“, und lassen sich ohne passendes Projekt laden.\n- Vorausgewählt sind sie weiterhin nur, wenn das Projekt sie braucht. WordPress-Plugins hängen weiter am Projekt.\n- UI5 hat eine eigene Karte, bei ABAP steht, ob das Nachschlagen eingerichtet ist. Der Text bei SQLScript nennt jetzt den Umfang seit 0.30.38.\n\n## Geprüft\n\nIm Browser mit einem Python-Projekt: beide Nachschlagewerke angezeigt, ausgewählt und wirklich geladen. Die Karte „Alle Werkzeuge sind da“ mit freiwilliger Auswahl darunter habe ich mit nachgestellten Daten angesehen. Nicht unter Windows angesehen.\n\nVersion 0.30.42, weil PR 46 (0.30.40) und PR 47 (0.30.41) die Nummern davor haben. Bitte beide zuerst mergen.\n\nhttps://claude.ai/code/session_01UJvDhAmMVVkVKPextqacRp\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "url": "https://github.com/Exc3pt10n/ai-code-assistant/pull/48",
+      "date": "2026-12-27T09:10:21Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "competition"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": []
+    },
+    {
+      "id": "gh:7302951706",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "5throck",
+      "title": "fix(templates): wire the GateGuard hook for Codex in two variant templates",
+      "text": "## Why\nGateGuard is not wired for Codex. Change B will add the gate to the common template, and the `codex-hooks-parity` check fails a variant Codex hook file that lacks a common hook. The two variant files therefore need the entry first (change B-T).\n\n## What Changed\n- `templates/co-abap/.codex/hooks.json` and `templates/co-architect/.codex/hooks.json`: add a `PreToolUse` entry with matcher `apply_patch` that runs `gateguard-fact-force.ts --platform codex` (10-second timeout).\n- `CHANGELOG.md` and `templates/CHANGELOG.md`: one entry each.\n- Design: `docs/designs/2026-12-27-gateguard-platform-coverage-design.md`.\n\n## Test Plan\n- [x] `bun scripts/audit.ts` passes\n- [x] `bun scripts/validate-templates.ts` reports 0 errors, including `codex-hooks-parity`\n- [x] `validate-templates-instruction-parity` and `hook-command-project-dir` unit tests pass\n- [x] The current script (1.5.0) exits 0 with no output and no marker for a Codex `apply_patch` payload with `--platform codex`\n\n## Security Checklist\n- [x] No secrets, credentials, or API keys committed\n- [x] No `.env` files staged (use `.env.sample` for templates)\n- [x] Dependencies unchanged or reviewed for new CVEs\n\n## Notes\nThe entry does…",
+      "url": "https://github.com/5throck/ai-workspace-standards/pull/2779",
+      "date": "2026-12-27T03:20:41Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": -1,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "licensing"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.29000000000000004,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:7293206241",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "jrosskopf",
+      "title": "fix: failing targets no longer take the slots of healthy and new ones",
+      "text": "The daemon plans at most `max_workers` cycles per tick (default 2), most overdue first. A target's place in that queue counted from its last **success**:\n\n- Two failing targets were the most overdue on every tick and kept both slots, so healthy ones waited.\n- A target that never ran counted as one second late for ever. With ticks over three seconds, two busy targets kept it out. The live suite failed on this: a new target got its first turn after 44 seconds.\n\nFor these two kinds the place now counts from the last attempt. A failing target is in front again after one interval. When a target is due is unchanged, and so is the place of healthy targets and of cycles that died.\n\nSecond commit: the tables, views and the change generator that the APE, soak and stress suites need are in the repository and in `deploy-abap.sh`; they were missing on a fresh system. The APE suite no longer leaves its targets registered.\n\n**Tested**\n- New unit tests, each seen failing first; all 609 pass.\n- `make e2e-full` on this commit against a live ABAP system: passed, all suites.\n\n**Known, not in this change**\n- A failed commit is counted twice, on the server and in ABAP, so the backoff grows too fast.\n- A…",
+      "url": "https://github.com/DataZooDE/erpl-rev/pull/121",
+      "date": "2026-12-26T15:50:28Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": 0,
+      "stance": "mixed",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.43000000000000005,
+      "engine": "heuristic",
+      "topics": [
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "gh:7291539368",
+      "source": "github",
+      "sourceLabel": "GitHub",
+      "kind": "pull request",
+      "author": "jrosskopf",
+      "title": "fix: quote column names, so that T006 and slash names can be replicated",
+      "text": "SAP's unit table `T006` has a column named `PRIMARY`. Column names went into DuckDB SQL without quotes, so its CREATE TABLE failed and the table could not be replicated. The same held for every column named like a reserved word (`ORDER`, `GROUP`, `LIMIT`, ...) and for names with a slash (`/BIC/ZFIELD`).\n\n## What changes\n\n- **Column names are quoted** where SQL for DuckDB is built, in the server and in `ZCL_ERPL_REV_UTIL`: full load, upsert, merge, snapshot, watermark cycles, trigger capture, change log, drift, validation, subscriptions, partitioned files.\n- Names for Open SQL, RFC parameters and control tables stay plain.\n- SAP writes `/BIC/ZF` as `_-BIC_-ZF` and `XMLDATA` as `X-MLDATA` in its data packages. The server reads both back.\n- **Second fault, found while testing:** parallel and mass loads lost rows without an error. The background worker turned its filter into capital letters, so a key range up to `ttj` ended at `TTJ`. A mass load of `T006` brought 220 of 266 rows. `Z_ERPL_REV_REPL_WORKER` now keeps the filter as it is.\n\n## For existing systems\n\n- Upgrade the binary and the ABAP objects. The quoting needs both, in any order. No reload and no migration.\n- Keys or change c…",
+      "url": "https://github.com/DataZooDE/erpl-rev/pull/120",
+      "date": "2026-12-26T14:02:47Z",
+      "engagement": 0,
+      "query": "abap ai in:title,body",
+      "sentiment": -0.667,
+      "stance": "negative",
+      "voice": "practitioner",
+      "pillars": [],
+      "tags": [
+        "licensing",
+        "partners"
+      ],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.22,
+      "engine": "heuristic",
+      "topics": [
+        "s4hana_ai",
+        "risks_gaps"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/orchestration:2026-12-26",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/orchestration: 144,321 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/orchestration recorded 144,321 downloads between 2026-12-20 and 2026-12-26. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/orchestration",
+      "date": "2026-12-26T00:00:00Z",
+      "engagement": 144321,
+      "metric": {
+        "package": "@sap-ai-sdk/orchestration",
+        "downloads": 144321,
+        "start": "2026-12-20",
+        "end": "2026-12-26"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/core:2026-12-26",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/core: 145,432 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/core recorded 145,432 downloads between 2026-12-20 and 2026-12-26. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/core",
+      "date": "2026-12-26T00:00:00Z",
+      "engagement": 145432,
+      "metric": {
+        "package": "@sap-ai-sdk/core",
+        "downloads": 145432,
+        "start": "2026-12-20",
+        "end": "2026-12-26"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/ai-api:2026-12-26",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/ai-api: 145,748 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/ai-api recorded 145,748 downloads between 2026-12-20 and 2026-12-26. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/ai-api",
+      "date": "2026-12-26T00:00:00Z",
+      "engagement": 145748,
+      "metric": {
+        "package": "@sap-ai-sdk/ai-api",
+        "downloads": 145748,
+        "start": "2026-12-20",
+        "end": "2026-12-26"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/foundation-models:2026-12-26",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/foundation-models: 101,024 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/foundation-models recorded 101,024 downloads between 2026-12-20 and 2026-12-26. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/foundation-models",
+      "date": "2026-12-26T00:00:00Z",
+      "engagement": 101024,
+      "metric": {
+        "package": "@sap-ai-sdk/foundation-models",
+        "downloads": 101024,
+        "start": "2026-12-20",
+        "end": "2026-12-26"
+      },
+      "sentiment": 0,
+      "stance": "neutral",
+      "voice": "practitioner",
+      "pillars": [
+        "joule"
+      ],
+      "tags": [],
+      "theme": "",
+      "quote": "",
+      "confidence": 0.1,
+      "engine": "heuristic",
+      "topics": [
+        "joule_sentiment",
+        "btp_ai"
+      ]
+    },
+    {
+      "id": "npm:@sap-ai-sdk/langchain:2026-12-26",
+      "source": "npm",
+      "sourceLabel": "npm Registry",
+      "kind": "telemetry",
+      "author": "npm registry",
+      "title": "@sap-ai-sdk/langchain: 10,869 downloads in the last week",
+      "text": "Official SAP AI SDK package @sap-ai-sdk/langchain recorded 10,869 downloads between 2026-12-20 and 2026-12-26. This measures real enterprise developer adoption for SAP AI Core, Joule, and Orchestration services.",
+      "url": "https://www.npmjs.com/package/@sap-ai-sdk/langchain",
+      "date": "2026-12-26T00:00:00Z",
+      "engagement": 10869,
+      "metric": {
+        "package": "@sap-ai-sdk/langchain",
+        "downloads": 10869,
+        "start": "2026-12-20",
+        "end": "2026-12-26"
       },
       "sentiment": 0,
       "stance": "neutral",
